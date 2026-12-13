@@ -8,6 +8,9 @@
 <meta name="claude:search" content="ต้นแบบแอป Tiny Step Kids สำหรับสร้างแบบฝึกหัดเสริมพัฒนาการเด็กแบบพิมพ์ได้ เลือกโหมดปริศนา เช่น ชิงช้าสวรรค์ เดินตามลูกศร วาดจุดตามแบบ ตามเส้นทาง ตาชั่ง และแบบรูป เลือกจำนวนหน้า ธีมภาพ และระดับ แล้วดูกราฟเรดาร์ว่าฝึกทักษะด้านไหน หน้ากระดาษ A4 บนพื้นขาว หัวเว็บไล่สีฟ้าอ่อน ปุ่มทรงแคปซูลสีม่วง พร้อมลายน้ำชื่อบัญชีผู้พิมพ์">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;600&family=Nunito:wght@400;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab/lab.css">
+<script src="lab/lab-data.js"></script>
+<script src="lab/lab.js"></script>
 <style>
 :root{color-scheme:only light;--blue:light-dark(#ffffff,#15132a);--panel:light-dark(#ffffff,#1f1c3a);--ink:light-dark(#2d2d2d,#eeeaff);--mute:light-dark(#6b6b7b,#b3acd6);--line:light-dark(#e8f4fd,#34305a);--sun:#8b5cf6;--coral:#aee6f5;--deep:light-dark(#e8f4fd,#34305a);--sky:#aee6f5;--hero:light-dark(linear-gradient(160deg,#aee6f5 0%,#d4f0ff 50%,#fef9ff 100%),linear-gradient(160deg,#1d2f4a,#1f1c3a))}
 :root,:root[data-theme=dark]{color-scheme:only light}
@@ -324,7 +327,7 @@ body.locked .shell{display:none}
 <body>
 <div class="gate" id="gate" hidden>
  <header class="gtop"><a class="gbrand" id="ghome" href="https://natchanontitle-cloud.github.io/Tinystepkids-krulukpad/"><img alt="" id="glogo2"> Tiny Step Kids</a>
-  <nav class="gnav"><a href="#lp-modes" data-i="lpNavModes"></a><a href="#lp-sets" data-i="lpNavSets"></a><a href="#lp-toys" data-i="lpNavToys"></a><a href="#lp-member" data-i="lpNavMember"></a><a href="#lp-tools" data-i="lpNavTools"></a></nav>
+  <nav class="gnav"><a href="#lp-modes" data-i="lpNavModes"></a><a href="#lp-sets" data-i="lpNavSets"></a><a href="#lp-toys" data-i="lpNavToys"></a><a href="#lp-member" data-i="lpNavMember"></a><a href="#lp-lab" data-i="lpNavLab"></a><a href="#lp-tools" data-i="lpNavTools"></a></nav>
   <div class="gacts"><div class="seg" id="glang"></div><button class="gbtn gsm" type="button" data-open="in" data-i="gIn"></button><button class="gbtn gpri gsm" type="button" data-open="up" data-i="lpSign"></button></div></header>
  <main>
   <section class="gmain">
@@ -341,6 +344,7 @@ body.locked .shell{display:none}
   <section class="lps" id="lp-modes"><h2 data-i="lpModesH"></h2><p class="gsub" data-i="lpModesP"></p><div class="lpgrid" id="lpModes"></div></section>
   <section class="lps" id="lp-sets"><h2 data-i="lpSetsH"></h2><p class="gsub" data-i="lpSetsP"></p><div class="lpgrid" id="lpSets"></div></section>
   <section class="lps" id="lp-toys"><h2 data-i="lpToysH"></h2><p class="gsub" data-i="lpToysP"></p><div class="lpgrid" id="lpToys"></div></section>
+  <section class="lps lplab" id="lp-lab"><h2 data-i="lpLabH"></h2><p class="gsub" data-i="lpLabP"></p><ul class="lpsteps lplabs"><li><b>🔭</b><span data-i="lpLab1"></span></li><li><b>🧩</b><span data-i="lpLab2"></span></li><li><b>🌳</b><span data-i="lpLab3"></span></li><li><b>🖨️</b><span data-i="lpLab4"></span></li></ul><div class="gcta"><button class="gbtn gpri" type="button" id="glab" data-i="lpLabBtn"></button></div></section>
   <section class="lps" id="lp-tools"><h2 data-i="lpToolsH"></h2><p class="gsub" data-i="lpToolsP"></p><div id="lpTools"></div></section>
   <section class="lps lpmem" id="lp-member"><h2 data-i="lpMemH"></h2><div class="lpcols"><div><h3 data-i="lpFreeH"></h3><ul id="lpFree"></ul></div><div class="lpmbox"><h3 data-i="lpMemberH"></h3><ul id="lpMember"></ul><button class="gbtn gpri" type="button" data-open="up" data-i="lpSignFree"></button></div></div></section>
   <footer class="lpfoot"><a href="https://natchanontitle-cloud.github.io/Tinystepkids-krulukpad/" data-i="gBack"></a> · <span>Tiny Step Kids by Kru Lukpad</span></footer>
@@ -365,7 +369,8 @@ body.locked .shell{display:none}
   <div><h1 data-i="title"></h1><p data-i="sub"></p></div>
   <div class="ctl"><span data-i="viewas"></span><div class="seg" id="dev"></div><div class="seg" id="lang" aria-label="TH / EN"></div></div>
 </header>
-<nav class="tabs adm" role="tablist"><span class="who" data-i="admin"></span><button type="button" role="tab" data-v="create" data-i="tcreate"></button><button type="button" role="tab" data-v="library" data-i="tlib"></button><button type="button" role="tab" data-v="members" data-i="tmem"></button><button type="button" role="tab" data-v="demo" data-i="tdemo"></button><button type="button" role="tab" data-v="settings" data-i="tset"></button><button type="button" id="logout" data-i="logout"></button></nav>
+<nav class="ptabs" id="ptabs" aria-label="Tiny Step"><button type="button" data-pv="demo" data-i="ptWs"></button><button type="button" data-pv="lab"><span data-i="ptLab"></span><span class="new">NEW</span></button></nav>
+<nav class="tabs adm" role="tablist"><span class="who" data-i="admin"></span><button type="button" role="tab" data-v="create" data-i="tcreate"></button><button type="button" role="tab" data-v="library" data-i="tlib"></button><button type="button" role="tab" data-v="members" data-i="tmem"></button><button type="button" role="tab" data-v="lab" data-i="tlab"></button><button type="button" role="tab" data-v="demo" data-i="tdemo"></button><button type="button" role="tab" data-v="settings" data-i="tset"></button><button type="button" id="logout" data-i="logout"></button></nav>
 <main class="app" id="v-create">
   <aside class="panel">
     <div class="usr ubox">
@@ -494,6 +499,7 @@ body.locked .shell{display:none}
     <label class="field"><span data-i="sConsent"></span><textarea id="consentTxt"></textarea></label></div>
   <div class="card"><h2 data-i="sFest"></h2><table class="tbl"><thead><tr><th data-i="thTheme"></th><th data-i="thWhen"></th></tr></thead><tbody id="festTbl"></tbody></table><p data-i="sFestNote"></p></div>
 </section>
+<section id="v-lab" aria-label="Coding &amp; Thinking Lab" hidden></section>
 </div>
 <script>
 {
@@ -936,7 +942,7 @@ function drawRec(){
   <div><h3>${ti('goal')}</h3><div class="seg" id="goal">${[['gap','gGap'],['str','gStr'],['career','gCar']].map(([v,k])=>`<button type="button" data-g="${v}" aria-pressed="${adm.goal===v}">${ti(k)}</button>`).join('')}</div>
   ${adm.goal==='career'?`<div class="chips" id="rcar">${CAREERS.map(c=>`<button type="button" data-c="${c.id}" aria-pressed="${adm.ucar===c.id}">${cName(c.id)}</button>`).join('')}</div>`:''}
   <h3>${ti('topToys')}</h3><ol class="rtoys">${toys.map(({x,near})=>`<li><div class="th">${radar(x.sk,{mini:1,col:'#5bc8e8'})}<div><b>${en()?x.n[1]:x.n[0]}</b><small>${yrs(x.a,x.b)} · ฿${x.p.toLocaleString()}${near?' · '+ti('nearAge'):''}</small><span class="why">${why(x)}</span>${cartBtn('toy:'+toyId(x),x.p)}</div></div></li>`).join('')}</ol>
-  <h3>${ti('topSets')}</h3><div class="sets">${sets.map(({s})=>setCard(s)).join('')}</div><button class="mini" type="button" data-newp="1" style="margin-top:8px">${ti('newPersonal')}</button></div></div>`;
+  <h3>${ti('topSets')}</h3><div class="sets">${sets.map(({s})=>setCard(s)).join('')}</div><button class="mini" type="button" data-newp="1" style="margin-top:8px">${ti('newPersonal')}</button>${window.TSKLab?TSKLab.recBox(w):''}</div></div>`;
   $('#redo').onclick=()=>{adm.checking=true;adm.draft=adm.check.slice();saveAdm();render()};
   $('#goal').onclick=e=>{const b=e.target.closest('button');if(!b)return;adm.goal=b.dataset.g;if(adm.goal==='career'&&!adm.ucar)adm.ucar='eng';saveAdm();render()};
   const rc=$('#rcar');if(rc)rc.onclick=e=>{const b=e.target.closest('button');if(!b)return;adm.ucar=b.dataset.c;saveAdm();render()};
@@ -947,7 +953,8 @@ $('#rec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 
 /* ---------- worksheet pages ---------- */
 function render(){
-  document.body.classList.toggle('as-user',asUser());
+  document.body.classList.toggle('as-user',asUser()||(adm.view==='lab'&&!authed()));
+  if(window.TSKLab)try{TSKLab.render()}catch(e){console.error(e)}
   let spec=null;
   if(asUser()){drawUser();const s=adm.owned.includes(adm.open)&&allSets().find(x=>x.id===adm.open);
     if(s)spec={list:s.modes.length===1?[...Array(s.n).keys()].map(k=>[s.modes[0],k]):[...Array(s.n).keys()].map(k=>[s.modes[k%s.modes.length],Math.floor(k/s.modes.length)]),seed:s.seed,theme:s.theme,d:s.d,title:setTitle(s)}}
@@ -974,11 +981,11 @@ function render(){
 
 /* ---------- views ---------- */
 function applyView(){
-  if(!authed()&&adm.view!=='demo')adm.view='demo';document.body.classList.toggle('parent',!authed());
+  if(!authed()&&adm.view!=='demo'&&adm.view!=='lab')adm.view='demo';document.body.classList.toggle('parent',!authed());
   document.documentElement.lang=adm.lang;
   document.querySelectorAll('[data-i]').forEach(el=>{el.innerHTML=ti(el.dataset.i)});
   document.body.classList.toggle('mobile',adm.dev==='mobile');
-  $('#v-create').hidden=adm.view==='settings'||adm.view==='library'||adm.view==='members';$('#v-members').hidden=adm.view!=='members';$('#v-settings').hidden=adm.view!=='settings';$('#v-library').hidden=adm.view!=='library';
+  $('#v-create').hidden=adm.view==='settings'||adm.view==='library'||adm.view==='members'||adm.view==='lab';$('#v-lab').hidden=adm.view!=='lab';document.body.classList.toggle('lab-on',adm.view==='lab');document.querySelectorAll('#ptabs [data-pv]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.pv===adm.view)));$('#v-members').hidden=adm.view!=='members';$('#v-settings').hidden=adm.view!=='settings';$('#v-library').hidden=adm.view!=='library';
   const lk=needGate();$('#gate').hidden=!lk;document.body.classList.toggle('locked',lk);
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===adm.view)));
   SEGS.forEach(d=>d());drawGate();drawLanding();{const g=!signedIn();$('#pbarT').textContent=g?ti('guestBar'):ti('pbar');$('#plogout').textContent=g?ti('guestSign'):ti('plogout')}drawModes();drawSettings();drawLibrary();drawImgAdm();drawCov();drawAi();drawMembers();drawHdr();drawSheet();$('#inSteps').innerHTML='';saveAdm();render();
@@ -1496,6 +1503,13 @@ const openLogin=m=>{adm.gmode=m;$('#gerr').textContent='';drawGate();$('#gmodal'
 $('#gate').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){openLogin(b.dataset.open);return}if(e.target.id==='gmodal'||e.target.id==='gclose'){$('#gmodal').hidden=true;$('#gate').classList.remove('compact')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#gmodal').hidden){$('#gmodal').hidden=true;$('#gate').classList.remove('compact')}});
 $('#gbrowse').addEventListener('click',()=>{setUser('guest');adm.view='demo';saveAdm();applyView();scrollTo(0,0)});
+/* ---------- Coding & Thinking Lab (module in lab/) ---------- */
+window.TSKHost={get adm(){return adm},get TOYS(){return TOYS},applyView,saveAdm,signedIn,childRef,sendRow,radar,ageOf,wdot,authed,SK_TH,SK_EN};
+Object.assign(I18N.th,{tlab:'🧪 Lab',ptWs:'🧩 แบบฝึกหัดและของเล่น',ptLab:'🧪 Coding & Thinking Lab',lpNavLab:'Coding Lab',lpLabH:'ใหม่! Coding & Thinking Lab',lpLabP:'ฝึกคิดแบบนักโค้ดตัวน้อย: การคิดเชิงคำนวณ โค้ดดิ้ง และทักษะสมอง EF ผ่านเกมและภารกิจ แยกจากแบบประเมินพัฒนาการ ใช้คู่กันหรือแยกกันก็ได้',lpLab1:'เรียนรู้ 16 ทักษะ พร้อมกิจกรรมทำที่บ้าน',lpLab2:'ฝึกทีละทักษะ และโจทย์ผสม 3 ระดับ',lpLab3:'ภารกิจใหญ่ Save the Magic Forest',lpLab4:'สมุดแบบฝึก A4 ขาวดำ พร้อมเฉลย',lpLabBtn:'ลองเล่น Lab ฟรี'});
+Object.assign(I18N.en,{tlab:'🧪 Lab',ptWs:'🧩 Worksheets & toys',ptLab:'🧪 Coding & Thinking Lab',lpNavLab:'Coding Lab',lpLabH:'New! Coding & Thinking Lab',lpLabP:'Think like a little coder: computational thinking, coding and executive-function skills through games and missions. It is separate from the development check, so use them together or on their own.',lpLab1:'Learn 16 skills with at-home activities',lpLab2:'Skill practice and mixed challenges at 3 levels',lpLab3:'Grand Challenge: Save the Magic Forest',lpLab4:'A4 black-and-white workbooks with answer keys',lpLabBtn:'Try the Lab free'});
+$('#glab').addEventListener('click',()=>{setUser('guest');adm.view='lab';saveAdm();applyView();scrollTo(0,0)});
+$('#ptabs').addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(!b)return;adm.view=b.dataset.pv;applyView();scrollTo(0,0)});
+if(/(^|[#&])lab\b/.test(location.hash)){if(needGate())setUser('guest');adm.view='lab';saveAdm();applyView()}
 $('#plogout').addEventListener('click',()=>{const g=!signedIn();setUser(false);adm.uin=false;adm.open=null;saveAdm();applyView();if(g)openLogin('up')});
 
 applyView();
