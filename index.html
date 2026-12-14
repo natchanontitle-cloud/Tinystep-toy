@@ -1008,7 +1008,7 @@ seg($('#glang'),[['en','EN'],['th','TH']],()=>adm.lang,v=>{adm.lang=v;applyView(
 seg($('#gmode'),()=>[['in',ti('gIn')],['up',ti('gUp')]],()=>adm.gmode||'in',v=>{adm.gmode=v;$('#gerr').textContent='';drawGate()});
 {const h=location.hash;if(/(^|[#&])(login|signup)\b/.test(h)){$('#gate').classList.add('compact');adm.gmode=/signup/.test(h)?'up':'in';$('#gmodal').hidden=false}}
 function drawGate(){const up=adm.gmode==='up';$('#gh').textContent=up?ti('gUpH'):ti('gInH');$('#guLabel').textContent=up?ti('gEmail'):ti('gUser');$('#gsubmit').textContent=up?ti('gUp'):ti('gIn');$('#gu').type=up?'email':'text';$('#gpw').autocomplete=up?'new-password':'current-password'}
-function enterParent(){$('#gmodal').hidden=true;$('#gate').classList.remove('compact');setUser(true);adm.view='demo';saveAdm();$('#gpw').value='';$('#gerr').textContent='';applyView()}
+function enterParent(){if(/back=hub/.test(location.hash)){saveAdm();location.href='https://natchanontitle-cloud.github.io/Tinystepkids-krulukpad/#cart';return}$('#gmodal').hidden=true;$('#gate').classList.remove('compact');setUser(true);adm.view='demo';saveAdm();$('#gpw').value='';$('#gerr').textContent='';applyView()}
 function newParent(em,pwh){adm.acct={email:em,pwh,code:'TSK-'+String(hash(em)%1000000).padStart(6,'0'),at:new Date().toISOString()};adm.uin=true;adm.owned=[];adm.psets=[];adm.pcount=0;adm.child=null;adm.check=null;adm.innr=null;saveAdm();sendRow('members',{member:adm.acct.code,email:em,signup_at:adm.acct.at})}
 $('#gform').addEventListener('submit',e=>{e.preventDefault();const u=$('#gu').value.trim(),pw=$('#gpw').value.trim(),err=t=>{$('#gerr').textContent=t};
   if(adm.gmode!=='up'&&u.toLowerCase()==='admin'){if(hash('admin:'+pw)===ADMIN_H){$('#gmodal').hidden=true;$('#gate').classList.remove('compact');setAuth(true);adm.view='create';$('#gpw').value='';err('');applyView()}else{err(ti('gErr'));$('#gpw').select()}return}
@@ -1263,7 +1263,7 @@ function imageStatus(d) {
 // ---------- shop orders from the main website (tab: shop_orders) ----------
 // Customers send 'order' and 'myorder' (no secret: they only add a row or read their own order).
 // 'orders', 'setorder' and 'setfile' are admin only (ADMIN_KEY).
-const SHOP_H = ['order_id', 'date', 'status', 'name', 'phone', 'contact', 'address', 'items', 'total', 'note', 'slip', 'tracking', 'updated'];
+const SHOP_H = ['order_id', 'date', 'status', 'name', 'phone', 'contact', 'address', 'items', 'total', 'note', 'slip', 'tracking', 'updated', 'member'];
 function shopTab(name, head) {
   const ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(name) || ss.insertSheet(name);
   if (sh.getLastRow() === 0) sh.appendRow(head);
@@ -1285,7 +1285,7 @@ function newOrder(d) {
       slip = f.getUrl();
     }
     const items = o.items.map(i => ({ sku: cut(i.sku, 40), name: cut(i.name, 120), qty: Math.max(1, Math.min(99, +i.qty || 1)), price: +i.price || 0, sale: cut(i.sale, 10) }));
-    sh.appendRow([id, new Date(), 'new', cut(o.name, 120), "'" + cut(o.phone, 30), cut(o.contact, 120), cut(o.address, 600), JSON.stringify(items), +o.total || 0, cut(o.note, 500), slip, '', new Date()]);
+    sh.appendRow([id, new Date(), 'new', cut(o.name, 120), "'" + cut(o.phone, 30), cut(o.contact, 120), cut(o.address, 600), JSON.stringify(items), +o.total || 0, cut(o.note, 500), slip, '', new Date(), cut(o.member, 40)]);
     return { ok: true, id: id };
   } finally { lock.releaseLock(); }
 }
