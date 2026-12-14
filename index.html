@@ -1150,6 +1150,11 @@ function doPost(e) {
   if (d.action === 'imgstatus') return out(imageStatus(d));
   if (d.action === 'members') return out(listMembers(d));
   if (d.action === 'delmember') return out(deleteMember(d));
+  if (d.action === 'order') return out(newOrder(d));
+  if (d.action === 'myorder') return out(myOrder(d));
+  if (d.action === 'orders') return out(listOrders(d));
+  if (d.action === 'setorder') return out(setOrder(d));
+  if (d.action === 'setfile') return out(setFile(d));
   if (d.secret !== SECRET) return out({ ok: false, error: 'secret' });
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const sh = ss.getSheetByName(d.sheet) || ss.insertSheet(d.sheet);
@@ -1252,6 +1257,73 @@ function imageStatus(d) {
   const v = sh.getDataRange().getValues();
   for (let r = 1; r < v.length; r++) if (v[r][6] === d.fileId) sh.getRange(r + 1, 8).setValue(d.status);
   if (d.status === 'rejected') DriveApp.getFileById(d.fileId).setTrashed(true);
+  return { ok: true };
+}
+
+// ---------- shop orders from the main website (tab: shop_orders) ----------
+// Customers send 'order' and 'myorder' (no secret: they only add a row or read their own order).
+// 'orders', 'setorder' and 'setfile' are admin only (ADMIN_KEY).
+const SHOP_H = ['order_id', 'date', 'status', 'name', 'phone', 'contact', 'address', 'items', 'total', 'note', 'slip', 'tracking', 'updated'];
+function shopTab(name, head) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(name) || ss.insertSheet(name);
+  if (sh.getLastRow() === 0) sh.appendRow(head);
+  return sh;
+}
+function cut(s, n) { return String(s == null ? '' : s).slice(0, n); }
+function digits(s) { return String(s || '').replace(/\\D/g, ''); }
+function newOrder(d) {
+  const o = d.order || {};
+  if (!o.name || digits(o.phone).length < 9 || !Array.isArray(o.items) || !o.items.length || o.items.length > 60) return { ok: false, error: 'missing' };
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const sh = shopTab('shop_orders', SHOP_H);
+    const id = 'TS' + Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyMMdd') + '-' + String(sh.getLastRow()).padStart(3, '0');
+    let slip = '';
+    const m = String(o.slip || '').match(/^data:(image\\/(?:jpeg|png|webp));base64,(.+)$/);
+    if (m && m[2].length < 4000000 && prop('DRIVE_FOLDER_ID')) {
+      const f = DriveApp.getFolderById(prop('DRIVE_FOLDER_ID')).createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), m[1], 'slip-' + id + '.jpg'));
+      slip = f.getUrl();
+    }
+    const items = o.items.map(i => ({ sku: cut(i.sku, 40), name: cut(i.name, 120), qty: Math.max(1, Math.min(99, +i.qty || 1)), price: +i.price || 0, sale: cut(i.sale, 10) }));
+    sh.appendRow([id, new Date(), 'new', cut(o.name, 120), "'" + cut(o.phone, 30), cut(o.contact, 120), cut(o.address, 600), JSON.stringify(items), +o.total || 0, cut(o.note, 500), slip, '', new Date()]);
+    return { ok: true, id: id };
+  } finally { lock.releaseLock(); }
+}
+function findOrder(id) {
+  const sh = shopTab('shop_orders', SHOP_H), v = sh.getDataRange().getValues(), h = v[0];
+  for (let r = 1; r < v.length; r++) if (v[r][0] === id) { const o = {}; h.forEach((k, i) => o[k] = v[r][i] instanceof Date ? v[r][i].toISOString() : v[r][i]); return { sh: sh, row: r + 1, h: h, o: o }; }
+  return null;
+}
+function fileMap() {
+  const m = {}; readTab('shop_files').forEach(r => { if (r.sku) m[r.sku] = r.url; }); return m;
+}
+// customer checks own order with order id + last 4 digits of phone
+function myOrder(d) {
+  const f = findOrder(cut(d.id, 30));
+  if (!f || digits(f.o.phone).slice(-4) !== digits(d.phone4).slice(-4)) return { ok: false, error: 'notfound' };
+  const paid = ['paid', 'shipped', 'done'].indexOf(f.o.status) >= 0, files = paid ? fileMap() : {};
+  const items = JSON.parse(f.o.items || '[]').map(i => ({ sku: i.sku, name: i.name, qty: i.qty, sale: i.sale, url: paid && i.sale === 'online' ? (files[i.sku] || '') : '' }));
+  return { ok: true, id: f.o.order_id, status: f.o.status, tracking: f.o.tracking, items: items };
+}
+function isAdmin(d) { return prop('ADMIN_KEY') && d.adminKey === prop('ADMIN_KEY'); }
+function listOrders(d) {
+  if (!isAdmin(d)) return { ok: false, error: 'admin' };
+  return { ok: true, orders: readTab('shop_orders').reverse().slice(0, 500), files: fileMap() };
+}
+function setOrder(d) {
+  if (!isAdmin(d)) return { ok: false, error: 'admin' };
+  const f = findOrder(cut(d.id, 30)); if (!f) return { ok: false, error: 'notfound' };
+  if (['new', 'paid', 'shipped', 'done', 'cancel'].indexOf(d.status) >= 0) f.sh.getRange(f.row, f.h.indexOf('status') + 1).setValue(d.status);
+  if (d.tracking != null) f.sh.getRange(f.row, f.h.indexOf('tracking') + 1).setValue(cut(d.tracking, 80));
+  f.sh.getRange(f.row, f.h.indexOf('updated') + 1).setValue(new Date());
+  return { ok: true };
+}
+// download link for an "online" worksheet; kept here so it never sits in the public page
+function setFile(d) {
+  if (!isAdmin(d)) return { ok: false, error: 'admin' };
+  const sh = shopTab('shop_files', ['sku', 'url', 'updated']), v = sh.getDataRange().getValues();
+  for (let r = 1; r < v.length; r++) if (v[r][0] === d.sku) { sh.getRange(r + 1, 2, 1, 2).setValues([[cut(d.url, 500), new Date()]]); return { ok: true }; }
+  sh.appendRow([cut(d.sku, 40), cut(d.url, 500), new Date()]);
   return { ok: true };
 }
 
