@@ -229,7 +229,7 @@ html[lang] .lbmem:not(.pop){font-size:clamp(18px,3vw,26px)}
   body.lab-print>*:not(#labPrintRoot){display:none!important}
   body.lab-print #labPrintRoot{display:block!important}
   body.lab-print .wbbook{zoom:1;display:block}
-  body.lab-print .wbpage{box-shadow:none;break-after:page;page-break-after:always;margin:0}
+  body.lab-print .wbpage{box-shadow:none;break-after:page;page-break-after:always;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body.lab-print{background:#fff}
 }
 /* parent view switcher (worksheets/toys ↔ lab) */
