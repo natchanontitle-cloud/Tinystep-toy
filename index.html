@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tiny Step Kids แบบฝึกหัด</title>
-<meta name="claude:search" content="ต้นแบบแอป Tiny Step Kids สำหรับสร้างแบบฝึกหัดเสริมพัฒนาการเด็กแบบพิมพ์ได้ เลือกโหมดปริศนา เช่น ชิงช้าสวรรค์ เดินตามลูกศร วาดจุดตามแบบ ตามเส้นทาง ตาชั่ง และแบบรูป เลือกจำนวนหน้า ธีมภาพ และระดับ แล้วดูกราฟเรดาร์ว่าฝึกทักษะด้านไหน หน้ากระดาษ A4 บนพื้นขาว หัวเว็บไล่สีฟ้าอ่อน ปุ่มทรงแคปซูลสีม่วง พร้อมลายน้ำชื่อบัญชีผู้พิมพ์">
+<title>Tiny Step Kids Worksheet</title>
+<meta name="claude:search" content="ต้นแบบแอป Tiny Step Kids สำหรับสร้าง Worksheet เสริมพัฒนาการเด็กแบบพิมพ์ได้ เลือกโหมดปริศนา เช่น ชิงช้าสวรรค์ เดินตามลูกศร วาดจุดตามแบบ ตามเส้นทาง ตาชั่ง และแบบรูป เลือกจำนวนหน้า ธีมภาพ และระดับ แล้วดูกราฟเรดาร์ว่าฝึกทักษะด้านไหน หน้ากระดาษ A4 บนพื้นขาว หัวเว็บไล่สีฟ้าอ่อน ปุ่มทรงแคปซูลสีม่วง พร้อมลายน้ำชื่อบัญชีผู้พิมพ์">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;600&family=Nunito:wght@400;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Noto+Sans+Thai+Looped:wght@400;600;700&family=Nunito:wght@400;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="lab/lab.css">
 <script src="lab/lab-data.js"></script>
 <script src="lab/lab.js"></script>
@@ -15,8 +15,8 @@
 :root{color-scheme:only light;--blue:light-dark(#ffffff,#15132a);--panel:light-dark(#ffffff,#1f1c3a);--ink:light-dark(#2d2d2d,#eeeaff);--mute:light-dark(#6b6b7b,#b3acd6);--line:light-dark(#e8f4fd,#34305a);--sun:#8b5cf6;--coral:#aee6f5;--deep:light-dark(#e8f4fd,#34305a);--sky:#aee6f5;--hero:light-dark(linear-gradient(160deg,#aee6f5 0%,#d4f0ff 50%,#fef9ff 100%),linear-gradient(160deg,#1d2f4a,#1f1c3a))}
 :root,:root[data-theme=dark]{color-scheme:only light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--blue);color:var(--ink);font:16px/1.55 Mali,"IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Mali,"IBM Plex Sans Thai",sans-serif;line-height:1.15;margin:0}
+body{margin:0;background:var(--blue);color:var(--ink);font:16px/1.55 Mitr,"Noto Sans Thai Looped",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mitr,"Noto Sans Thai Looped",sans-serif;line-height:1.15;margin:0}
 .top{color:var(--ink);padding:18px 20px 4px;max-width:1500px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}.top img{height:clamp(84px,11vw,120px);border-radius:18px}
 .top h1{font-size:clamp(28px,3.6vw,40px)}
 .top p{margin:4px 0 0;color:var(--mute)}
@@ -30,7 +30,7 @@ h1,h2,h3{font-family:Mali,"IBM Plex Sans Thai",sans-serif;line-height:1.15;margi
 .mode input{position:absolute;opacity:0}
 .mode:has(input:checked){border-color:var(--mc);background:color-mix(in srgb,var(--mc) 10%,transparent)}
 .mode:has(input:focus-visible){outline:3px solid #f6b01c}
-.mode b{font-family:Mali,sans-serif;font-size:16px;display:block}
+.mode b{font-family:Mitr,sans-serif;font-size:16px;display:block}
 .mode small{color:var(--mute);font-size:13px;display:block;line-height:1.35}
 .mode .tag{font-size:12px;background:#d6f0f6;color:#1f5f70;border-radius:8px;padding:0 6px;margin-left:4px}
 .mode svg{width:64px;height:64px}
@@ -43,7 +43,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .field{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .field input{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink)}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.actions button{font:600 16px "IBM Plex Sans Thai",sans-serif;min-height:48px;border-radius:14px;border:0;cursor:pointer;background:var(--line);color:var(--ink)}
+.actions button{font:600 16px "Noto Sans Thai Looped",sans-serif;min-height:48px;border-radius:14px;border:0;cursor:pointer;background:var(--line);color:var(--ink)}
 .actions .pri{background:var(--sun);color:#fff}
 .note{font-size:13px;color:var(--mute);margin:0}
 .toast{background:#e4f5f9;color:#2f4a55;border-radius:12px;padding:10px 12px;font-size:14px;display:none}
@@ -64,7 +64,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #bigradar svg{width:100%;height:auto;display:block}
 
 /* ---------- worksheet page (always paper) ---------- */
-.page{--mc:#2a9d8f;width:100%;aspect-ratio:210/297;background:#fff;color:#23323a;container-type:inline-size;position:relative;overflow:hidden;padding:5% 6% 3.5%;display:flex;flex-direction:column;font-family:Mali,"IBM Plex Sans Thai",sans-serif;border-radius:4px;box-shadow:0 8px 24px rgba(90,74,66,.22);user-select:none;-webkit-user-select:none}
+.page{--mc:#2a9d8f;width:100%;aspect-ratio:210/297;background:#fff;color:#23323a;container-type:inline-size;position:relative;overflow:hidden;padding:5% 6% 3.5%;display:flex;flex-direction:column;font-family:Mitr,"Noto Sans Thai Looped",sans-serif;border-radius:4px;box-shadow:0 8px 24px rgba(90,74,66,.22);user-select:none;-webkit-user-select:none}
 .ph{display:flex;align-items:center;gap:2cqw;font-size:2.3cqw;border-bottom:.35cqw solid var(--mc);padding-bottom:1.2cqw}
 .ph .logo{height:6.5cqw;border-radius:1.2cqw;display:block}
 .ph .mn{font-weight:700;color:var(--mc)}
@@ -72,7 +72,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .nm{font-size:2.1cqw;color:#7a8890;margin-top:1.2cqw}
 .ins{font-size:2.6cqw;margin:1.2cqw 0 1.6cqw;font-weight:600;line-height:1.35}
 .pb{flex:1;border:.35cqw solid var(--mc);border-radius:2.5cqw;padding:2.4cqw;display:flex;flex-direction:column;gap:1.8cqw;min-height:0}
-.pf{font-size:1.55cqw;color:#8a96a0;text-align:center;margin-top:1.2cqw;font-family:"IBM Plex Sans Thai",sans-serif}
+.pf{font-size:1.55cqw;color:#8a96a0;text-align:center;margin-top:1.2cqw;font-family:"Noto Sans Thai Looped",sans-serif}
+.wmlogo{position:absolute;left:50%;top:54%;width:62%;transform:translate(-50%,-50%);opacity:.07;pointer-events:none;z-index:0}.page>*:not(.wmlogo){position:relative;z-index:1}.page>.wm{position:absolute}
 .wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-32deg);pointer-events:none;font-size:6cqw;color:rgba(30,40,60,.045);font-weight:700;white-space:nowrap}
 .em{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .sol{visibility:hidden}
@@ -110,7 +111,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .opts{width:20cqw;display:grid;grid-template-rows:repeat(4,1fr);border-left:.35cqw solid var(--mc)}
 .opt{border-bottom:.35cqw solid var(--mc);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:5.2cqw;position:relative;line-height:1.05}
 .opt:last-child{border-bottom:0}
-.opt b{position:absolute;left:1.3cqw;top:.8cqw;font-size:2.9cqw;color:#555;font-family:"IBM Plex Sans Thai",sans-serif}
+.opt b{position:absolute;left:1.3cqw;top:.8cqw;font-size:2.9cqw;color:#555;font-family:"Noto Sans Thai Looped",sans-serif}
 .dn{font-size:2.6cqw;color:var(--mc)}
 /* balance */
 .bp{display:flex;flex-direction:column;gap:1cqw;flex:1}
@@ -145,7 +146,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .top .ctl{margin-left:auto;display:flex;flex-direction:column;gap:6px;align-items:flex-end;font-size:13px;color:var(--mute)}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;padding:8px 20px 0;align-items:center}
 .tabs .who{font-size:13px;color:var(--mute);margin-right:6px}
-.tabs button{font:600 15px Mali,sans-serif;min-height:44px;padding:0 16px;border-radius:14px 14px 0 0;border:2px solid var(--deep);border-bottom:0;background:var(--blue);color:var(--ink);cursor:pointer}
+.tabs button{font:600 15px Mitr,sans-serif;min-height:44px;padding:0 16px;border-radius:14px 14px 0 0;border:2px solid var(--deep);border-bottom:0;background:var(--blue);color:var(--ink);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--panel)}
 .usr{display:none}body.as-user .usr{display:block}body.as-user .adm{display:none!important}
 .bar-user{background:var(--sun);color:#fff;padding:8px 20px;font-size:14px;display:none}body.as-user .bar-user{display:block}
@@ -171,8 +172,8 @@ body.mobile .viewbar{display:none}
 @media print{.tabs,.bar-user,.settings,.usr{display:none!important}body.mobile .shell{max-width:none;box-shadow:none}}
 
 /* --- Tiny Steps Kids site look --- */
-body{font-family:Nunito,"IBM Plex Sans Thai",system-ui,sans-serif}
-h1,h2,h3,.tabs button,.mode b{font-family:"Fredoka One",Mali,"IBM Plex Sans Thai",sans-serif;font-weight:700;font-synthesis:none}
+body{font-family:Nunito,"Noto Sans Thai Looped",system-ui,sans-serif}
+h1,h2,h3,.tabs button,.mode b{font-family:"Fredoka One",Mitr,"Noto Sans Thai Looped",sans-serif;font-weight:700;font-synthesis:none}
 h1{color:var(--ink)}
 .shell{background:var(--blue)}
 .top{background:var(--hero);max-width:none;padding:18px 24px 14px;border-bottom:2px solid var(--line)}
@@ -183,7 +184,7 @@ h1{color:var(--ink)}
 .panel,.summary,.card{border:2px solid var(--line);border-radius:24px;box-shadow:0 6px 24px rgba(91,200,232,.12)}
 .seg button,.chips button{border-radius:100px;font-weight:700}
 .seg button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#fff;box-shadow:0 6px 18px rgba(139,92,246,.3)}
-.actions button{border-radius:100px;font-family:Nunito,"IBM Plex Sans Thai",sans-serif;font-weight:800;background:var(--panel);box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.actions button{border-radius:100px;font-family:Nunito,"Noto Sans Thai Looped",sans-serif;font-weight:800;background:var(--panel);box-shadow:0 4px 14px rgba(0,0,0,.1)}
 .actions .pri,.mini.pri{background:var(--sun);color:#fff;box-shadow:0 8px 24px rgba(139,92,246,.4)}
 .mini{border-radius:100px}
 .mode{border-radius:18px}
@@ -252,9 +253,9 @@ body.mobile .rgrid{grid-template-columns:minmax(0,1fr)}
 .logot{border-radius:50%;border:.45cqw solid var(--mc);display:grid;place-items:center;text-align:center;font-weight:800;color:var(--mc);font-size:2.1cqw;line-height:1.1;padding:1cqw;box-sizing:border-box}
 .gate{position:fixed;inset:0;overflow:auto;background:radial-gradient(circle at 12% 18%,#fff6 0 120px,transparent 121px),radial-gradient(circle at 88% 78%,#ffe9f699 0 160px,transparent 161px),linear-gradient(135deg,#aee6f5,#d4f0ff 50%,#fef9ff);z-index:50;color-scheme:light}
 .gtop{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;max-width:1120px;margin:0 auto}
-.gback{font-weight:800;color:#8b5cf6;text-decoration:none;font-size:14px}.gbrand{text-decoration:none;display:flex;align-items:center;gap:10px;font-family:'Fredoka One',Mali,Nunito,sans-serif;font-size:20px;color:#3b3355}.gbrand img{width:44px;height:44px}
+.gback{font-weight:800;color:#8b5cf6;text-decoration:none;font-size:14px}.gbrand{text-decoration:none;display:flex;align-items:center;gap:10px;font-family:'Fredoka One',Mitr,Nunito,sans-serif;font-size:20px;color:#3b3355}.gbrand img{width:44px;height:44px}
 .gmain{max-width:1120px;margin:0 auto;padding:10px 22px 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
-.ghero h1{font-family:'Fredoka One',Mali,Nunito,sans-serif;font-weight:700;font-synthesis:none;font-size:clamp(32px,5vw,54px);line-height:1.08;margin:14px 0 10px;color:#3b3355}.ghero h1 em{font-style:normal;color:#8b5cf6}
+.ghero h1{font-family:'Fredoka One',Mitr,Nunito,sans-serif;font-weight:700;font-synthesis:none;font-size:clamp(32px,5vw,54px);line-height:1.08;margin:14px 0 10px;color:#3b3355}.ghero h1 em{font-style:normal;color:#8b5cf6}
 .gpill{display:inline-block;background:#8b5cf6;color:#fff;border-radius:100px;padding:6px 14px;font-weight:800;font-size:13px}
 .gsub{font-size:17px;color:#55506b;max-width:520px;margin:0 0 16px}
 .gfeat{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}.gfeat li{display:flex;gap:10px;align-items:center;background:#ffffffb3;border:2px solid #e8f4fd;border-radius:16px;padding:8px 12px;font-weight:700;color:#3b3355;max-width:460px}.gfeat b{font-size:20px}
@@ -266,7 +267,7 @@ body.mobile .rgrid{grid-template-columns:minmax(0,1fr)}
 .gnav{display:flex;gap:18px}.hubback{font-weight:800;color:#8b5cf6;text-decoration:none;border:2px solid #e3d9fd;border-radius:999px;padding:6px 12px;font-size:13px;margin-right:6px;white-space:nowrap}.gnav .gnhome{color:#8b5cf6}.gnav a{color:#3b3355;font-weight:800;text-decoration:none;font-size:14px}.gnav a:hover{color:#8b5cf6}
 .gacts{display:flex;gap:8px;align-items:center}.gsm{min-height:40px;padding:0 16px;font-size:14px}
 .gcta{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}.ghave{margin:-6px 0 16px;font-size:14px;color:#5b5675}.glink{background:none;border:0;padding:0;font:inherit;font-weight:800;color:#8b5cf6;text-decoration:underline;cursor:pointer}.gcta .gbtn{padding:0 22px}
-.lps{max-width:1120px;margin:0 auto;padding:30px 22px}.lps h2{font-family:'Fredoka One',Mali,Nunito,sans-serif;font-weight:700;font-synthesis:none;font-size:30px;color:#3b3355;margin:0 0 6px}
+.lps{max-width:1120px;margin:0 auto;padding:30px 22px}.lps h2{font-family:'Fredoka One',Mitr,Nunito,sans-serif;font-weight:700;font-synthesis:none;font-size:30px;color:#3b3355;margin:0 0 6px}
 .lpsteps{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.lpsteps li{background:#fff;border:2px solid #e8f4fd;border-radius:20px;padding:14px;display:grid;gap:6px;font-weight:700;color:#3b3355}.lpsteps b{width:34px;height:34px;border-radius:50%;background:#8b5cf6;color:#fff;display:grid;place-items:center}
 .lpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
 .lpc{background:#fff;border:2px solid #e8f4fd;border-radius:20px;padding:12px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 12px;align-items:center}.lpc svg{width:64px;height:64px}.lpc b{color:#3b3355}.lpc small{color:#6b6880;font-size:12.5px;display:block}.lpc .lpt{grid-column:1/-1;font-size:13px;color:#55506b}.lpc .lock{grid-column:1/-1;font-size:12px;color:#8b5cf6;font-weight:800}
@@ -278,7 +279,7 @@ body.mobile .rgrid{grid-template-columns:minmax(0,1fr)}
 @media (max-width:520px){.gtop{padding:10px 12px;gap:6px}.gacts{gap:5px}.gacts .gsm{min-height:36px;padding:0 11px;font-size:13px}.gacts .seg button{padding:6px 8px;font-size:12px}.gbrand .gbn{display:none}}
 @media (max-width:420px){.gbrand{font-size:17px}.gbrand img{width:36px;height:36px}}
 .gcard{background:#fff;border:2px solid #e8f4fd;border-radius:24px;padding:24px;display:grid;gap:12px;box-shadow:0 16px 50px rgba(139,92,246,.16)}
-.gcard h2{margin:0;font-family:'Fredoka One',Mali,Nunito,sans-serif;font-weight:700;font-synthesis:none;color:#3b3355}
+.gcard h2{margin:0;font-family:'Fredoka One',Mitr,Nunito,sans-serif;font-weight:700;font-synthesis:none;color:#3b3355}
 .gbtn{font:inherit;font-weight:800;min-height:48px;border-radius:100px;border:2px solid #e8f4fd;background:#fff;color:#3b3355;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:center}.gbtn:focus-visible{outline:3px solid #8b5cf6;outline-offset:2px}
 .gpri{background:#8b5cf6;border-color:#8b5cf6;color:#fff;box-shadow:0 8px 20px rgba(139,92,246,.3)}
 .ggh{margin-top:8px}.tlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 12px}.tlink{display:block;text-decoration:none;color:#3b3355;background:#fff;border:1.5px solid #e8f4fd;border-radius:18px;padding:12px 14px;box-shadow:0 4px 14px rgba(139,92,246,.08)}.tlink:hover{border-color:#8b5cf6}.tlink b{display:block;font-weight:800;color:#8b5cf6}.tlink small{color:#6b7280}.gor{display:flex;align-items:center;gap:10px;color:#8a86a0;font-size:13px}.gor::before,.gor::after{content:"";flex:1;height:1px;background:#e3ecf5}
@@ -291,7 +292,7 @@ body.mobile .rgrid{grid-template-columns:minmax(0,1fr)}
 body.locked .shell{display:none}
 .tabs #logout{margin-left:auto;border-radius:100px;min-height:36px;font-size:13px;box-shadow:none;border:2px solid var(--line);background:#fff;color:var(--mute)}
 .lib .wide{grid-column:1/-1}
-.aigrid{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:18px}body.mobile .aigrid,@media(max-width:700px){.aigrid{grid-template-columns:1fr}}.aipics{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.aipic{border:2px solid var(--line);border-radius:16px;padding:6px;display:grid;gap:4px;background:#fff}.aipic img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:#f6fbff}.aipic small{font-size:12px;color:var(--mute)}.aipic .row2{gap:4px}
+.aigrid{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:18px}body.mobile .aigrid{grid-template-columns:1fr}@media(max-width:700px){.aigrid{grid-template-columns:1fr}}.settings>*{min-width:0}.aipics{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.aipic{border:2px solid var(--line);border-radius:16px;padding:6px;display:grid;gap:4px;background:#fff}.aipic img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:#f6fbff}.aipic small{font-size:12px;color:var(--mute)}.aipic .row2{gap:4px}
 .covwrap{overflow:auto;max-width:100%}.cov{border-collapse:collapse;font-size:13px;min-width:720px}.cov th,.cov td{border:1px solid var(--line);padding:6px 4px;text-align:center}.cov th{background:#f3f9fe;font-weight:800}.cov td.c0{background:#fde2e2;color:#b42318;font-weight:800}.cov td.c1{background:#fff4d6}.cov td.c2{background:#e3f7ea}.cvk{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:middle}.cvk.c0{background:#fde2e2}.cvk.c1{background:#fff4d6}.cvk.c2{background:#e3f7ea}
 .mhead,.mrow summary{display:grid;grid-template-columns:1.3fr 1.6fr 1fr .6fr .6fr;gap:8px;align-items:center}.mhead{font-size:12px;font-weight:800;color:var(--mute);padding:0 12px}.mrow{border:2px solid var(--line);border-radius:16px;margin:6px 0;background:#fff}.mrow summary{padding:10px 12px;cursor:pointer;list-style:none}.mrow summary::-webkit-details-marker{display:none}.mrow[open] summary{border-bottom:1px solid var(--line)}.mbody{padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.mbody .row2{grid-column:1/-1}.mbody h4{margin:0 0 4px}.mbody code{font-size:12px;background:#f3f9fe;border-radius:6px;padding:2px 6px}.mtag{font-style:normal;font-size:11px;background:#fff4d6;border-radius:100px;padding:1px 8px;margin-left:4px}.mtag.loc{background:#e3f7ea}.warnb{border-color:#f3b4b4;color:#b42318}@media(max-width:700px){.mhead{display:none}.mrow summary{grid-template-columns:1fr 1fr}.mbody{grid-template-columns:1fr}}
 .cart{border:2px solid var(--line);border-radius:24px;padding:16px;background:#fff}.citems{display:grid;gap:8px}.citem{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:8px}.citem b{display:block}.citem small{display:block;color:var(--mute);font-size:12px}.cp{display:grid;gap:4px;justify-items:end}.pimg{width:84px;height:84px;border-radius:12px;object-fit:cover;background:#f6fbff}.pimg.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;border:1.5px dashed #c9e3f5}.pimg.ph>*{flex:none}.pimg.ph svg{width:46px!important;height:46px!important}.pimg.ph small{width:100%}.pimg.ph small{font-size:9px;line-height:1.1;padding:0 4px}.pimg.big{width:160px;height:160px}.pimg.big.ph svg{width:90px;height:90px}.ctot{font-weight:900;font-size:18px;text-align:right;margin:8px 0}#cartTxt{width:100%;font:13px/1.5 monospace}.toy>.mini,.rtoys .mini{margin-top:6px}
@@ -323,6 +324,31 @@ body.locked .shell{display:none}
 .tbars li{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2em;gap:2px 8px;align-items:center;font-size:13px}
 .tbars .tr{height:8px;border-radius:4px;background:#eef8fc;overflow:hidden}.tbars .tr i{display:block;height:100%;background:#f6b01c}
 .tbars small{grid-column:1/-1;color:#5b21b6;font-size:13px}
+.aigrid select{font:inherit;font-size:15px;min-height:44px;border-radius:12px;border:2px solid var(--line);padding:0 10px;background:#fff;width:100%;max-width:100%}
+.skubox{border:2px dashed #c9b6fb;border-radius:18px;padding:10px 12px;margin-bottom:12px;background:#faf7ff;display:grid;gap:8px}.skubox h2{margin:0}.skubox select{font:inherit;font-size:15px;min-height:44px;border-radius:12px;border:2px solid var(--line);padding:0 10px;background:#fff;max-width:100%}.skubox details{font-size:13px}.skubox summary{cursor:pointer;font-weight:700;color:#6d4ad8}.skucl{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.skucl span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 8px}.skucl span.no{background:#fff4f4;border-color:#f3c2c2}
+@media (max-width:700px){.tabs.adm{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:10px 12px 4px;scrollbar-width:none}.tabs.adm::-webkit-scrollbar{display:none}.tabs.adm>*{flex:0 0 auto}.tabs.adm .who{display:none}.tabs.adm button{min-height:40px;padding:0 13px;font-size:14px}.tabs.adm #logout{margin-left:6px}}
+body.mobile .tabs.adm{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}body.mobile .tabs.adm>*{flex:0 0 auto}body.mobile .tabs.adm .who{display:none}
+.sud{display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);border:.6cqw solid #333;border-radius:1.2cqw;overflow:hidden;width:min(100%,calc(var(--n)*12cqw + 22cqw));margin:auto;aspect-ratio:1;flex:none}
+.sc{border:.15cqw solid #bbb;display:grid;place-items:center;font-size:calc(40cqw/var(--n))}.sc.br{border-right:.6cqw solid #333}.sc.bb{border-bottom:.6cqw solid #333}
+.key .sc .sol{opacity:.45;color:inherit}
+.sudk{display:flex;justify-content:center;gap:2cqw;font-size:5cqw;border-top:.25cqw dashed #bbb;padding-top:1.6cqw}
+.clks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2cqw;flex:1;align-content:space-around}
+.ck{display:flex;flex-direction:column;align-items:center;gap:1cqw;position:relative}.ck .clk{width:100%;max-width:25cqw;color:var(--mc)}
+.ckic{position:absolute;left:0;top:0;font-size:4.2cqw}.ckt{font-size:3.6cqw}.ckt .box{min-width:14cqw;height:6cqw;border:.3cqw solid #555;border-radius:1cqw;display:grid;place-items:center}
+.crow{display:flex;align-items:center;gap:1.5cqw;border:.3cqw solid var(--mc);border-radius:2cqw;padding:1.3cqw 1.6cqw;flex:1}
+.cg{display:flex;flex-wrap:wrap;gap:.6cqw 1.2cqw;font-size:6cqw;flex:1;align-content:center;max-width:40cqw}
+.crow .op{font-size:5cqw;font-weight:700}
+.cch{margin-left:auto;display:flex;gap:1.2cqw;border-left:.25cqw dashed #bbb;padding-left:1.4cqw;flex:none}
+.cch span{font-size:4.2cqw;width:8cqw;height:8cqw;border-radius:50%;border:.25cqw solid #bbb;display:grid;place-items:center;font-weight:700}
+.key .cch span.ans{background:#fff1a6;border-color:#e0a100}
+.emi{width:1em;height:1em;object-fit:contain;vertical-align:middle;display:inline-block}
+.stu{border:2px solid #d9cbfd;border-radius:20px;padding:12px;margin-bottom:12px;background:linear-gradient(#fbf9ff,#fff);display:grid;gap:10px}.stu h2{margin:0;font-size:17px}.stu h3{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.stucat{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}.stucat button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:6px;text-align:left;align-items:center;font:inherit;font-size:13px;padding:8px 10px;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}.stucat button span{grid-row:span 2;font-size:20px}.stucat button small{color:var(--mute)}.stucat button.off{opacity:.55}.stucat button[aria-pressed=true],.stusku button[aria-pressed=true],.stuth button[aria-pressed=true]{border-color:#8b5cf6;background:#f1ebff}
+.stusku,.stuth{display:flex;flex-wrap:wrap;gap:6px}.stusku button,.stuth button{font:inherit;font-size:13px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);display:grid;text-align:left}.stusku button small{font-size:11px;color:var(--mute)}.stusku button:disabled{opacity:.45;cursor:not-allowed}
+.stugo{display:flex;gap:8px;flex-wrap:wrap}.stugo button{flex:1;min-height:50px;font:inherit;font-size:17px;font-weight:700;border:0;border-radius:999px;background:#8b5cf6;color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(139,92,246,.3)}
+.adv>summary{cursor:pointer;font-weight:700;color:#6d4ad8;margin:6px 0}
+.pk{border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;margin-top:6px}.pkimgs{display:flex;flex-wrap:wrap;gap:4px}.pkimgs img{width:40px;height:40px;object-fit:contain;border-radius:8px;background:#f6f6f6}
+.pkrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.pkrow input[type=text]{font:inherit;min-height:40px;border-radius:10px;border:2px solid var(--line);padding:0 10px;flex:1;min-width:140px}
 </style>
 </head>
 <body>
@@ -383,12 +409,25 @@ body.locked .shell{display:none}
       <h2 data-i="mySets"></h2><p class="note" id="uspent"></p><div class="sets" id="umine"></div>
     </div>
     <div class="adm abox">
+      <div class="stu" id="stu"><h2 data-i="stH"></h2>
+        <h3 data-i="st1"></h3><div class="stucat" id="stuCat"></div>
+        <h3 data-i="st2"></h3><div class="stusku" id="stuSku"></div><p class="note warn" id="stuNo" data-i="stNo" hidden></p>
+        <h3 data-i="st3"></h3><div class="stuth" id="stuTh"></div>
+        <h3 data-i="st4"></h3><div class="seg" id="batch"></div>
+        <label class="field"><span data-i="stFor"></span><input id="stFor" maxlength="30"></label><p class="note" id="stuSum"></p><p class="note" id="stuLog"></p>
+        <div class="stugo"><button class="pri" id="stuGo" type="button" data-i="stGo"></button></div>
+        <details class="adv"><summary data-i="lgH"></summary><p class="note" data-i="lgNote"></p><div class="pkrow"><input type="text" id="lgQ" data-i=""><button class="mini" type="button" id="lgGo" data-i="lgBtn"></button></div><p class="note" id="lgRes" role="status"></p></details>
+        <details class="adv"><summary data-i="pkH"></summary><p class="note" data-i="pkNote"></p><div class="pkrow"><input type="text" id="pkName" list="pkNames"><datalist id="pkNames"></datalist></div><div class="pkrow"><label class="mini" style="display:inline-flex;align-items:center"><span data-i="pkUp"></span><input type="file" id="pkFile" accept="image/*" multiple hidden></label><button class="mini" type="button" id="pkAi" data-i="pkAiB"></button></div><p class="note" id="pkMsg" role="status"></p><div id="pkList"></div></details>
+      </div>
+      <details class="adv" id="advBox"><summary data-i="stAdv"></summary>
+      <div class="skubox" id="skubox"><h2 data-i="skuH"></h2><select id="skusel" aria-label="SKU"></select><p class="note" id="skuinfo"></p><button class="mini" id="skusave" type="button" data-i="skuSave"></button><details id="skucov"><summary id="skucovS"></summary><div id="skucovL"></div></details></div>
       <h2 data-i="h1"></h2><div class="modes" id="modes"></div>
       <h2 data-i="h2"></h2><div class="seg" id="count"></div>
       <h2 data-i="h3"></h2><div class="chips" id="themes"></div>
       <h2 data-i="h4"></h2><div class="seg" id="level"></div>
       <label class="opt-row"><input type="checkbox" id="mix"> <span data-i="mix"></span></label>
       <label class="field"><span data-i="acct"></span><input id="acct" value="TSK-000123" maxlength="20"></label>
+      </details>
     </div>
     <label class="opt-row"><input type="checkbox" id="key"> <span data-i="key"></span></label>
     <div class="actions"><button id="shuffle" class="adm" type="button" data-i="shuffle"></button><button id="print" class="pri" type="button" data-i="print"></button></div>
@@ -526,7 +565,7 @@ const TH={
  halloween:{name:'ฮาโลวีน',fest:1,items:parse('🎃 ฟักทอง|👻 ผีน้อย|🦇 ค้างคาว|🕸️ ใยแมงมุม|🍬 ลูกอม|🧙 แม่มด|🌙 พระจันทร์|🍭 อมยิ้ม|🐈‍⬛ แมวดำ|🕷️ แมงมุม|🧹 ไม้กวาด|🏰 ปราสาท|🦉 นกฮูก|🍫 ช็อกโกแลต|🎩 หมวก|🍎 แอปเปิล')}
 };
 const allItems=(()=>{const m=new Map();Object.values(TH).forEach(t=>t.items.forEach(i=>m.set(i[0],i)));return [...m.values()]})();
-const THEMES=[...Object.entries(TH).map(([k,v])=>[k,v.name]),['mixed','คละหมวด'],['surprise','เซอร์ไพรส์ (สุ่มทุกหน้า)']];
+const THEMES=[...Object.entries(TH).map(([k,v])=>[k,v.name]),['mixed','คละหมวด (หลายหมวดในหน้าเดียว)'],['surprise','เซอร์ไพรส์ (สุ่มทุกหน้า)']];
 const CHARS=parse('🐰 กระต่าย|🐻 หมี|🐼 แพนด้า|🐯 เสือ|🐨 โคอาล่า|🐵 ลิง|🐸 กบ|🐷 หมู|🦊 จิ้งจอก|🐮 วัว|🐱 แมว|🦁 สิงโต');
 
 /* ---------- random ---------- */
@@ -640,7 +679,7 @@ function paths(r,items,l){
 function scale(left,right,tilt){
   const th=tilt*9*Math.PI/180,c=Math.cos(th),sn=Math.sin(th),Lx=40-30*c,Ly=20-30*sn,Rx=40+30*c,Ry=20+30*sn;
   const pan=(X,Y,stuff)=>{let s=`<path d="M${f1(X-12)} ${f1(Y-1.5)}Q${f1(X)} ${f1(Y+4.5)} ${f1(X+12)} ${f1(Y-1.5)}Z" fill="#f2c9a0"/>`;
-    if(stuff.bag){s+=`<path d="M${f1(X-6)} ${f1(Y-1.6)}Q${f1(X-8.5)} ${f1(Y-12)} ${f1(X-2)} ${f1(Y-13.5)}L${f1(X+2)} ${f1(Y-13.5)}Q${f1(X+8.5)} ${f1(Y-12)} ${f1(X+6)} ${f1(Y-1.6)}Z" fill="#eadcbc" stroke="#b9a37a" stroke-width=".4"/><path d="M${f1(X-2.5)} ${f1(Y-15.5)}L${f1(X)} ${f1(Y-13.4)}L${f1(X+2.5)} ${f1(Y-15.5)}" fill="#eadcbc" stroke="#b9a37a" stroke-width=".4"/><text x="${f1(X)}" y="${f1(Y-6.6)}" font-size="3.6" text-anchor="middle" dominant-baseline="middle" fill="#5b4a2a" font-family="Mali,sans-serif">${stuff.bag} ${ti('kg')}</text>`;return s}
+    if(stuff.bag){s+=`<path d="M${f1(X-6)} ${f1(Y-1.6)}Q${f1(X-8.5)} ${f1(Y-12)} ${f1(X-2)} ${f1(Y-13.5)}L${f1(X+2)} ${f1(Y-13.5)}Q${f1(X+8.5)} ${f1(Y-12)} ${f1(X+6)} ${f1(Y-1.6)}Z" fill="#eadcbc" stroke="#b9a37a" stroke-width=".4"/><path d="M${f1(X-2.5)} ${f1(Y-15.5)}L${f1(X)} ${f1(Y-13.4)}L${f1(X+2.5)} ${f1(Y-15.5)}" fill="#eadcbc" stroke="#b9a37a" stroke-width=".4"/><text x="${f1(X)}" y="${f1(Y-6.6)}" font-size="3.6" text-anchor="middle" dominant-baseline="middle" fill="#5b4a2a" font-family="Mitr,sans-serif">${stuff.bag} ${ti('kg')}</text>`;return s}
     const n=stuff.length,fs=n>2?5.4:6.4,sp=n>2?6:7.2;stuff.forEach((e,i)=>{s+=`<text x="${f1(X+(i-(n-1)/2)*sp)}" y="${f1(Y-5)}" font-size="${fs}" text-anchor="middle" dominant-baseline="middle" class="em">${e}</text>`});return s};
   return `<svg viewBox="0 0 80 40"><polygon points="40,20 34,38 46,38" fill="#3d85c6"/><line x1="${f1(Lx)}" y1="${f1(Ly)}" x2="${f1(Rx)}" y2="${f1(Ry)}" stroke="#b5835a" stroke-width="1.7" stroke-linecap="round"/><circle cx="40" cy="20" r="3.2" fill="#3d85c6"/>${pan(Lx,Ly,left)}${pan(Rx,Ry,right)}</svg>`;
 }
@@ -683,13 +722,56 @@ function pattern(r,items,l){
   return h;
 }
 
+/* ---------- studio games (sudoku, clock, counting) ---------- */
+function sudoku(r,items,l){
+  const n=l===2?6:4,bh=2,bw=n/2,it=sample(r,pad(items,n),n);
+  const base=(y,x)=>(bw*(y%bh)+Math.floor(y/bh)+x)%n;
+  const perm=a=>shuf(r,a),bands=perm([...Array(n/bh).keys()]),stacks=perm([...Array(n/bw).keys()]);
+  const rows=bands.flatMap(b=>perm([...Array(bh).keys()]).map(i=>b*bh+i)),cols=stacks.flatMap(s=>perm([...Array(bw).keys()]).map(i=>s*bw+i)),sym=perm([...Array(n).keys()]);
+  const g=rows.map(y=>cols.map(x=>sym[base(y,x)]));
+  const count=(gr)=>{let c=0;const s=gr.map(x=>x.slice());const ok=(y,x,v)=>{for(let i=0;i<n;i++)if(s[y][i]===v||s[i][x]===v)return false;const y0=y-y%bh,x0=x-x%bw;for(let i=0;i<bh;i++)for(let j=0;j<bw;j++)if(s[y0+i][x0+j]===v)return false;return true};
+    const go=()=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(s[y][x]<0){for(let v=0;v<n;v++)if(ok(y,x,v)){s[y][x]=v;go();s[y][x]=-1;if(c>1)return}return}c++};go();return c};
+  const want=[6,9,18][l],p=g.map(x=>x.slice());let gone=0;
+  for(const k of shuf(r,[...Array(n*n).keys()])){if(gone>=want)break;const y=Math.floor(k/n),x=k%n,v=p[y][x];p[y][x]=-1;if(count(p)===1)gone++;else p[y][x]=v}
+  const grid=`<div class="sud" style="--n:${n};--bw:${bw};--bh:${bh}">${p.map((row,y)=>row.map((v,x)=>`<div class="sc${x%bw===bw-1&&x<n-1?' br':''}${y%bh===bh-1&&y<n-1?' bb':''}">${v<0?`<span class="sol em">${it[g[y][x]][0]}</span>`:`<span class="em">${it[v][0]}</span>`}</div>`).join('')).join('')}</div>`;
+  return `${grid}<div class="sudk">${it.map(x=>`<span class="em">${x[0]}</span>`).join('')}</div>`;
+}
+function clockSVG(h,m,hands){
+  let s='<svg viewBox="-50 -50 100 100" class="clk"><circle r="46" fill="#fff" stroke="currentColor" stroke-width="3"/>';
+  for(let i=0;i<60;i++){const a=i*Math.PI/30,big=i%5===0,r1=big?38:41;s+=`<line x1="${f1(Math.sin(a)*r1)}" y1="${f1(-Math.cos(a)*r1)}" x2="${f1(Math.sin(a)*44)}" y2="${f1(-Math.cos(a)*44)}" stroke="#555" stroke-width="${big?1.6:.6}"/>`}
+  for(let i=1;i<=12;i++){const a=i*Math.PI/6;s+=`<text x="${f1(Math.sin(a)*30)}" y="${f1(-Math.cos(a)*30+.5)}" font-size="9" text-anchor="middle" dominant-baseline="middle" font-family="Mitr,sans-serif" fill="#333">${i}</text>`}
+  const ha=((h%12)+m/60)*Math.PI/6,ma=m*Math.PI/30;
+  const hand=(a,L,w,c)=>`<line x1="0" y1="0" x2="${f1(Math.sin(a)*L)}" y2="${f1(-Math.cos(a)*L)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  s+=`<g class="${hands?'':'sol'}">${hand(ha,19,4.5,hands?'#333':'#d62f2f')}${hand(ma,30,2.6,hands?'#333':'#d62f2f')}</g><circle r="2.6" fill="#333"/>`;
+  return s+'</svg>';
+}
+function clock(r,items,l){
+  const it=sample(r,pad(items,6),6),mins=[[0],[0,30],[0,5,10,15,20,25,30,35,40,45,50,55]][l],used=new Set();
+  return `<div class="clks">${it.map((x,i)=>{let h,m;do{h=ri(r,1,12);m=pick(r,mins)}while(used.has(h*60+m));used.add(h*60+m);
+    const t=`${h}:${String(m).padStart(2,'0')}`,draw=l>0&&i%3===2;
+    return `<div class="ck"><span class="em ckic">${x[0]}</span>${clockSVG(h,m,!draw)}<div class="ckt">${draw?`<b>${t}</b>`:`<div class="box"><span class="sol">${t}</span></div>`}</div></div>`}).join('')}</div>`;
+}
+function counting(r,items,l){
+  const it=pad(items,8),mx=[5,10,20][l];let h='';
+  for(let row=0;row<4;row++){
+    const two=l===2&&row>=2,[A,B]=sample(r,it,2),a=ri(r,two?2:1,two?9:mx),b=two?ri(r,2,9):0,ans=a+b;
+    const grp=(x,k)=>`<div class="cg" style="font-size:${k<=6?6:k<=12?4.4:3.4}cqw">${Array(k).fill(`<span class="em">${x[0]}</span>`).join('')}</div>`;
+    const ch=shuf(r,[...new Set([ans,Math.max(1,ans-1),ans+1,ans+2])].slice(0,3).concat(ans).filter((v,i,s)=>s.indexOf(v)===i)).slice(0,3);if(!ch.includes(ans))ch[0]=ans;
+    h+=`<div class="crow">${grp(A,a)}${two?`<span class="op">+</span>${grp(B,b)}`:''}<div class="cch">${shuf(r,ch).map(v=>`<span class="${v===ans?'ans':''}">${v}</span>`).join('')}</div></div>`;
+  }
+  return h;
+}
+
 const MODES=[
  {id:'ferris',name:'ชิงช้าสวรรค์',mc:'#2a9d8f',age:'5–8 ปี',desc:'หมุนชิงช้าในใจ หาว่าใครไปอยู่ตรงไหน',ins:'ดูภาพชิงช้าสวรรค์ อ่านโจทย์แต่ละข้อ แล้ววงกลมคำตอบที่ถูกต้อง',sk:[1,4,5,3,1,1],gen:ferris},
  {id:'arrows',name:'เดินตามลูกศร',mc:'#5f9a32',age:'4–7 ปี',desc:'เริ่มที่ภาพแรก เดินในตารางตามลูกศรทีละช่อง',ins:'หาภาพแรกในตาราง เดินตามลูกศรทีละช่อง แล้ววาดหรือตัดภาพด้านล่างมาแปะในกรอบ',sk:[2,4,5,1,1,1],gen:arrows},
  {id:'dots',name:'วาดจุดตามแบบ',mc:'#3d7cc9',age:'4–6 ปี',desc:'ระบายจุดให้เหมือนแบบ (ระดับยากต้องกลับด้าน)',ins:'ดูจุดที่ระบายสีทางซ้าย แล้วระบายตารางทางขวาให้เหมือนกัน',sk:[5,4,3,1,1,1],gen:dots},
  {id:'paths',name:'ตามเส้นทาง',mc:'#d0548f',age:'4–7 ปี',desc:'ไล่เส้นทางดูว่าผ่านอะไรตามลำดับ แล้วจับคู่ A–D',ins:'ไล่ตามเส้นทางจากตัวละคร ดูว่าผ่านอะไรตามลำดับ แล้วเขียน A B C หรือ D ลงในกรอบ',sk:[3,5,3,1,1,1],gen:paths},
  {id:'balance',name:'ตาชั่งปริศนา',mc:'#e08a2e',age:'6–9 ปี',desc:'ดูตาชั่งที่สมดุล แล้วหาน้ำหนักของแต่ละภาพ',ins:'ดูตาชั่งที่สมดุล หาว่าแต่ละภาพหนักกี่กิโลกรัม แล้วเติมคำตอบในกรอบ',sk:[1,3,5,2,1,1],gen:balance},
- {id:'pattern',name:'แบบรูปถัดไป',mc:'#8e5cc9',age:'4–7 ปี',isNew:1,desc:'หาว่าภาพไหนต้องมาแทน ? ตามแบบรูป',ins:'ดูแบบรูปของภาพในแต่ละแถว แล้ววงกลมภาพที่ต้องมาแทนเครื่องหมาย ?',sk:[1,3,5,1,2,1],gen:pattern}
+ {id:'pattern',name:'แบบรูปถัดไป',mc:'#8e5cc9',age:'4–7 ปี',isNew:1,desc:'หาว่าภาพไหนต้องมาแทน ? ตามแบบรูป',ins:'ดูแบบรูปของภาพในแต่ละแถว แล้ววงกลมภาพที่ต้องมาแทนเครื่องหมาย ?',sk:[1,3,5,1,2,1],gen:pattern},
+ {id:'sudoku',studio:1,name:'ซูโดกุภาพ',mc:'#c0563b',age:'4–9 ปี',desc:'เติมภาพให้ครบ ไม่ซ้ำในแถว คอลัมน์ และกรอบ',ins:'เติมภาพในช่องว่าง ให้แต่ละแถว แต่ละคอลัมน์ และแต่ละกรอบหนา มีภาพครบไม่ซ้ำกัน',sk:[2,5,5,1,1,1],gen:sudoku},
+ {id:'clock',studio:1,name:'อ่านนาฬิกา',mc:'#2f7fa8',age:'5–9 ปี',desc:'อ่านเวลาจากเข็มนาฬิกา และวาดเข็มตามเวลา',ins:'เขียนเวลาที่นาฬิกาบอกลงในกรอบ ถ้ามีเวลาให้แล้ว ให้วาดเข็มสั้นและเข็มยาวเอง',sk:[3,3,5,2,1,1],gen:clock},
+ {id:'counting',studio:1,name:'นับจำนวน',mc:'#3c9a5f',age:'3–6 ปี',desc:'นับภาพในแต่ละแถว แล้ววงกลมตัวเลขที่ถูก',ins:'นับภาพในแต่ละแถว (ถ้ามี + ให้นับรวมกัน) แล้ววงกลมตัวเลขที่ถูกต้อง',sk:[2,3,5,2,1,1],gen:counting}
 ];
 
 /* ---------- radar ---------- */
@@ -707,38 +789,42 @@ function radar(vals,o={}){
 
 /* ---------- i18n ---------- */
 const I18N={
-th:{title:'แบบฝึกหัดเสริมพัฒนาการ',sub:'ใบงานพิมพ์ได้ เสริมพัฒนาการทีละด้าน (ต้นแบบ)',viewas:'แสดงผลแบบ',admin:'แอดมิน',tcreate:'สร้างแบบฝึกหัด',tdemo:'Demo มุมมองผู้ปกครอง',tset:'ตั้งค่า',baruser:'กำลังดูแบบผู้ปกครอง (เดโม)',back:'กลับมุมมองแอดมิน',
- h1:'1. เลือกโหมด',h2:'2. จำนวนหน้าต่อโหมด',h3:'3. ธีมภาพ',h4:'4. ระดับ',mix:'คละหน้าสลับโหมด',key:'แสดงเฉลย (สำหรับผู้ปกครอง)',acct:'รหัสสมาชิกที่พิมพ์ลงลายน้ำ (ใช้รหัสแทนชื่อจริง ตาม PDPA)',shuffle:'สุ่มชุดใหม่',print:'พิมพ์',
+th:{title:'Worksheet เสริมพัฒนาการ',sub:'Worksheet พิมพ์ได้ เสริมพัฒนาการทีละด้าน (ต้นแบบ)',viewas:'แสดงผลแบบ',admin:'แอดมิน',tcreate:'สร้าง Worksheet',tdemo:'Demo มุมมองผู้ปกครอง',tset:'ตั้งค่า',baruser:'กำลังดูแบบผู้ปกครอง (เดโม)',back:'กลับมุมมองแอดมิน',
+ lgH:'🔎 ตรวจว่าชุดไหนพิมพ์ให้ใครแล้ว',lgNote:'ทุกครั้งที่แอดมินกดพิมพ์ ระบบจะบันทึกรหัสชุด (เลขที่ท้ายกระดาษ) ไว้ และส่งไปแท็บ printed ใน Google Sheet ชุดเดียวกันพิมพ์ให้ลูกค้าหลายคนได้ แต่ระบบจะไม่ให้ลูกค้าคนเดิมได้ชุดซ้ำ',lgBtn:'ค้นหา',stFor:'พิมพ์ให้ลูกค้าคนไหน (ไม่ใส่ก็ได้ = พิมพ์เก็บสต็อก)',lgPh:'รหัสชุด หรือรหัสลูกค้า เช่น W-IQ5-FP96Y0 / TSK-000123',lgNone:'ไม่พบ แปลว่ายังไม่เคยพิมพ์',lgCount:'📊 {s}: พิมพ์แล้ว {n} ชุด / ทำได้ประมาณ 1,000,000,000 ชุด',lgFor:'ลูกค้า {w} ได้ไปแล้ว {n} ชุด',lgDone:'⚠️ ชุดนี้เคยพิมพ์ให้ {w} แล้ว กด ⚡ ผลิตชุดใหม่',lgOther:'(ชุดนี้เคยพิมพ์ให้ลูกค้าคนอื่น {n} คน ใช้ซ้ำกับลูกค้าคนนี้ได้)',
+ stH:'🏭 โรงผลิต Worksheet',st1:'1. เลือกกลุ่ม',st2:'2. เลือกเล่ม / เลเวล',st3:'3. เลือกชุดรูป',st4:'4. ผลิตกี่ชุด (ภาพและโจทย์ไม่ซ้ำกันทุกชุด)',stGo:'⚡ ผลิตชุดใหม่',stNo:'กลุ่มนี้ยังไม่มีเกม ต้องสร้างเกมใหม่ก่อน (อยู่ในแผน)',stRot:'🔁 สลับชุดรูปทุกชุด',stRset:'🎲 สุ่มธีม (ทุกชุดได้ธีมใหม่)',stSum:'{s} · {b} ชุด · ชุดละ {p} หน้า',stAdv:'⚙️ ตั้งค่าละเอียด (เลือกเกมเอง)',pkH:'🎨 คลังชุดรูป (ตัวการ์ตูนของร้าน / รูป AI)',pkNote:'ตั้งชื่อชุดรูป แล้วอัปโหลดรูปตัวการ์ตูนอย่างน้อย 4 รูป ชุดรูปจะขึ้นในขั้นที่ 3 ใช้แทนอีโมจิในทุกเกม',pkUp:'📤 อัปโหลดรูปเข้าชุดนี้',pkAiB:'➕ ดึงรูป AI ที่อนุมัติแล้วเข้าชุดนี้',pkNeedName:'ใส่ชื่อชุดรูปก่อน',pkOk:'ชุด {p} มี {n} รูปแล้ว',pkN:'{n} รูป',pkMin:'ต้องมีอย่างน้อย 4 รูปจึงใช้ได้',pkEmpty:'ยังไม่มีชุดรูป',pkFull:'ที่เก็บในเครื่องเต็ม ลองใช้รูปน้อยลง',
+ h1:'1. เลือกโหมด',skuH:'⚡ ผลิต Worksheet ตาม SKU',skuBatch:'ผลิตกี่ชุด (แต่ละชุดภาพ/โจทย์ไม่ซ้ำ)',skuSave:'💾 บันทึกโหมด/ระดับ/ธีมที่เลือก เป็นค่าของ SKU นี้',skuNone:'— ไม่เลือก SKU (ตั้งเอง) —',skuOk:'ใช้โหมด: {m} · ระดับ {d} · ธีม {t}',skuNo:'SKU นี้ยังไม่มีเกมที่ตรง (เช่น ภาษา/ตัดแปะ/นาฬิกา) ต้องเพิ่มเกมใหม่ในคลังเกมก่อน',skuCov:'ผลิตได้ {a} จาก {b} SKU · ยังไม่มีเกม {c}',skuSaved:'บันทึกแล้ว',skuSet:'ชุด',skuEdited:'(แก้โดยแอดมิน)',h2:'2. จำนวนหน้าต่อโหมด',h3:'3. ธีมภาพ',h4:'4. ระดับ',mix:'คละหน้าสลับโหมด',key:'แสดงเฉลย (สำหรับผู้ปกครอง)',acct:'รหัสสมาชิกที่พิมพ์ลงลายน้ำ (ใช้รหัสแทนชื่อจริง ตาม PDPA)',shuffle:'สุ่มชุดใหม่',print:'พิมพ์',
  toast:'หน้าตัวอย่างใน Claude ปิดการสั่งพิมพ์ไว้ ให้เปิดไฟล์ worksheet-generator.html ในเครื่องแล้วกดพิมพ์',note:'ภาพในต้นแบบยังใช้อีโมจิ จะเปลี่ยนเป็นตัวละคร Tiny Step Kids ทุกหน้ามีรหัสสมาชิกและรหัสชุดติดไว้',
  psize:'ขนาดพรีวิว',small:'เล็ก',med:'กลาง',large:'ใหญ่',focus:'ชุดนี้เน้น {a} และ {b}',none:'ยังไม่ได้เลือกโหมด',sumtxt:'{p} หน้า จาก {m} โหมด · คะแนนเฉลี่ยของแต่ละด้านเต็ม 5',pick1:'เลือกอย่างน้อย 1 โหมด',
  lv0:'ง่าย',lv1:'กลาง',lv2:'ยาก',isnew:'โหมดใหม่',namel:'ชื่อ ............................................ วันที่ ....................',foot:'พิมพ์สำหรับ {a} · ชุด {s} · {d} · ใช้ในบ้านหรือห้องเรียน ห้ามจำหน่ายต่อ',
  profAdd:'เพิ่มโปรไฟล์ลูก',nick:'ชื่อเล่น',born:'เดือนและปีเกิด',start:'เริ่มใช้งาน',noreal:'ไม่ต้องใส่ชื่อจริง รูป หรือโรงเรียน',ageErr:'เลือกเดือนเกิดที่ทำให้ลูกอายุ 0–18 ปี',profOf:'โปรไฟล์ของ {n}',age:'อายุ {y} ปี {m} เดือน · แนะนำเลเวล {l}',del:'ลบข้อมูลลูก',keep:'เราเก็บแค่ชื่อเล่นกับเดือนปีเกิด ลบได้ทุกเมื่อ',
- consentDef:'ฉันเป็นพ่อแม่หรือผู้ปกครองของเด็ก และยินยอมให้ Tiny Step Kids เก็บชื่อเล่นกับเดือนปีเกิดของลูก เพื่อจัดแบบฝึกหัดและแนะนำของเล่นให้เหมาะกับวัย ขอดู แก้ หรือลบข้อมูลได้ทุกเมื่อ',
+ consentDef:'ฉันเป็นพ่อแม่หรือผู้ปกครองของเด็ก และยินยอมให้ Tiny Step Kids เก็บชื่อเล่นกับเดือนปีเกิดของลูก เพื่อจัด Worksheet และแนะนำของเล่นให้เหมาะกับวัย ขอดู แก้ หรือลบข้อมูลได้ทุกเมื่อ',
  uLevel:'เลือกเลเวล',uSkill:'อยากเสริมด้านไหน',uSkillHint:'เลือกได้หลายด้าน ชุดที่ตรงที่สุดจะขึ้นก่อน',uSets:'ชุดในเลเวลนี้',unlock:'ปลดล็อก ฿{p}',open:'เปิดดูและพิมพ์',opened:'เปิดอยู่',pages:'{n} หน้า',needProf:'เพิ่มโปรไฟล์ลูกก่อน แล้วค่อยปลดล็อกชุด',demoPay:'ปลดล็อกแล้ว (เดโม ยังไม่ตัดเงินจริง)',
- mySets:'ชุดของฉัน',spent:'ซื้อแล้ว {c} ชุด รวม ฿{p}',noneOwned:'ยังไม่มีชุดที่ซื้อ',emptyOpen:'เลือกเลเวล แล้วปลดล็อกชุดที่ต้องการ ใบงานจะขึ้นตรงนี้',toys:'ชุดของเล่นแนะนำ',toysAll:'ของเล่นทั้งหมด',bySkill:'ตามทักษะ',byAll:'รอบด้าน',byCareer:'ตามสายอาชีพ',hintSkill:'เลือกได้หลายด้าน ชุดที่ตรงที่สุดจะขึ้นก่อน',hintAll:'ชุดรวมหลายด้านจะขึ้นก่อน เหมาะกับการฝึกให้สมดุล',hintCareer:'เลือกสายที่ลูกสนใจ เป็นแนวทางคร่าวๆ ไม่ใช่การทำนายอนาคต',careerSet:'สาย{c}',recFor:'แนะนำสำหรับ {n}',recNeedProf:'เพิ่มโปรไฟล์ลูกทางซ้ายก่อน แล้วระบบจะช่วยเลือกของเล่นและชุดใบงานให้',recStart:'ทำแบบเช็กสั้น 2 นาที',recIntro:'ตอบตามที่เห็นลูกทำได้ตอนนี้ ระบบจะวาดเรดาร์ของลูก แล้วเลือกของเล่นกับชุดใบงานที่ตรงกับลูกที่สุด',recNote:'แบบทดสอบนี้ฟรี ถ้าลูกทำแบบทดสอบ INNR6 แล้ว ระบบจะใช้ผลนั้นแทนโดยอัตโนมัติ',recSee:'ดูผล',recRedo:'ทำแบบเช็กใหม่',goal:'อยากเน้นแบบไหน',gGap:'เสริมด้านที่ยังอ่อน',gStr:'ต่อยอดด้านที่เด่น',gCar:'ตามสายอาชีพที่สนใจ',strong:'เด่น: {a}',weak:'ควรเสริม: {a}',topToys:'ของเล่น 3 อันดับที่ควรซื้อ',topSets:'ชุดใบงานที่ควรเริ่ม',whyGap:'ช่วยเสริม {k} ที่ลูกได้ {c}/5 ของเล่นนี้ให้ {t}/5',whyStr:'ต่อยอด {k} ที่ลูกเด่นอยู่แล้ว ({c}/5) ของเล่นนี้ให้ {t}/5',whyCar:'ฝึก {k} ซึ่งสำคัญกับสาย{c} ของเล่นนี้ให้ {t}/5',buyToy:'ดูของเล่น',q0:'ยังทำไม่ได้',q4:'ทำได้คล่อง',childRadar:'เรดาร์ของลูก',toyNote:'ข้อมูลตัวอย่าง รอรายการ SKU จริง',yrs:'{a}–{b} ปี',best:'ตรงที่สุด',
+ mySets:'ชุดของฉัน',spent:'ซื้อแล้ว {c} ชุด รวม ฿{p}',noneOwned:'ยังไม่มีชุดที่ซื้อ',emptyOpen:'เลือกเลเวล แล้วปลดล็อกชุดที่ต้องการ Worksheet จะขึ้นตรงนี้',toys:'ชุดของเล่นแนะนำ',toysAll:'ของเล่นทั้งหมด',bySkill:'ตามทักษะ',byAll:'รอบด้าน',byCareer:'ตามสายอาชีพ',hintSkill:'เลือกได้หลายด้าน ชุดที่ตรงที่สุดจะขึ้นก่อน',hintAll:'ชุดรวมหลายด้านจะขึ้นก่อน เหมาะกับการฝึกให้สมดุล',hintCareer:'เลือกสายที่ลูกสนใจ เป็นแนวทางคร่าวๆ ไม่ใช่การทำนายอนาคต',careerSet:'สาย{c}',recFor:'แนะนำสำหรับ {n}',recNeedProf:'เพิ่มโปรไฟล์ลูกทางซ้ายก่อน แล้วระบบจะช่วยเลือกของเล่นและชุด Worksheet ให้',recStart:'ทำแบบเช็กสั้น 2 นาที',recIntro:'ตอบตามที่เห็นลูกทำได้ตอนนี้ ระบบจะวาดเรดาร์ของลูก แล้วเลือกของเล่นกับชุด Worksheet ที่ตรงกับลูกที่สุด',recNote:'แบบทดสอบนี้ฟรี ถ้าลูกทำแบบทดสอบ INNR6 แล้ว ระบบจะใช้ผลนั้นแทนโดยอัตโนมัติ',recSee:'ดูผล',recRedo:'ทำแบบเช็กใหม่',goal:'อยากเน้นแบบไหน',gGap:'เสริมด้านที่ยังอ่อน',gStr:'ต่อยอดด้านที่เด่น',gCar:'ตามสายอาชีพที่สนใจ',strong:'เด่น: {a}',weak:'ควรเสริม: {a}',topToys:'ของเล่น 3 อันดับที่ควรซื้อ',topSets:'ชุด Worksheet ที่ควรเริ่ม',whyGap:'ช่วยเสริม {k} ที่ลูกได้ {c}/5 ของเล่นนี้ให้ {t}/5',whyStr:'ต่อยอด {k} ที่ลูกเด่นอยู่แล้ว ({c}/5) ของเล่นนี้ให้ {t}/5',whyCar:'ฝึก {k} ซึ่งสำคัญกับสาย{c} ของเล่นนี้ให้ {t}/5',buyToy:'ดูของเล่น',q0:'ยังทำไม่ได้',q4:'ทำได้คล่อง',childRadar:'เรดาร์ของลูก',toyNote:'ข้อมูลตัวอย่าง รอรายการ SKU จริง',yrs:'{a}–{b} ปี',best:'ตรงที่สุด',
  lvName:'เลเวล {n}',setName:'ชุด {n}',combo:'รวมหลายด้าน',locked:'ล็อกอยู่',
- sPrice:'ราคา',sPriceSet:'ราคาชุดแบบฝึกหัด ผู้ปกครองจ่ายเฉพาะชุดที่ซื้อ',thPages:'จำนวนหน้าต่อชุด',thBaht:'ราคา (บาท)',sMember:'ราคาสมาชิกรายปี (บาท) ใส่ 0 ถ้าไม่มี',sPriceNote:'ราคาของเล่นแต่ละ SKU จะแก้ได้ในหน้าร้าน (เฟส 2)',
- sModes:'โหมดที่เปิดให้ผู้ปกครอง',sModesNote:'ปิดโหมดที่ยังไม่พร้อม ชุดของโหมดนั้นจะถูกซ่อน',thMode:'โหมด',thOn:'เปิดใช้',sLevels:'เลเวลและชุด',sLevelsNote:'แต่ละเลเวลมีหลายชุด ระบบสร้างชุดตายตัว ผู้ปกครองทุกคนได้ใบงานชุดเดียวกัน',thLevel:'เลเวล',thAge:'อายุ',thSets:'จำนวนชุด',
+ sPrice:'ราคา',sPriceSet:'ราคาชุด Worksheet ผู้ปกครองจ่ายเฉพาะชุดที่ซื้อ',thPages:'จำนวนหน้าต่อชุด',thBaht:'ราคา (บาท)',sMember:'ราคาสมาชิกรายปี (บาท) ใส่ 0 ถ้าไม่มี',sPriceNote:'ราคาของเล่นแต่ละ SKU จะแก้ได้ในหน้าร้าน (เฟส 2)',
+ sModes:'โหมดที่เปิดให้ผู้ปกครอง',sModesNote:'ปิดโหมดที่ยังไม่พร้อม ชุดของโหมดนั้นจะถูกซ่อน',thMode:'โหมด',thOn:'เปิดใช้',sLevels:'เลเวลและชุด',sLevelsNote:'แต่ละเลเวลมีหลายชุด ระบบสร้างชุดตายตัว ผู้ปกครองทุกคนได้ Worksheet ชุดเดียวกัน',thLevel:'เลเวล',thAge:'อายุ',thSets:'จำนวนชุด',
  sPdpa:'ข้อมูลส่วนบุคคล (PDPA)',sPdpaNote:'เก็บข้อมูลเด็กเท่าที่จำเป็น คือชื่อเล่นกับเดือนปีเกิดเท่านั้น ไม่เก็บชื่อจริง รูป หรือโรงเรียน ลายน้ำใช้รหัสสมาชิกแทนชื่อ และผู้ปกครองต้องกดยินยอมก่อนสร้างโปรไฟล์ลูก',sRetain:'ลบบันทึกการพิมพ์อัตโนมัติหลัง (วัน)',sConsent:'ข้อความขอความยินยอม',
  sFest:'ธีมเทศกาลตามปฏิทิน',thTheme:'ธีม',thWhen:'เปิดช่วง',sFestNote:'ธีมทั่วไปเปิดตลอดปี ธีมใหม่ที่ AI เสนอจะเข้าคิวรออนุมัติก่อน',
  fNext:'ใครนั่งอยู่ถัดจาก {x} ไปทางเดียวกับลูกศร',fOpp:'ใครนั่งอยู่ฝั่งตรงข้ามกับ {x}',fRot:'ถ้าชิงช้าหมุนตามลูกศรไป {k} ช่อง ใครจะมาอยู่ตรงที่ {x} นั่งอยู่ตอนนี้',fRotOpp:'ถ้าชิงช้าหมุนตามลูกศรไป {k} ช่อง ใครจะนั่งอยู่ฝั่งตรงข้ามกับ {x}',fCount:'{x} ต้องหมุนตามลูกศรไปกี่ช่อง จึงจะไปอยู่ตรงที่ {y} นั่งอยู่',
- flip:'กลับด้าน<br>ซ้าย-ขวา',kg:'กก.',tilt:'ตาชั่งนี้เอียงถูกไหม',tlib:'คลังเกมตามพัฒนาการ',shOwnerL:'ชีตนี้อยู่ในบัญชีของใคร (ชื่อเรียก ไม่ต้องใส่อีเมล)',shMoveH:'เปลี่ยนคนดูแลหรือย้ายไปชีตใหม่',shMove:'คนใหม่ขอสิทธิ์ผู้แก้ไขชีตเดิมจากเจ้าของคนปัจจุบัน|คนใหม่เปิดชีตเดิม กดเมนู ไฟล์ แล้วเลือก ทำสำเนา สำเนาจะติดข้อมูลทุกแท็บรวมแท็บ sent และโค้ด Apps Script มาด้วย|ในสำเนา เปิด ส่วนขยาย แล้วเลือก Apps Script เปลี่ยน SECRET เป็นรหัสลับใหม่ แล้วบันทึก|กด ทำให้ใช้งานได้ แล้วเลือก การทำให้ใช้งานได้รายการใหม่ แบบ เว็บแอป ตั้งเรียกใช้ในฐานะ ฉัน และผู้มีสิทธิ์เข้าถึง ทุกคน ระบบจะได้ URL ใหม่ที่ทำงานในบัญชีของคนใหม่|admin นำ URL ใหม่และรหัสลับใหม่มาวางในหน้านี้ แก้ชื่อคนดูแล แล้วกด ส่งแถวทดสอบ ดูว่าแถวไปขึ้นในชีตใหม่|ในชีตเดิม เปิด Apps Script แล้วไปที่ จัดการการทำให้ใช้งานได้ กดเก็บถาวรเว็บแอปเดิม URL เก่าจะใช้ไม่ได้อีก|คัดลอกแถวที่เข้าชีตเดิมหลังเวลาทำสำเนา (ดูจากคอลัมน์ date) ไปต่อท้ายในชีตใหม่ แล้วเอาสิทธิ์ของคนเก่าออก',shMoveNote:'แท็บ sent ต้องย้ายไปด้วยทุกครั้ง เพราะเป็นประวัติที่กันไม่ให้ส่งชุดซ้ำ ระยะยาวควรใช้บัญชี Google กลางของร้าน แทนบัญชีส่วนตัวของพนักงาน จะได้ไม่ต้องย้ายบ่อย ตอนนี้ใช้บัญชีของเจ้าของร้าน ไปก่อนได้',recNeedSign:'สมัครสมาชิกด้วยอีเมลทางซ้าย แล้วเพิ่มโปรไฟล์ลูก ลูกจะได้ทำแบบทดสอบพัฒนาการฟรี และระบบจะจัดชุดใบงานกับของเล่นที่เหมาะให้',tHave:'มีรหัสผลจาก INNR16 โหมดลูกไหม',tHow:'วางรหัสจากหน้าผล INNR16 โหมดลูก (TSK1…) หรือจากแบบประเมินพัฒนาการ Tiny Steps (TSKD1…) รหัสไม่มีชื่อลูก',tUse:'ใช้รหัสนี้',tErr:'รหัสไม่ถูกต้อง ต้องขึ้นต้นด้วย TSK1. หรือ TSKD1.',tH:'นิสัยการเล่นจาก INNR16',tNote:'INNR16 วัดนิสัยพื้นฐาน ไม่ได้วัดทักษะ ระบบจึงใช้ผลนี้ช่วยเลือกแบบของเล่นและขนาดชุดที่เข้ากับน้อง ส่วนเรดาร์ทักษะยังมาจากแบบทดสอบพัฒนาการ',tClear:'ลบผลนี้',acctH:'บัญชีของฉัน',acctCode:'รหัสสมาชิก {c}',signUp:'สมัครสมาชิก',signIn:'เข้าสู่ระบบ',email:'อีเมล',pw:'รหัสผ่าน',pwHint:'อย่างน้อย 8 ตัวอักษร',haveAcct:'มีบัญชีแล้ว เข้าสู่ระบบ',noAcct:'ยังไม่มีบัญชี สมัครสมาชิก',signOut:'ออกจากระบบ',emailErr:'อีเมลไม่ถูกต้อง',pwErr:'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร',existsErr:'อีเมลนี้สมัครแล้ว กดเข้าสู่ระบบแทน',loginErr:'อีเมลหรือรหัสผ่านไม่ถูก',needSign:'สมัครหรือเข้าสู่ระบบก่อน',
- under3:'ใบงานเริ่มที่ 3 ปี ตอนนี้ระบบแนะนำของเล่นตามวัยให้ก่อน และสั่งซื้อชุดล่วงหน้าได้',freeTest:'แบบทดสอบพัฒนาการฟรี',srcCheck:'ที่มา: แบบทดสอบฟรีของผู้ปกครอง',srcInnr:'ที่มา: ผล {t} วันที่ {d}',
+ flip:'กลับด้าน<br>ซ้าย-ขวา',kg:'กก.',tilt:'ตาชั่งนี้เอียงถูกไหม',tlib:'คลังเกมตามพัฒนาการ',shOwnerL:'ชีตนี้อยู่ในบัญชีของใคร (ชื่อเรียก ไม่ต้องใส่อีเมล)',shMoveH:'เปลี่ยนคนดูแลหรือย้ายไปชีตใหม่',shMove:'คนใหม่ขอสิทธิ์ผู้แก้ไขชีตเดิมจากเจ้าของคนปัจจุบัน|คนใหม่เปิดชีตเดิม กดเมนู ไฟล์ แล้วเลือก ทำสำเนา สำเนาจะติดข้อมูลทุกแท็บรวมแท็บ sent และโค้ด Apps Script มาด้วย|ในสำเนา เปิด ส่วนขยาย แล้วเลือก Apps Script เปลี่ยน SECRET เป็นรหัสลับใหม่ แล้วบันทึก|กด ทำให้ใช้งานได้ แล้วเลือก การทำให้ใช้งานได้รายการใหม่ แบบ เว็บแอป ตั้งเรียกใช้ในฐานะ ฉัน และผู้มีสิทธิ์เข้าถึง ทุกคน ระบบจะได้ URL ใหม่ที่ทำงานในบัญชีของคนใหม่|admin นำ URL ใหม่และรหัสลับใหม่มาวางในหน้านี้ แก้ชื่อคนดูแล แล้วกด ส่งแถวทดสอบ ดูว่าแถวไปขึ้นในชีตใหม่|ในชีตเดิม เปิด Apps Script แล้วไปที่ จัดการการทำให้ใช้งานได้ กดเก็บถาวรเว็บแอปเดิม URL เก่าจะใช้ไม่ได้อีก|คัดลอกแถวที่เข้าชีตเดิมหลังเวลาทำสำเนา (ดูจากคอลัมน์ date) ไปต่อท้ายในชีตใหม่ แล้วเอาสิทธิ์ของคนเก่าออก',shMoveNote:'แท็บ sent ต้องย้ายไปด้วยทุกครั้ง เพราะเป็นประวัติที่กันไม่ให้ส่งชุดซ้ำ ระยะยาวควรใช้บัญชี Google กลางของร้าน แทนบัญชีส่วนตัวของพนักงาน จะได้ไม่ต้องย้ายบ่อย ตอนนี้ใช้บัญชีของเจ้าของร้าน ไปก่อนได้',recNeedSign:'สมัครสมาชิกด้วยอีเมลทางซ้าย แล้วเพิ่มโปรไฟล์ลูก ลูกจะได้ทำแบบทดสอบพัฒนาการฟรี และระบบจะจัดชุด Worksheet กับของเล่นที่เหมาะให้',tHave:'มีรหัสผลจาก INNR16 โหมดลูกไหม',tHow:'วางรหัสจากหน้าผล INNR16 โหมดลูก (TSK1…) หรือจากแบบประเมินพัฒนาการ Tiny Steps (TSKD1…) รหัสไม่มีชื่อลูก',tUse:'ใช้รหัสนี้',tErr:'รหัสไม่ถูกต้อง ต้องขึ้นต้นด้วย TSK1. หรือ TSKD1.',tH:'นิสัยการเล่นจาก INNR16',tNote:'INNR16 วัดนิสัยพื้นฐาน ไม่ได้วัดทักษะ ระบบจึงใช้ผลนี้ช่วยเลือกแบบของเล่นและขนาดชุดที่เข้ากับน้อง ส่วนเรดาร์ทักษะยังมาจากแบบทดสอบพัฒนาการ',tClear:'ลบผลนี้',acctH:'บัญชีของฉัน',acctCode:'รหัสสมาชิก {c}',signUp:'สมัครสมาชิก',signIn:'เข้าสู่ระบบ',email:'อีเมล',pw:'รหัสผ่าน',pwHint:'อย่างน้อย 8 ตัวอักษร',haveAcct:'มีบัญชีแล้ว เข้าสู่ระบบ',noAcct:'ยังไม่มีบัญชี สมัครสมาชิก',signOut:'ออกจากระบบ',emailErr:'อีเมลไม่ถูกต้อง',pwErr:'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร',existsErr:'อีเมลนี้สมัครแล้ว กดเข้าสู่ระบบแทน',loginErr:'อีเมลหรือรหัสผ่านไม่ถูก',needSign:'สมัครหรือเข้าสู่ระบบก่อน',
+ under3:'Worksheet เริ่มที่ 3 ปี ตอนนี้ระบบแนะนำของเล่นตามวัยให้ก่อน และสั่งซื้อชุดล่วงหน้าได้',freeTest:'แบบทดสอบพัฒนาการฟรี',srcCheck:'ที่มา: แบบทดสอบฟรีของผู้ปกครอง',srcInnr:'ที่มา: ผล {t} วันที่ {d}',
  newPersonal:'สร้างชุดใหม่เฉพาะลูก (ไม่ซ้ำ)',sentNote:'ส่งให้ลูกแล้ว {n} ชุด ชุดใหม่ทุกชุดใช้รหัสโจทย์ที่ไม่เคยส่งให้บัญชีนี้',pTitle:'เลเวล {l} · ชุดเฉพาะลูก #{n}',pMade:'สร้างชุดใหม่แล้ว เลือกด้านตามผลทดสอบของลูก และไม่ซ้ำกับชุดที่เคยได้',
  shH:'เก็บข้อมูลลง Google Sheet',shNote:'ทุกครั้งที่มีคนสมัคร เพิ่มลูก หรือได้ชุดใหม่ ระบบจะส่งหนึ่งแถวไปที่ชีต ชีต sent ใช้เช็กว่าแต่ละบัญชีเคยได้ชุดไหนแล้ว จึงไม่ส่งชุดเดิมซ้ำ',
  shUrlL:'URL เว็บแอปของ Apps Script (ลงท้าย /exec)',shSecretL:'รหัสลับ (ต้องตรงกับ SECRET ในโค้ด)',shMembersL:'แท็บสมาชิก',shChildrenL:'แท็บลูก',shSentL:'แท็บชุดที่ส่งแล้ว',
  shEmailL:'เก็บอีเมลในชีตแบบไหน',emHash:'เข้ารหัส (แนะนำ)',emFull:'เก็บเต็ม',emNone:'ไม่เก็บ',shNickL:'เก็บชื่อเล่นลูก',shBornL:'เก็บเดือนปีเกิดลูก',shPw:'รหัสผ่านจะไม่ถูกส่งไปที่ชีตเด็ดขาด',shTestL:'ส่งแถวทดสอบ',shSentMsg:'ส่งแล้ว ไปดูแท็บ test ในชีต',shNoUrl:'ยังไม่ได้ใส่ URL แถวนี้จึงเก็บไว้ในรายการด้านล่างเท่านั้น',
  shHow:'วิธีตั้งค่า (ทำครั้งเดียว)',shSteps:'สร้าง Google Sheet ใหม่ ตั้งชื่อเช่น Tiny Step Kids data|ในชีตกดเมนู ส่วนขยาย แล้วเลือก Apps Script|ลบโค้ดเดิมทิ้ง วางโค้ดด้านล่าง แล้วเปลี่ยน change-this-secret เป็นรหัสลับของคุณ จากนั้นกดบันทึก|กด ทำให้ใช้งานได้ แล้วเลือก การทำให้ใช้งานได้รายการใหม่ ตั้งประเภทเป็น เว็บแอป ตั้ง เรียกใช้ในฐานะ เป็น ฉัน และ ผู้ที่มีสิทธิ์เข้าถึง เป็น ทุกคน แล้วกดทำให้ใช้งานได้และอนุญาตสิทธิ์|คัดลอก URL เว็บแอปมาวางในช่องด้านบน ใส่รหัสลับให้ตรงกัน แล้วกด ส่งแถวทดสอบ ถ้าชีตมีแท็บ test เพิ่มขึ้นมาแปลว่าใช้ได้|ถ้าแก้โค้ดภายหลัง ต้องกด ทำให้ใช้งานได้ แล้วเลือก จัดการการทำให้ใช้งานได้ และสร้างเวอร์ชันใหม่',
  shCodeL:'โค้ด Apps Script',copy:'คัดลอก',copied:'คัดลอกแล้ว',shOutL:'แถวล่าสุดที่ส่ง',shNone:'ยังไม่มี',
- inH:'เชื่อมผล INNR (ทดสอบ)',inNote:'เมื่อเด็กทำแบบทดสอบ INNR6 เสร็จ ระบบ INNR ส่งผลมาในรูปแบบนี้ เราแปลงคะแนน 0–100 เป็น 1–5 ทั้ง 6 ด้าน แล้วใช้แทนแบบทดสอบฟรี การแนะนำของเล่นและชุดใบงานใช้สูตรเดิม',inBtnL:'นำเข้าให้โปรไฟล์ลูกใน demo',inOk:'นำเข้าแล้ว {v} เปิดแท็บ Demo เพื่อดูผลแนะนำ',inErr:'อ่าน JSON ไม่ได้ ต้องมี scores ครบ FM EF LG LN CR SE',inNoChild:'เพิ่มโปรไฟล์ลูกในแท็บ Demo ก่อน',logout:'ออกจาก admin',gPw:'รหัสผ่าน',gIn:'เข้าสู่ระบบ',gUp:'สร้างบัญชี',gInH:'Welcome',gUpH:'เริ่มต้นฟรี',gUser:'ชื่อผู้ใช้หรืออีเมล',gEmail:'อีเมล',gGoogle:'ดำเนินการต่อด้วย Google',tlTest:'ทำแบบประเมินพัฒนาการฟรี ↗',tlTestS:'ผลทักษะ 6 ด้านจะเข้ากราฟของลูกเอง',tlInnr:'ทำ INNR16 ดูนิสัยการเล่น ↗',tlInnrS:'ใช้ปรับของเล่นและขนาดชุดให้เข้ากับลูก',lpNavTools:'เครื่องมือฟรี',lpToolsH:'เครื่องมือฟรี ใช้ได้เลยไม่ต้องสมัคร',lpToolsP:'ทำแล้วกลับมาที่หน้านี้ ผลจะเข้าโปรไฟล์ลูกให้เอง',gGithub:'ดำเนินการต่อด้วย GitHub',gGhAsk:'ใส่ชื่อผู้ใช้ GitHub ในช่องด้านล่างก่อน (ต้นแบบนี้จำลองการเข้าด้วย GitHub)',gGhErr:'ชื่อผู้ใช้ GitHub ไม่ถูกรูปแบบ',gOr:'หรือ',gGuest:'ลองดูก่อนโดยไม่สมัคร',gBack:'← กลับเว็บไซต์',gErr:'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูก',gNote:'ต้นแบบนี้เก็บบัญชีไว้ในเครื่องนี้เท่านั้น ระบบจริงจะเข้าสู่ระบบผ่าน Supabase (อีเมลและ Google)',gGoogleAsk:'ใส่อีเมล Gmail ในช่องด้านบนก่อน (ต้นแบบนี้จำลองการเข้าด้วย Google)',gGoogleErr:'ใช้ได้กับอีเมล @gmail.com เท่านั้นในต้นแบบนี้',hPill:'ใบงานพัฒนาการเด็ก 0–16 ปี',hTitle:'ทุกก้าวเล็กๆ<br><em>ของลูกสำคัญเสมอ</em>',hSub:'ใบงานที่คัดตามทักษะของลูก ของเล่นที่เหมาะกับวัย และแบบประเมินพัฒนาการฟรี จากครูลูกแพด',hF1:'ใบงานพิมพ์ได้ คัดตาม 6 ทักษะของลูก',hF2:'ของเล่นแนะนำตามวัยและนิสัยของลูก',hF3:'แบบประเมินพัฒนาการฟรี เห็นผลเป็นกราฟ',plogout:'ออกจากระบบ',pbar:'บัญชีผู้ปกครอง',
+ inH:'เชื่อมผล INNR (ทดสอบ)',inNote:'เมื่อเด็กทำแบบทดสอบ INNR6 เสร็จ ระบบ INNR ส่งผลมาในรูปแบบนี้ เราแปลงคะแนน 0–100 เป็น 1–5 ทั้ง 6 ด้าน แล้วใช้แทนแบบทดสอบฟรี การแนะนำของเล่นและชุด Worksheet ใช้สูตรเดิม',inBtnL:'นำเข้าให้โปรไฟล์ลูกใน demo',inOk:'นำเข้าแล้ว {v} เปิดแท็บ Demo เพื่อดูผลแนะนำ',inErr:'อ่าน JSON ไม่ได้ ต้องมี scores ครบ FM EF LG LN CR SE',inNoChild:'เพิ่มโปรไฟล์ลูกในแท็บ Demo ก่อน',logout:'ออกจาก admin',gPw:'รหัสผ่าน',gIn:'เข้าสู่ระบบ',gUp:'สร้างบัญชี',gInH:'Welcome',gUpH:'เริ่มต้นฟรี',gUser:'ชื่อผู้ใช้หรืออีเมล',gEmail:'อีเมล',gGoogle:'ดำเนินการต่อด้วย Google',tlTest:'ทำแบบประเมินพัฒนาการฟรี ↗',tlTestS:'ผลทักษะ 6 ด้านจะเข้ากราฟของลูกเอง',tlInnr:'ทำ INNR16 ดูนิสัยการเล่น ↗',tlInnrS:'ใช้ปรับของเล่นและขนาดชุดให้เข้ากับลูก',lpNavTools:'เครื่องมือฟรี',lpToolsH:'เครื่องมือฟรี ใช้ได้เลยไม่ต้องสมัคร',lpToolsP:'ทำแล้วกลับมาที่หน้านี้ ผลจะเข้าโปรไฟล์ลูกให้เอง',gGithub:'ดำเนินการต่อด้วย GitHub',gGhAsk:'ใส่ชื่อผู้ใช้ GitHub ในช่องด้านล่างก่อน (ต้นแบบนี้จำลองการเข้าด้วย GitHub)',gGhErr:'ชื่อผู้ใช้ GitHub ไม่ถูกรูปแบบ',gOr:'หรือ',gGuest:'ลองดูก่อนโดยไม่สมัคร',gBack:'← กลับเว็บไซต์',gErr:'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูก',gNote:'ต้นแบบนี้เก็บบัญชีไว้ในเครื่องนี้เท่านั้น ระบบจริงจะเข้าสู่ระบบผ่าน Supabase (อีเมลและ Google)',gGoogleAsk:'ใส่อีเมล Gmail ในช่องด้านบนก่อน (ต้นแบบนี้จำลองการเข้าด้วย Google)',gGoogleErr:'ใช้ได้กับอีเมล @gmail.com เท่านั้นในต้นแบบนี้',hPill:'Worksheet พัฒนาการเด็ก 0–16 ปี',hTitle:'ทุกก้าวเล็กๆ<br><em>ของลูกสำคัญเสมอ</em>',hSub:'Worksheet ที่คัดตามทักษะของลูก ของเล่นที่เหมาะกับวัย และแบบประเมินพัฒนาการฟรี จากครูลูกปัท',hF1:'Worksheet พิมพ์ได้ คัดตาม 6 ทักษะของลูก',hF2:'ของเล่นแนะนำตามวัยและนิสัยของลูก',hF3:'แบบประเมินพัฒนาการฟรี เห็นผลเป็นกราฟ',plogout:'ออกจากระบบ',pbar:'บัญชีผู้ปกครอง',
  libH:'เลือกด้านพัฒนาการ',libNote:'เลือกด้านเพื่อดูเกมและชุดที่ฝึกด้านนั้น แก้ชื่อ คำสั่ง หรือคะแนนทักษะได้ แล้วกดดูตัวอย่าง',libAll:'ทุกด้าน',libGames:'เกมในหมวดนี้',libSets:'ชุดที่ขายในหมวดนี้',libPlanned:'เกมที่วางแผนไว้ ({n})',
- edit:'แก้ไข',save:'บันทึก',reset:'คืนค่าเดิม',preview:'ดูตัวอย่าง',closePv:'ปิดตัวอย่าง',pvOf:'กำลังดูตัวอย่าง: {t}',fIns:'คำสั่งบนใบงาน',saved:'บันทึกแล้ว',
+ edit:'แก้ไข',save:'บันทึก',reset:'คืนค่าเดิม',preview:'ดูตัวอย่าง',closePv:'ปิดตัวอย่าง',pvOf:'กำลังดูตัวอย่าง: {t}',fIns:'คำสั่งบน Worksheet',saved:'บันทึกแล้ว',
  stLive:'เปิดขาย',stOff:'ปิดอยู่',stPlan:'วางแผน',stDraft:'ร่าง',stTest:'กำลังทดสอบ',stOk:'อนุมัติแล้ว',noSets:'ยังไม่มีชุดที่เน้นด้านนี้ในเลเวลนี้',noGen:'ยังไม่มีตัวสร้างโจทย์ ทีมพัฒนาต้องเขียนก่อนจึงพิมพ์ได้',
  addH:'วิธีเพิ่มเกมใหม่',addSteps:'แอดมินกรอกไอเดียเกมด้านขวา สถานะเป็น "ร่าง"|ทีมพัฒนาเขียนตัวสร้างโจทย์และเฉลยตามแม่แบบ (ไฟล์เกม 1 ไฟล์ต่อ 1 เกม)|ระบบสุ่มสร้าง 50 ใบเพื่อตรวจว่าทุกข้อมีคำตอบเดียวและตัวหนังสือไม่ทับ สถานะเป็น "กำลังทดสอบ"|แอดมินดูตัวอย่างแล้วกดอนุมัติ ปรับคะแนนทักษะได้|ระบบสร้างชุดตายตัวในแต่ละเลเวลแล้วล็อกขาย สถานะเป็น "เปิดขาย"',addNote:'AI ช่วยคิดไอเดียเกม ภาพ และธีมได้ แต่เกมจะขายได้เมื่อผ่านขั้นที่ 3 และ 4 เท่านั้น',
  newH:'เสนอเกมใหม่',fName:'ชื่อเกม',fCat:'ด้านหลัก',fAge:'ช่วงอายุ (ปี)',fDesc:'เล่นยังไง',fAdd:'เพิ่มเป็นร่าง',delG:'ลบ',
- hdrH:'หัวกระดาษใบงาน',hdrTsk:'Tiny Step Kids',hdrOther:'โลโก้อื่น',hdrName:'ชื่อบนหัวกระดาษ (ใช้เมื่อไม่มีรูป)',hdrUp:'อัปโหลดโลโก้ (PNG/JPG)',hdrClear:'ลบรูปที่อัปโหลด',hdrNote:'โลโก้แสดงเต็มวงไม่ตัดขอบ ถ้าใช้แบรนด์อื่น ต้องเป็นแบรนด์ของเราเองหรือได้รับอนุญาตแล้ว'},
+ hdrH:'หัวกระดาษ Worksheet',hdrTsk:'Tiny Step Kids',hdrOther:'โลโก้อื่น',hdrName:'ชื่อบนหัวกระดาษ (ใช้เมื่อไม่มีรูป)',hdrUp:'อัปโหลดโลโก้ (PNG/JPG)',hdrClear:'ลบรูปที่อัปโหลด',hdrNote:'โลโก้แสดงเต็มวงไม่ตัดขอบ ถ้าใช้แบรนด์อื่น ต้องเป็นแบรนด์ของเราเองหรือได้รับอนุญาตแล้ว'},
 en:{title:'Development worksheets',sub:'Printable worksheets that build one skill at a time (prototype)',viewas:'View as',admin:'Admin',tcreate:'Create worksheets',tdemo:'Demo: parent view',tset:'Settings',baruser:'Viewing as a parent (demo)',back:'Back to admin',
- h1:'1. Pick modes',h2:'2. Pages per mode',h3:'3. Picture theme',h4:'4. Difficulty',mix:'Mix pages across modes',key:'Show answers (for parents)',acct:'Member code printed in the watermark (a code, not a name, for PDPA)',shuffle:'New random set',print:'Print',
+ lgH:'🔎 Look up which sets went to whom',lgNote:'Every admin print records each set code (the number at the bottom of the page) and sends it to the printed tab in Google Sheet. One set can go to many customers, but never twice to the same customer',lgBtn:'Search',stFor:'Printing for which customer (optional; leave empty for stock)',lgPh:'Set code or customer, e.g. W-IQ5-FP96Y0 / TSK-000123',lgNone:'Not found, so it has never been printed',lgCount:'📊 {s}: {n} sets printed / about 1,000,000,000 possible',lgFor:'customer {w} has {n} sets',lgDone:'⚠️ This set was already printed for {w}. Tap ⚡ Make new sets',lgOther:'(printed for {n} other customers before; fine to reuse for this one)',
+ stH:'🏭 Worksheet studio',st1:'1. Pick a group',st2:'2. Pick a book / level',st3:'3. Pick a picture pack',st4:'4. How many sets (every set gets new pictures and puzzles)',stGo:'⚡ Make new sets',stNo:'No game for this group yet; a new game must be built first (planned)',stRot:'🔁 Rotate picture packs per set',stRset:'🎲 Random theme (new theme per set)',stSum:'{s} · {b} sets · {p} pages each',stAdv:'⚙️ Advanced (pick games yourself)',pkH:'🎨 Picture packs (shop characters / AI pictures)',pkNote:'Name a pack, then upload at least 4 character pictures. Packs appear in step 3 and replace emoji in every game',pkUp:'📤 Upload pictures to this pack',pkAiB:'➕ Add approved AI pictures to this pack',pkNeedName:'Enter a pack name first',pkOk:'Pack {p} now has {n} pictures',pkN:'{n} pictures',pkMin:'needs at least 4 pictures',pkEmpty:'No picture packs yet',pkFull:'Browser storage is full; try fewer pictures',
+ h1:'1. Pick modes',skuH:'⚡ Make worksheets by SKU',skuBatch:'How many sets (each set gets new pictures/puzzles)',skuSave:'💾 Save chosen modes/level/theme as this SKU\'s preset',skuNone:'— No SKU (custom) —',skuOk:'Modes: {m} · level {d} · theme {t}',skuNo:'No matching game yet for this SKU (e.g. language, cut & stick, clock). Add a new game in the game library first.',skuCov:'Ready for {a} of {b} SKUs · no game yet: {c}',skuSaved:'Saved',skuSet:'Set',skuEdited:'(edited by admin)',h2:'2. Pages per mode',h3:'3. Picture theme',h4:'4. Difficulty',mix:'Mix pages across modes',key:'Show answers (for parents)',acct:'Member code printed in the watermark (a code, not a name, for PDPA)',shuffle:'New random set',print:'Print',
  toast:'Printing is turned off inside the Claude preview. Open worksheet-generator.html on your device and print from there',note:'Pictures are emoji for now and will become Tiny Step Kids characters. Every page carries the member code and set code',
  psize:'Preview size',small:'Small',med:'Medium',large:'Large',focus:'This set focuses on {a} and {b}',none:'No mode selected',sumtxt:'{p} pages · {m} mode(s) · average score per area, out of 5',pick1:'Pick at least one mode',
  lv0:'Easy',lv1:'Medium',lv2:'Hard',isnew:'New',namel:'Name ............................................ Date ....................',foot:'Printed for {a} · Set {s} · {d} · Home or classroom use only, not for resale',
@@ -774,19 +860,23 @@ const MEN={ferris:['Ferris wheel','Turn the wheel in your head and find who ends
  dots:['Copy the dots','Colour the dots to match the pattern (hard level flips it)','Look at the coloured dots on the left, then colour the grid on the right to match'],
  paths:['Follow the path','Trace the path, note the order of things, then match A–D','Trace each path from the character, see what it passes in order, then write A, B, C or D in the box'],
  balance:['Balance puzzle','Use the balanced scales to find what each picture weighs','Look at the balanced scales, work out how many kilograms each picture weighs, then fill in the boxes'],
- pattern:['What comes next','Find the picture that belongs where the ? is','Look at the pattern in each row, then circle the picture that goes where the ? is']};
-const MAGE={ferris:5,arrows:4,dots:4,paths:4,balance:6,pattern:4};
+ pattern:['What comes next','Find the picture that belongs where the ? is','Look at the pattern in each row, then circle the picture that goes where the ? is'],
+ sudoku:['Picture sudoku','Fill the grid so no picture repeats in a row, column or box','Fill each empty square so every row, column and thick box has each picture once'],
+ clock:['Tell the time','Read the clock hands, then draw hands for a given time','Write the time each clock shows. Where the time is given, draw the short and long hands'],
+ counting:['Counting','Count the pictures in each row and circle the number','Count the pictures in each row (add both groups if there is a +), then circle the right number']};
+const MAGE={ferris:5,arrows:4,dots:4,paths:4,balance:6,pattern:4,sudoku:4,clock:5,counting:3};
+const modeOn=m=>m.studio?adm.on[m.id]===true:adm.on[m.id]!==false;
 const en=()=>adm.lang==='en';
 const ov=(m,k)=>{const e=adm.edits[m.id];return e&&e[adm.lang]&&e[adm.lang][k]||''};
 const mName=m=>ov(m,'name')||(en()?MEN[m.id][0]:m.name), mDesc=m=>ov(m,'desc')||(en()?MEN[m.id][1]:m.desc), mIns=m=>ov(m,'ins')||(en()?MEN[m.id][2]:m.ins);
 const THEN={animals:'Animals',fruit:'Fruit & veg',snack:'Snacks & drinks',vehicle:'Vehicles',xmas:'Christmas',cny:'Chinese New Year',songkran:'Songkran',loy:'Loy Krathong',halloween:'Halloween',mixed:'Mixed',surprise:'Surprise (random per page)'};
-const thName=k=>en()?THEN[k]:(TH[k]?TH[k].name:k==='mixed'?'คละหมวด':'เซอร์ไพรส์ (สุ่มทุกหน้า)');
+const thName=k=>k==='rotate'?ti('stRot'):k==='rset'?ti('stRset'):en()?(THEN[k]||(TH[k]&&TH[k].name)||k):(TH[k]?TH[k].name:k==='mixed'?'คละหมวด (หลายหมวดในหน้าเดียว)':'เซอร์ไพรส์ (สุ่มทุกหน้า)');
 const yrs=(a,b)=>ti('yrs',{a,b});
 
 /* ---------- state ---------- */
-const st={modes:new Set(MODES.map(m=>m.id)),count:4,theme:'animals',level:1,seed:Math.floor(Math.random()*1e9),pw:'420px'};
-try{const sv=JSON.parse(localStorage.getItem('wsgen2')||'null');if(sv){st.modes=new Set(sv.modes);st.count=sv.count;st.theme=sv.theme;st.level=sv.level;st.pw=sv.pw||st.pw;if(sv.acct)$('#acct').value=sv.acct}}catch(e){}
-const save=()=>{try{localStorage.setItem('wsgen2',JSON.stringify({modes:[...st.modes],count:st.count,theme:st.theme,level:st.level,pw:st.pw,acct:$('#acct').value}))}catch(e){}};
+const st={sku:'',batch:1,modes:new Set(MODES.map(m=>m.id)),count:4,theme:'animals',level:1,seed:Math.floor(Math.random()*1e9),pw:'420px'};
+try{const sv=JSON.parse(localStorage.getItem('wsgen2')||'null');if(sv){st.modes=new Set(sv.modes);st.count=sv.count;st.theme=sv.theme;st.level=sv.level;st.pw=sv.pw||st.pw;st.sku=sv.sku||'';st.batch=sv.batch||1;if(sv.acct)$('#acct').value=sv.acct}}catch(e){}
+const save=()=>{try{localStorage.setItem('wsgen2',JSON.stringify({modes:[...st.modes],count:st.count,theme:st.theme,level:st.level,pw:st.pw,sku:st.sku,batch:st.batch,acct:$('#acct').value}))}catch(e){}};
 const adm={on:{},price:0,prices:{4:29,6:39,8:49,10:59},retain:365,consent:'',view:'create',dev:'pc',lang:'en',child:null,ulv:2,uskills:[],umode:'skill',ucar:null,check:null,checking:false,goal:'gap',owned:[],open:null,acct:null,uin:false,amode:'up',psets:[],pcount:0,innr:null,sheet:null,outbox:[],edits:{},custom:[],libk:-1,liblv:3,preview:null,hdr:'tsk',hdrName:'Basic Skill',hdrImg:''};
 try{Object.assign(adm,JSON.parse(localStorage.getItem('wsgen3-adm')||'{}'))}catch(e){}
 MODES.forEach(m=>m.sk0=m.sk.slice());
@@ -802,7 +892,7 @@ const SET_THEMES=['animals','fruit','snack','vehicle'];
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const seasonal=()=>{const m=new Date().getMonth()+1;return m===12?'xmas':m===11?'loy':m===10?'halloween':m===4?'songkran':m<=2?'cny':null};
 function setsOf(L){
-  const on=MODES.filter(m=>adm.on[m.id]!==false&&MAGE[m.id]<=L.b);
+  const on=MODES.filter(m=>modeOn(m)&&MAGE[m.id]<=L.b);
   const car=CAREERS.map(c=>{const sc=m=>m.sk.reduce((a,v,i)=>a+v*c.w[i],0);const top=[...on].sort((a,b)=>sc(b)-sc(a)).slice(0,3);return{id:`L${L.n}-c-${c.id}`,lv:L.n,modes:top.map(m=>m.id),n:L.p,d:L.d,theme:'mixed',career:c.id}});
   const out=on.map((m,i)=>({id:`L${L.n}-${m.id}`,lv:L.n,modes:[m.id],n:L.p,d:L.d,theme:SET_THEMES[(i+L.n)%SET_THEMES.length]}));
   if(on.length>1){const ss=seasonal();out.push({id:`L${L.n}-mix`,lv:L.n,modes:on.slice(0,4).map(m=>m.id),n:L.p,d:L.d,theme:ss||'mixed',combo:1})}
@@ -838,15 +928,94 @@ $('#pages').style.setProperty('--pw',st.pw);
 $('#mix').addEventListener('change',render);
 $('#key').addEventListener('change',()=>$('#pages').classList.toggle('key',$('#key').checked));
 $('#acct').addEventListener('input',()=>{save();render()});
-$('#shuffle').addEventListener('click',()=>{adm.preview=null;st.seed=Math.floor(Math.random()*1e9);render()});
-$('#print').addEventListener('click',()=>{$('#toast').classList.add('on');try{window.print()}catch(e){}});
+$('#shuffle').addEventListener('click',()=>{adm.preview=null;st.seed=freshSeed();render()});
+$('#print').addEventListener('click',()=>{if(!asUser()&&!adm.preview&&authed())logPrint();$('#toast').classList.add('on');try{window.print()}catch(e){}});
+/* ---------- worksheet SKUs (W-*) -> generator presets ---------- */
+const SKU_RAW='W-CT1|Cut&Stick LV.1;W-CT2|Cut&Stick LV.2;W-CT3|Cut&Stick LV.3;W-ฟัง1|การฟัง LV.1;W-ฟัง2|การฟัง LV.2;W-BE1|Baby Exercise Book 1;W-BE2|Baby Exercise Book 2;W-CO1|Counting&Number LV.1;W-CO2|Counting&Number LV.2;W-CO3|Counting&Number LV.3;W-MT1|Math LV.1;W-MT2|Math LV.2;W-WG1|Weight LV.1;W-WG2|Weight LV.2;W-WG3|Weight LV.3;W-MP1|Math Problem LV.1;W-MP2|Math Problem LV.2;W-MP3|Math Problem LV.3;W-MP4|Math Problem LV.4;W-MU1|Multiple Book1;W-CL|Clock&Time;W-FC|Fraction LV.1;W-MN|Money LV.1;W-CH|Chart LV.1;W-MC|Math Crossword LV.1;W-IQ M1|IQ Math Book 1;W-IQ M2|IQ Math Book 2;W-IQ M3|IQ Math Book 3;W-IQ M4|IQ Math Book 4;W-BC1|Basic Coding Book 1;W-CODING1|Coding LV.1;W-CODING2|Coding LV.2;W-CODING3|Coding LV.3;W-CODING4|Coding LV.4;W-CODING5|Coding LV.5;W-CODING6|Coding LV.6;W-FL1|Flow&Coding LV.1;W-FL2|Flow&Coding LV.2;W-FL3|Flow&Coding LV.3;W-TH|Thai Book 1;W-TH VO|Thai Vocab&Alphabet Book 1;W-TR1|Tracing Book 1;W-TR2|Tracing Book 2;W-SH|Shape&Color LV.1;W-FV|Fruit&Vet LV.1;W-BD|Body LV.1;W-MAZE1|Maze LV.1;W-MAZE2|Maze LV.2;W-DP1|Domino LV.1;W-DP2|Domino LV.2;W-DT|Dot to Dot LV.1;W-IQ1|IQ LV.1;W-IQ2|IQ LV.2;W-IQ3|IQ LV.3;W-IQ4|IQ LV.4;W-IQ5|IQ LV.5;W-IQ6|IQ LV.6;W-IQ7|IQ LV.7;W-IQ8|IQ LV.8;W-IQ9|IQ LV.9;W-IQ10|IQ LV.10;W-IQ11|IQ LV.11;W-IQ12|IQ LV.12;W-IQ13|IQ LV.13;W-COLOR|Coloring Book 1;W-JIG|Jigsaw LV.1;W-SU1|Animal Sudoku LV.1;W-SU2|Sudoku LV.2;W-SU3|Sudoku LV.3;W-BB|Build a Block;W-TAN1|Tangram Book 1;W-TAN2|Tangram Book 2;W-EN|English Book 1;W-VO1|Vocab&Alphabet Book 1;W-VO2|Vocab&Alphabet Book 2;W-BV1|Basic Vocab Book 1;W-BV2|Basic Vocab Book 2;W-SS1|Set&Subset Book 1;W-SS2|Set&Subset Book 2;W-IQ READ1|IQ Reading Book 1;W-IQ READ2|IQ Reading Book 2;W-LG1|Logic Game Book 1';
+/* keyword rules: first match wins; [] = no game yet */
+const SKU_RULES=[[/^W-SU/,['sudoku']],[/^W-CL/,['clock']],[/^W-CO\d/,['counting']],[/^W-IQ M/,['balance','pattern']],[/^W-IQ READ/,[]],[/^W-IQ\d/,['ferris','pattern','balance','paths'],'mixed'],[/^W-(WG|MT|MP|MU|MC)/,['balance']],[/^W-CO\d/,['balance','pattern']],[/^W-(BC|CODING)/,['arrows']],[/^W-FL/,['arrows','paths']],[/^W-MAZE/,['paths','arrows']],[/^W-DT/,['dots']],[/^W-TR/,['paths','dots']],[/^W-BE/,['dots','pattern']],[/^W-(SH|DP|SS)/,['pattern']],[/^W-FV/,['pattern','paths'],'fruit'],[/^W-BD/,['pattern']],[/^W-LG/,['ferris','arrows','balance','pattern']]];
+const SKUS=SKU_RAW.split(';').map(x=>{const[sku,name]=x.split('|'),lv=+((name.match(/(?:LV\.|Book ?)(\d+)/)||[])[1]||1);return{sku,name,lv}});
+SKUS.forEach(o=>{const fam=SKUS.filter(x=>x.sku.replace(/\d+$/,'')===o.sku.replace(/\d+$/,'')),mx=Math.max(...fam.map(x=>x.lv));o.d=mx<=1?0:Math.min(2,Math.round((o.lv-1)/(mx-1)*2));const r=SKU_RULES.find(([re])=>re.test(o.sku));o.m=r?r[1]:[];o.th=r&&r[2]||''});
+const skuPre=sku=>{const o=SKUS.find(x=>x.sku===sku);if(!o)return null;const e=(adm.skumap||{})[sku];return e?{...o,...e,edited:1}:o};
+function skuApply(sku){st.sku=sku;st.cat=skuCat(sku);const o=skuPre(sku);adm.preview=null;if(o&&o.m.length){st.modes=new Set(o.m);st.level=o.d;if(o.th)st.theme=o.th;if(o.n)st.count=o.n;st.seed=freshSeed()}save();SEGS.forEach(f=>f());drawModes();drawStudio();render()}
+function drawSku(){
+  if(!$('#skusel'))return;
+  $('#skusel').innerHTML=`<option value="">${ti('skuNone')}</option>`+SKUS.map(o=>{const p=skuPre(o.sku);return`<option value="${esc(o.sku)}"${st.sku===o.sku?' selected':''}>${p.m.length?'✅':'➕'} ${esc(o.sku)} · ${esc(o.name)}</option>`}).join('');
+  const o=st.sku&&skuPre(st.sku),dn=[ti('lv0'),ti('lv1'),ti('lv2')];
+  $('#skuinfo').textContent=!o?'':o.m.length?ti('skuOk',{m:o.m.map(id=>mName(MODES.find(m=>m.id===id))).join(', '),d:dn[o.d],t:thName(o.th||st.theme)})+(o.edited?' '+ti('skuEdited'):''):ti('skuNo');
+  $('#skuinfo').classList.toggle('warn',!!o&&!o.m.length);$('#skusave').hidden=!st.sku;
+  const no=SKUS.filter(x=>!skuPre(x.sku).m.length);
+  $('#skucovS').textContent=ti('skuCov',{a:SKUS.length-no.length,b:SKUS.length,c:no.length});
+  $('#skucovL').innerHTML='<div class="skucl">'+SKUS.map(x=>`<span class="${skuPre(x.sku).m.length?'':'no'}">${esc(x.sku)}</span>`).join('')+'</div>';
+}
+$('#skusel').addEventListener('change',e=>skuApply(e.target.value));
+$('#skusave').addEventListener('click',()=>{if(!st.sku)return;adm.skumap=adm.skumap||{};adm.skumap[st.sku]={m:MODES.filter(m=>st.modes.has(m.id)).map(m=>m.id),d:st.level,th:st.theme,n:st.count};saveAdm();drawSku();$('#skuinfo').textContent+=' · '+ti('skuSaved')});
+seg($('#batch'),[[1,'1'],[3,'3'],[5,'5'],[10,'10'],[20,'20'],[50,'50']],()=>st.batch,v=>{st.batch=+v;save();render()});
+/* ---------- worksheet studio: categories, picture packs ---------- */
+const SCATS=[['iq','🧠','IQ / ตรรกะ','IQ / Logic',/^W-(IQ\d|LG)/],['math','⚖️','คณิต / ตาชั่ง','Math / Weight',/^W-(WG|MT|MP|MU|MC|IQ M)/],['count','🔢','นับเลข','Counting',/^W-CO\d/],['code','🤖','Coding / Flow','Coding / Flow',/^W-(BC|CODING|FL)/],['maze','🌀','เขาวงกต / ลากเส้น / ต่อจุด','Maze / Tracing / Dots',/^W-(MAZE|TR|DT)/],['shape','🔷','รูปทรง / แบบรูป','Shapes / Patterns',/^W-(SH|DP|SS|BE|FV|BD)/],['sudoku','🧩','ซูโดกุ','Sudoku',/^W-SU/],['clock','⏰','นาฬิกา / เวลา','Clock / Time',/^W-CL/],['lang','🔤','ภาษาไทย / อังกฤษ','Thai / English',/^W-(TH|EN|VO|BV|IQ READ|ฟัง)/],['other','✂️','ตัดแปะ / ระบาย / อื่นๆ','Craft / other',/./]];
+const skuCat=sku=>SCATS.find(c=>c[4].test(sku))[0];
+const packs=()=>adm.packs||{};
+function syncPacks(){Object.keys(TH).filter(k=>k.startsWith('pk:')).forEach(k=>delete TH[k]);Object.entries(packs()).forEach(([n,a])=>{if(a.length>=4)TH['pk:'+n]={name:'🎨 '+n,pack:1,items:a.map(x=>['§'+x.id,x.name||n])}})}
+const packImg=()=>{const m={};Object.values(packs()).forEach(a=>a.forEach(x=>m[x.id]=x.th));return m};
+function swapImgs(html){if(html.indexOf('§')<0)return html;const m=packImg();
+  html=html.replace(/<text ([^>]*?)class="em">§([\w-]+)<\/text>/g,(all,at,id)=>{const g=k=>+((at.match(new RegExp('(?:^|\\s)'+k+'="([\\d.-]+)"'))||[])[1]||0);const s=g('font-size')*1.2,x=g('x'),y=g('y');return m[id]?`<image href="${m[id]}" x="${f1(x-s/2)}" y="${f1(y-s/2)}" width="${f1(s)}" height="${f1(s)}"/>`:''});
+  return html.replace(/§([\w-]+)/g,(a,id)=>m[id]?`<img class="emi" src="${m[id]}" alt="">`:'')}
+function logPrint(){const nb=st.batch||1,per=MODES.filter(m=>st.modes.has(m.id)).length*st.count,L=prodLog();
+  for(let b=0;b<nb;b++){const code=setCode(st.sku,st.seed,b,nb);
+    const who=$('#acct').value.trim(),key=code+'|'+who.toUpperCase();if(L[key])continue;L[key]={code,who,sku:st.sku,seed:st.seed,b,theme:st.theme,pages:per,at:new Date().toISOString()};
+    sendRow('printed',{code,customer:who,sku:st.sku||'',theme:st.theme,level:st.level,pages:per})}
+  saveAdm();drawLog()}
+function drawStudio(){
+  if(!$('#stuCat'))return;syncPacks();
+  const cat=st.cat||(st.sku?skuCat(st.sku):'iq'),list=SKUS.filter(o=>skuCat(o.sku)===cat);
+  $('#stuCat').innerHTML=SCATS.map(([id,ic,th,en_])=>{const n=SKUS.filter(o=>skuCat(o.sku)===id),ok=n.filter(o=>skuPre(o.sku).m.length).length;return`<button type="button" data-cat="${id}" aria-pressed="${id===cat}" class="${ok?'':'off'}"><span>${ic}</span><b>${en()?en_:th}</b><small>${ok}/${n.length}</small></button>`}).join('');
+  $('#stuSku').innerHTML=list.map(o=>{const p=skuPre(o.sku);return`<button type="button" data-sku="${esc(o.sku)}" aria-pressed="${st.sku===o.sku}" ${p.m.length?'':'disabled'}>${esc(o.name)}<small>${esc(o.sku)}</small></button>`}).join('')||'';
+  const ok=list.some(o=>skuPre(o.sku).m.length);$('#stuNo').hidden=ok;
+  const th=[...Object.keys(TH).filter(k=>!TH[k].pack),'mixed'],pk=Object.keys(TH).filter(k=>TH[k].pack);
+  $('#stuTh').innerHTML=[...pk.map(k=>[k,TH[k].name]),...(pk.length>1?[['rotate',ti('stRot')]]:[]),['rset',ti('stRset')],...th.map(k=>[k,thName(k)])].map(([k,n])=>`<button type="button" data-th="${esc(k)}" aria-pressed="${st.theme===k}">${esc(n)}</button>`).join('');
+  $('#stuSum').textContent=st.sku?ti('stSum',{s:st.sku,b:st.batch||1,p:MODES.filter(m=>st.modes.has(m.id)).length*st.count}):'';
+  drawSku();drawPacks();drawLog();
+}
+function drawPacks(){if(!$('#pkList'))return;const p=packs();$('#pkName').placeholder=en()?'Pack name e.g. Tiny Step friends':'ชื่อชุดรูป เช่น เพื่อน Tiny Step';
+  $('#pkNames').innerHTML=Object.keys(p).map(n=>`<option value="${esc(n)}">`).join('');
+  $('#pkList').innerHTML=Object.entries(p).map(([n,a])=>`<div class="pk"><b>🎨 ${esc(n)}</b> <small>${ti('pkN',{n:a.length})}${a.length<4?' · '+ti('pkMin'):''}</small><div class="pkimgs">${a.map(x=>`<img src="${x.th}" alt="">`).join('')}</div><button class="mini" type="button" data-pkdel="${esc(n)}">${ti('aiDel')}</button></div>`).join('')||`<p class="note">${ti('pkEmpty')}</p>`}
+$('#stuCat').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;st.cat=b.dataset.cat;const f=SKUS.find(o=>skuCat(o.sku)===st.cat&&skuPre(o.sku).m.length);if(f)skuApply(f.sku);else{st.sku='';drawStudio()}});
+$('#stuSku').addEventListener('click',e=>{const b=e.target.closest('[data-sku]');if(b)skuApply(b.dataset.sku)});
+$('#stuTh').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;st.theme=b.dataset.th;adm.preview=null;save();SEGS.forEach(f=>f());drawStudio();render()});
+$('#stuGo').addEventListener('click',()=>{adm.preview=null;st.seed=freshSeed();render();$('#summary').scrollIntoView({block:'start',behavior:'smooth'})});
+$('#pkFile').addEventListener('change',async e=>{const n=$('#pkName').value.trim();if(!n){$('#pkMsg').textContent=ti('pkNeedName');e.target.value='';return}
+  adm.packs=adm.packs||{};const a=adm.packs[n]=adm.packs[n]||[];
+  for(const f of [...e.target.files].slice(0,24)){const d=await new Promise(res=>{const rd=new FileReader();rd.onload=()=>res(rd.result);rd.readAsDataURL(f)});a.push({id:'p'+Date.now().toString(36)+Math.floor(Math.random()*1e4),th:await thumb(d,200),name:f.name.replace(/\.[^.]+$/,'')})}
+  e.target.value='';try{saveAdm();$('#pkMsg').textContent=ti('pkOk',{n:a.length,p:n})}catch(x){$('#pkMsg').textContent=ti('pkFull')}drawStudio()});
+$('#pkAi').addEventListener('click',()=>{const n=$('#pkName').value.trim();if(!n){$('#pkMsg').textContent=ti('pkNeedName');return}const lib=adm.imglib||[];if(!lib.length){$('#pkMsg').textContent=ti('aiEmpty');return}
+  adm.packs=adm.packs||{};const a=adm.packs[n]=adm.packs[n]||[],have=new Set(a.map(x=>x.id));lib.forEach(x=>{if(!have.has('ai'+x.id))a.push({id:'ai'+String(x.id).replace(/[^\w-]/g,''),th:x.th,name:x.name})});saveAdm();$('#pkMsg').textContent=ti('pkOk',{n:a.length,p:n});drawStudio()});
+
+/* ---------- production log: never print the same set twice ---------- */
+const serOf=seed=>seed.toString(36).toUpperCase().slice(0,6);
+const setCode=(sku,seed,b,nb)=>(sku?sku.replace(/\s/g,'')+'-':'')+serOf(seed)+(nb>1?'-'+(b+1):'');
+const prodLog=()=>adm.prod||(adm.prod={});
+const curWho=()=>$('#acct').value.trim().toUpperCase();
+function freshSeed(){const w=curWho(),used=new Set(Object.values(prodLog()).filter(x=>String(x.who||'').toUpperCase()===w).map(x=>x.seed));let s;do{s=Math.floor(Math.random()*1e9)}while(used.has(s));return s}
+function drawLog(){if(!$('#stuLog'))return;const L=Object.values(prodLog()),mine=st.sku?L.filter(x=>x.sku===st.sku):[];
+  const same=L.filter(x=>x.seed===st.seed&&x.sku===st.sku),w=curWho(),mineDup=same.some(x=>String(x.who||'').toUpperCase()===w),others=new Set(same.map(x=>x.who)).size-(mineDup?1:0);
+  const uniq=new Set(mine.map(x=>x.code)).size,forW=w?new Set(mine.filter(x=>String(x.who||'').toUpperCase()===w).map(x=>x.code)).size:0;
+  $('#stuLog').innerHTML=(st.sku?ti('lgCount',{n:uniq.toLocaleString(),s:esc(st.sku)})+(w?' · '+ti('lgFor',{w:esc(w),n:forW}):''):'')+(mineDup?' <b class="warn">'+ti('lgDone',{w:esc(w)})+'</b>':others>0?' '+ti('lgOther',{n:others}):'');
+  $('#lgQ').placeholder=ti('lgPh');if(document.activeElement!==$('#stFor'))$('#stFor').value=$('#acct').value}
+$('#stFor').addEventListener('input',e=>{$('#acct').value=e.target.value;save();render()});
+$('#stFor').addEventListener('change',()=>{const w=curWho();if(Object.values(prodLog()).some(x=>x.seed===st.seed&&x.sku===st.sku&&String(x.who||'').toUpperCase()===w)){st.seed=freshSeed();render()}});
+$('#lgGo').addEventListener('click',()=>{const q=$('#lgQ').value.trim().toUpperCase().replace(/\s/g,'');if(!q)return;
+  const hit=Object.entries(prodLog()).map(([k,x])=>[x.code||k,x]).filter(([k,x])=>k.toUpperCase().includes(q)||String(x.who||'').toUpperCase().replace(/\s/g,'').includes(q)).slice(0,20);
+  $('#lgRes').innerHTML=hit.length?hit.map(([k,x])=>`<b>${esc(k)}</b> · 👤 ${esc(x.who||(en()?'stock (no customer)':'สต็อก (ไม่ระบุลูกค้า)'))} · ${new Date(x.at).toLocaleString(en()?'en-GB':'th-TH')} · ${esc(thName(x.theme))} · ${x.pages} ${en()?'pages':'หน้า'}`).join('<br>'):ti('lgNone')});
+$('#pkList').addEventListener('click',e=>{const b=e.target.closest('[data-pkdel]');if(!b)return;delete adm.packs[b.dataset.pkdel];if(st.theme==='pk:'+b.dataset.pkdel)st.theme='animals';saveAdm();drawStudio();render()});
+
+
 $('#pages').addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s')e.preventDefault()});
 
 /* ---------- settings ---------- */
 function drawSettings(){
   $('#priceTbl').innerHTML=[4,6,8,10].map(n=>`<tr><td>${ti('pages',{n})}</td><td><input class="pin" type="number" min="0" step="1" data-n="${n}" value="${adm.prices[n]??0}" aria-label="${ti('thBaht')} ${n}"></td></tr>`).join('');
-  $('#modeTbl').innerHTML=MODES.map(m=>`<tr><td>${mName(m)}</td><td><input type="checkbox" data-id="${m.id}" aria-label="${mName(m)}"${adm.on[m.id]===false?'':' checked'}></td></tr>`).join('');
+  $('#modeTbl').innerHTML=MODES.map(m=>`<tr><td>${mName(m)}</td><td><input type="checkbox" data-id="${m.id}" aria-label="${mName(m)}"${modeOn(m)?' checked':''}></td></tr>`).join('');
   $('#lvTbl').innerHTML=LEVELS.map(L=>`<tr><td>${ti('lvName',{n:L.n})} · ${ti(['lv0','lv0','lv1','lv1','lv2','lv2','lv2'][L.n-1])}</td><td>${yrs(L.a,L.b)}</td><td>${setsOf(L).length} · ${ti('pages',{n:L.p})}</td></tr>`).join('');
   const F=en()?[['Chinese New Year','Jan–Feb'],['Children’s Day','Jan'],['Songkran','Apr'],['Halloween','Oct'],['Loy Krathong','Nov'],['Christmas','Dec']]:[['ตรุษจีน','ม.ค.–ก.พ.'],['วันเด็ก','ม.ค.'],['สงกรานต์','เม.ย.'],['ฮาโลวีน','ต.ค.'],['ลอยกระทง','พ.ย.'],['คริสต์มาส','ธ.ค.']];
   $('#festTbl').innerHTML=F.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
@@ -961,16 +1130,16 @@ function render(){
   if(asUser()){drawUser();const s=adm.owned.includes(adm.open)&&allSets().find(x=>x.id===adm.open);
     if(s)spec={list:s.modes.length===1?[...Array(s.n).keys()].map(k=>[s.modes[0],k]):[...Array(s.n).keys()].map(k=>[s.modes[k%s.modes.length],Math.floor(k/s.modes.length)]),seed:s.seed,theme:s.theme,d:s.d,title:setTitle(s)}}
   else if(adm.preview&&allSets().find(x=>x.id===adm.preview)){const s=allSets().find(x=>x.id===adm.preview);spec={list:s.modes.length===1?[...Array(s.n).keys()].map(k=>[s.modes[0],k]):[...Array(s.n).keys()].map(k=>[s.modes[k%s.modes.length],Math.floor(k/s.modes.length)]),seed:s.seed,theme:s.theme,d:s.d,title:setTitle(s)}}
-  else{let list=[];MODES.filter(m=>st.modes.has(m.id)).forEach(m=>{for(let k=0;k<st.count;k++)list.push([m.id,k])});if($('#mix').checked)list=shuf(mul(st.seed^0x5bd1),list);spec={list,seed:st.seed,theme:st.theme,d:st.level}}
+  else{let list=[];const nb=st.batch||1;for(let b=0;b<nb;b++){let one=[];MODES.filter(m=>st.modes.has(m.id)).forEach(m=>{for(let k=0;k<st.count;k++)one.push([m.id,k,b])});if($('#mix').checked)one=shuf(mul((st.seed+b)^0x5bd1),one);list=list.concat(one)}spec={list,seed:st.seed,theme:st.theme,d:st.level,sku:st.sku,nb}}
   {const pv=!asUser()&&adm.preview&&spec&&spec.title;$('#pvbar').hidden=!pv;if(pv)$('#pvtxt').textContent=ti('pvOf',{t:spec.title})}
   $('#print').disabled=!spec||!spec.list.length;
   if(!spec||!spec.list.length){$('#pages').innerHTML=`<p class="empty">${asUser()?ti('emptyOpen'):ti('pick1')}</p>`;$('#summary').hidden=true;return}
   $('#summary').hidden=false;
   const acct=(asUser()&&signedIn()?adm.acct.code:$('#acct').value.trim())||'TSK',serial=spec.seed.toString(36).toUpperCase().slice(0,6);
   const date=new Date().toLocaleDateString(en()?'en-GB':'th-TH',{day:'numeric',month:'short',year:'numeric'});
-  $('#pages').innerHTML=spec.list.map(([id,k],idx)=>{const m=MODES.find(x=>x.id===id),r=mul(spec.seed+MODES.indexOf(m)*104729+k*7919);
-    let tk=spec.theme;if(tk==='surprise')tk=pick(r,Object.keys(TH));const items=tk==='mixed'?allItems:TH[tk].items;const body=m.gen(r,items,spec.d);
-    return `<section class="page" style="--mc:${m.mc}" aria-label="${mName(m)} ${idx+1}"><div class="ph"><span class="mn">${mName(m)}<small>${thName(tk)}</small></span>${hdrLogo()}<span class="no">${idx+1}</span></div><div class="nm">${ti('namel')}</div><div class="ins">${mIns(m)}</div><div class="pb${m.id==='paths'?' pw':''}">${body}</div><div class="pf">${ti('foot',{a:esc(acct),s:serial+'-'+String(idx+1).padStart(2,'0'),d:date})}</div><div class="wm">${esc(acct)} · ${serial}</div></section>`}).join('');
+  $('#pages').innerHTML=spec.list.map(([id,k,b],idx)=>{const m=MODES.find(x=>x.id===id),r=mul(spec.seed+(b||0)*15485863+MODES.indexOf(m)*104729+k*7919);const per=spec.nb>1?spec.list.length/spec.nb:0,pno=per?`${ti('skuSet')} ${(b||0)+1}/${spec.nb} · ${idx%per+1}/${per}`:`${idx+1}/${spec.list.length}`,ser=(spec.sku?spec.sku.replace(/\s/g,'')+'-':'')+serial+(per?'-'+((b||0)+1):'');
+    let tk=spec.theme;if(tk==='rset')tk=pick(mul(spec.seed*7+(b||0)*7919),Object.keys(TH));if(tk==='rotate'){const pk=Object.keys(TH).filter(k=>TH[k].pack);tk=pk.length?pk[(b||0)%pk.length]:'animals'}if(tk==='surprise')tk=pick(r,Object.keys(TH));if(!TH[tk]&&tk!=='mixed')tk='animals';const items=tk==='mixed'?allItems:TH[tk].items;const body=swapImgs(m.gen(r,items,spec.d));
+    return `<section class="page" style="--mc:${m.mc}" aria-label="${mName(m)} ${idx+1}"><div class="ph"><span class="mn">${mName(m)}<small>${thName(tk)}</small></span>${hdrLogo()}<span class="no">${pno}</span></div><div class="nm">${ti('namel')}</div><div class="ins">${mIns(m)}</div><div class="pb${m.id==='paths'?' pw':''}">${body}</div><div class="pf">${ti('foot',{a:esc(acct),s:esc(ser)+'-'+String(per?idx%per+1:idx+1).padStart(2,'0'),d:date})}</div><img class="wmlogo" src="${LOGOC}" alt=""><div class="wm">${esc(acct)} · ${esc(ser)}</div></section>`}).join('');
   const used=[...new Set(spec.list.map(x=>x[0]))].map(id=>MODES.find(m=>m.id===id)),cnt=id=>spec.list.filter(x=>x[0]===id).length;
   const avg=SK_TH.map((_,i)=>used.reduce((a,m)=>a+m.sk[i]*cnt(m.id),0)/spec.list.length);
   $('#bigradar').innerHTML=radar(avg);
@@ -978,6 +1147,7 @@ function render(){
   const foc=ti('focus',{a:rank[0][0],b:rank[1][0]});
   $('#sumh').textContent=spec.title||foc;
   $('#sumtxt').textContent=(spec.title?foc+' · ':'')+ti('sumtxt',{p:spec.list.length,m:used.length});
+  try{drawLog()}catch(e){}
   $('#bars').innerHTML=lab.map((k,i)=>`<li class="${k===rank[0][0]?'top1':''}"><span>${k}</span><span class="tr"><i style="width:${avg[i]/5*100}%"></i></span><span>${avg[i].toFixed(1)}</span></li>`).join('');
 }
 
@@ -990,7 +1160,7 @@ function applyView(){
   $('#v-create').hidden=adm.view==='settings'||adm.view==='library'||adm.view==='members'||adm.view==='lab';$('#v-lab').hidden=adm.view!=='lab';document.body.classList.toggle('lab-on',adm.view==='lab');document.querySelectorAll('#ptabs [data-pv]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.pv===adm.view)));$('#v-members').hidden=adm.view!=='members';$('#v-settings').hidden=adm.view!=='settings';$('#v-library').hidden=adm.view!=='library';
   const lk=needGate();$('#gate').hidden=!lk;document.body.classList.toggle('locked',lk);
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===adm.view)));
-  SEGS.forEach(d=>d());drawGate();drawLanding();{const g=!signedIn();$('#pbarT').textContent=g?ti('guestBar'):ti('pbar');$('#plogout').textContent=g?ti('guestSign'):ti('plogout')}drawModes();drawSettings();drawLibrary();drawImgAdm();drawCov();drawAi();drawMembers();drawHdr();drawSheet();$('#inSteps').innerHTML='';saveAdm();render();
+  SEGS.forEach(d=>d());drawGate();drawLanding();{const g=!signedIn();$('#pbarT').textContent=g?ti('guestBar'):ti('pbar');$('#plogout').textContent=g?ti('guestSign'):ti('plogout')}drawModes();drawStudio();drawSettings();drawLibrary();drawImgAdm();drawCov();drawAi();drawMembers();drawHdr();drawSheet();$('#inSteps').innerHTML='';saveAdm();render();
 }
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.v)return;adm.view=b.dataset.v;applyView()});
 $('#backadmin').addEventListener('click',()=>{adm.view='create';applyView()});
@@ -1025,7 +1195,7 @@ $('#logout').addEventListener('click',()=>{setAuth(false);adm.preview=null;apply
 /* ---------- worksheet header logo ---------- */
 const BSLOGO='';
 I18N.th.hdrBs='Basic Skill';I18N.en.hdrBs='Basic Skill';
-I18N.th.bsNote='โลโก้ Basic Skill ใช้ได้เฉพาะหน้าแอดมินไว้ลองดูก่อน ถ้ายังไม่ยืนยันสิทธิ์ หน้าผู้ปกครองและใบงานที่ขายจะใช้โลโก้ Tiny Step Kids แทนอัตโนมัติ';
+I18N.th.bsNote='โลโก้ Basic Skill ใช้ได้เฉพาะหน้าแอดมินไว้ลองดูก่อน ถ้ายังไม่ยืนยันสิทธิ์ หน้าผู้ปกครองและ Worksheet ที่ขายจะใช้โลโก้ Tiny Step Kids แทนอัตโนมัติ';
 I18N.en.bsNote='The Basic Skill logo shows in admin only, for trying out. Until the rights are confirmed, parent pages and sold sheets switch back to the Tiny Step Kids logo automatically';
 I18N.th.bsOk='ยืนยันว่าเราเป็นเจ้าของแบรนด์นี้หรือได้รับอนุญาตแล้ว';I18N.en.bsOk='We own this brand or are licensed to use it';
 function hdrLogo(){
@@ -1129,7 +1299,7 @@ function makePersonal(){
   if(!adm.child){$('#umsg').textContent=ti('needProf');return}
   const mo=ageOf(adm.child.born),L=LEVELS.find(x=>x.n===lvForAge(mo));
   const cs=childScores(),w=userW()||(cs?cs.map(v=>5.5-v):[1,1,1,1,1,1]);
-  const on=MODES.filter(m=>adm.on[m.id]!==false&&MAGE[m.id]<=L.b).sort((a,b)=>wdot(w,b.sk)-wdot(w,a.sk)).slice(0,3);
+  const on=MODES.filter(m=>modeOn(m)&&MAGE[m.id]<=L.b).sort((a,b)=>wdot(w,b.sk)-wdot(w,a.sk)).slice(0,3);
   if(!on.length)return;
   const used=new Set(allSets().map(s=>s.seed));let n=(adm.pcount||0)+1,seed=hash(adm.acct.code+':'+n);
   while(used.has(seed)){n++;seed=hash(adm.acct.code+':'+n)}
@@ -1373,7 +1543,7 @@ $('#inBtn').addEventListener('click',()=>{const msg=$('#inMsg');
 /* ---------- INNR16 child temperament (6 dims, 0–100) ---------- */
 const TDIM=['act','ada','emo','sen','soc','per'];
 const TNAME={th:['พลังงาน','การปรับตัว','การแสดงอารมณ์','ความไวต่อสิ่งรอบตัว','การเข้าหาคน','ความจดจ่อ'],en:['Energy','Adapting','Emotion','Sensitivity','Meeting people','Focus']};
-const TTIP={th:[['เลือกของเล่นที่ได้ขยับตัว ทำใบงานทีละ 1–2 หน้าแล้วพักขยับ','เลือกของเล่นนั่งโต๊ะ เช่น ต่อบล็อกหรือปริศนาเงียบๆ'],['ใช้ธีมคละหรือธีมเซอร์ไพรส์ได้เลย','ใช้ธีมและเกมแบบเดิมก่อน แล้วค่อยเพิ่มของใหม่ทีละอย่าง'],['เกมทายอารมณ์และเกมผลัดกันเล่นช่วยฝึกรับมืออารมณ์','ชวนเล่าความรู้สึกสั้นๆ หลังเล่นจบ'],['เลือกของเล่นเสียงเบา ผิวสัมผัสนุ่ม และเล่นในที่สงบ','ของเล่นหลายสัมผัส สีสด มีเสียง จะดึงความสนใจได้ดี'],['บอร์ดเกมที่เล่นหลายคนเข้ากับน้อง','เริ่มจากเกมเล่นคนเดียว หรือเล่นกับพ่อแม่แบบตัวต่อตัว'],['ชุดใบงาน 8–10 หน้า และโจทย์ยาวได้','ชุด 4 หน้า ทำทีละหน้า จบเร็วและได้รับคำชมเร็ว']],
+const TTIP={th:[['เลือกของเล่นที่ได้ขยับตัว ทำ Worksheet ทีละ 1–2 หน้าแล้วพักขยับ','เลือกของเล่นนั่งโต๊ะ เช่น ต่อบล็อกหรือปริศนาเงียบๆ'],['ใช้ธีมคละหรือธีมเซอร์ไพรส์ได้เลย','ใช้ธีมและเกมแบบเดิมก่อน แล้วค่อยเพิ่มของใหม่ทีละอย่าง'],['เกมทายอารมณ์และเกมผลัดกันเล่นช่วยฝึกรับมืออารมณ์','ชวนเล่าความรู้สึกสั้นๆ หลังเล่นจบ'],['เลือกของเล่นเสียงเบา ผิวสัมผัสนุ่ม และเล่นในที่สงบ','ของเล่นหลายสัมผัส สีสด มีเสียง จะดึงความสนใจได้ดี'],['บอร์ดเกมที่เล่นหลายคนเข้ากับน้อง','เริ่มจากเกมเล่นคนเดียว หรือเล่นกับพ่อแม่แบบตัวต่อตัว'],['ชุด Worksheet 8–10 หน้า และโจทย์ยาวได้','ชุด 4 หน้า ทำทีละหน้า จบเร็วและได้รับคำชมเร็ว']],
  en:[['Pick toys that get them moving. Do 1–2 sheets, then a movement break','Pick table toys such as blocks or quiet puzzles'],['Mixed or surprise themes work well','Keep familiar themes and games first, then add one new thing at a time'],['Feelings games and turn-taking games help with big emotions','Invite a short chat about feelings after play'],['Choose quiet toys with soft textures, and play somewhere calm','Multi-sense toys with bright colours and sounds hold attention'],['Multi-player board games suit them','Start with solo games or one-to-one play with a parent'],['8–10 page sets and longer puzzles are fine','4-page sets, one sheet at a time, with quick wins and praise']]};
 const TSK_TEST='https://natchanontitle-cloud.github.io/Tinysteptest/',TSK_INNR='https://natchanontitle-cloud.github.io/MBTI-TT/';
 const toolLinks=()=>`<div class="tlinks"><a class="tlink" href="${TSK_TEST}" target="_blank" rel="noopener"><b>📋 ${ti('tlTest')}</b><small>${ti('tlTestS')}</small></a><a class="tlink" href="${TSK_INNR}" target="_blank" rel="noopener"><b>🧩 ${ti('tlInnr')}</b><small>${ti('tlInnrS')}</small></a></div>`;
@@ -1413,7 +1583,7 @@ function readHub(){try{const h=JSON.parse(localStorage.getItem('tsk-hub')||'{}')
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&readHub()){try{render()}catch(e){}}});
 
 /* ---------- AI image library (admin) ---------- */
-Object.assign(I18N.th,{aiH:'คลังรูป AI',aiNote:'ให้ AI วาดรูปใหม่สำหรับธีมใบงาน ทุกรูปต้องผ่านการตรวจของแอดมินก่อนเข้าคลัง คีย์ API เก็บไว้ใน Apps Script เท่านั้น ไม่อยู่ในหน้าเว็บ',aiProv:'ผู้ให้บริการ',aiSubj:'อยากได้รูปอะไร',aiSubjPh:'เช่น ช้างน้อยถือร่ม',aiTheme:'ธีม',aiN:'จำนวนรูปต่อครั้ง',aiKey:'รหัสแอดมินสำหรับสร้างรูป (ADMIN_KEY)',aiSeeP:'ดูคำสั่งที่ส่งให้ AI',aiGo:'สร้างรูป',aiRes:'รอตรวจ',aiLib:'รูปที่อนุมัติแล้ว',aiSetH:'วิธีตั้งค่าครั้งแรก',aiOk:'อนุมัติ',aiNo:'ไม่ใช้',aiDel:'ลบ',aiAll:'ทั้งหมด',aiWait:'กำลังสร้างรูป รอสักครู่…',aiNoSubj:'ใส่ว่าอยากได้รูปอะไรก่อน',aiDemo:'ยังไม่ได้ใส่ URL ของ Apps Script ในหน้าตั้งค่า เลยแสดงรูปตัวอย่างแทน',aiErrAdmin:'รหัสแอดมินไม่ตรงกับ ADMIN_KEY ใน Apps Script',aiErrLimit:'วันนี้สร้างครบ {l} รูปแล้ว ปรับ DAILY_LIMIT ได้ใน Apps Script',aiErr:'สร้างไม่สำเร็จ: {e}',aiDone:'ได้ {n} รูป วันนี้ใช้ไป {u}/{l}',aiEmpty:'ยังไม่มีรูป',aiDemoTag:'ตัวอย่าง',
+Object.assign(I18N.th,{aiH:'คลังรูป AI',aiNote:'ให้ AI วาดรูปใหม่สำหรับธีม Worksheet ทุกรูปต้องผ่านการตรวจของแอดมินก่อนเข้าคลัง คีย์ API เก็บไว้ใน Apps Script เท่านั้น ไม่อยู่ในหน้าเว็บ',aiProv:'ผู้ให้บริการ',aiSubj:'อยากได้รูปอะไร',aiSubjPh:'เช่น ช้างน้อยถือร่ม',aiTheme:'ธีม',aiN:'จำนวนรูปต่อครั้ง',aiKey:'รหัสแอดมินสำหรับสร้างรูป (ADMIN_KEY)',aiSeeP:'ดูคำสั่งที่ส่งให้ AI',aiGo:'สร้างรูป',aiRes:'รอตรวจ',aiLib:'รูปที่อนุมัติแล้ว',aiSetH:'วิธีตั้งค่าครั้งแรก',aiOk:'อนุมัติ',aiNo:'ไม่ใช้',aiDel:'ลบ',aiAll:'ทั้งหมด',aiWait:'กำลังสร้างรูป รอสักครู่…',aiNoSubj:'ใส่ว่าอยากได้รูปอะไรก่อน',aiDemo:'ยังไม่ได้ใส่ URL ของ Apps Script ในหน้าตั้งค่า เลยแสดงรูปตัวอย่างแทน',aiErrAdmin:'รหัสแอดมินไม่ตรงกับ ADMIN_KEY ใน Apps Script',aiErrLimit:'วันนี้สร้างครบ {l} รูปแล้ว ปรับ DAILY_LIMIT ได้ใน Apps Script',aiErr:'สร้างไม่สำเร็จ: {e}',aiDone:'ได้ {n} รูป วันนี้ใช้ไป {u}/{l}',aiEmpty:'ยังไม่มีรูป',aiDemoTag:'ตัวอย่าง',
  aiSteps:'สมัคร API: OpenAI ที่ platform.openai.com หรือ Gemini ที่ aistudio.google.com แล้วสร้าง API key (ตั้งวงเงินต่อเดือนไว้ด้วย)|เปิด Apps Script ตัวเดิมที่ต่อกับ Google Sheet แล้ววางโค้ดชุดใหม่จากหน้าตั้งค่า (มีส่วนสร้างรูปเพิ่มเข้าไปแล้ว)|สร้างโฟลเดอร์ใน Google Drive ชื่อ "คลังรูป AI" แล้วคัดลอก ID จากลิงก์โฟลเดอร์|ใน Apps Script ไปที่ Project Settings > Script Properties แล้วเพิ่ม OPENAI_KEY หรือ GEMINI_KEY, DRIVE_FOLDER_ID, ADMIN_KEY (ตั้งเอง ไม่ใช่รหัสเดียวกับ SECRET) และ DAILY_LIMIT เช่น 20|ถ้าจะเปลี่ยนรุ่นโมเดล ใส่ OPENAI_MODEL หรือ GEMINI_MODEL ได้เลยโดยไม่ต้องแก้โค้ด|Deploy > Manage deployments > Edit > New version แล้วกด Deploy (URL เดิมใช้ต่อได้)|กลับมาหน้านี้ ใส่ ADMIN_KEY ในช่องรหัสแอดมิน แล้วลองสร้าง 1 รูปก่อน',
  aiCost:'ราคาโดยประมาณ ณ ธ.ค. 2026: Gemini ประมาณ 0.04 ดอลลาร์ต่อรูป (ราว 1.5 บาท) ส่วน OpenAI คิดตามขนาดและคุณภาพ ราวไม่กี่สตางค์ถึง 7 บาทต่อรูป ราคาเปลี่ยนบ่อย เช็กหน้าราคาของผู้ให้บริการก่อนเปิดใช้จริง รูปที่ได้ต้องตรวจทุกรูปว่าไม่มีตัวหนังสือแปลกๆ ไม่เหมือนตัวการ์ตูนหรือแบรนด์ของคนอื่น'});
 Object.assign(I18N.en,{aiH:'AI image library',aiNote:'Let AI draw new pictures for worksheet themes. Every picture needs admin approval before it joins the library. API keys stay in Apps Script, never in this page',aiProv:'Provider',aiSubj:'What picture do you want',aiSubjPh:'e.g. a little elephant holding an umbrella',aiTheme:'Theme',aiN:'Pictures per run',aiKey:'Admin key for image generation (ADMIN_KEY)',aiSeeP:'See the prompt sent to the AI',aiGo:'Generate',aiRes:'Waiting for review',aiLib:'Approved pictures',aiSetH:'First-time setup',aiOk:'Approve',aiNo:'Reject',aiDel:'Delete',aiAll:'All',aiWait:'Generating, please wait…',aiNoSubj:'Say what picture you want first',aiDemo:'No Apps Script URL in Settings yet, so these are sample pictures',aiErrAdmin:'The admin key does not match ADMIN_KEY in Apps Script',aiErrLimit:'Today\'s limit of {l} pictures is used up. Change DAILY_LIMIT in Apps Script',aiErr:'Could not generate: {e}',aiDone:'{n} pictures ready. Used today: {u}/{l}',aiEmpty:'No pictures yet',aiDemoTag:'Sample',
@@ -1517,9 +1687,9 @@ $('#memList').addEventListener('click',async e=>{const b=e.target.closest('butto
   $('#memMsg').textContent=ti('memDeleted')+' '+code;drawMembers()});
 
 /* ---------- cart, order text and product images ---------- */
-Object.assign(I18N.th,{cartH:'ตะกร้าสั่งซื้อ',cartAdd:'ใส่ตะกร้า ฿{p}',cartIn:'อยู่ในตะกร้า ✓',cartEmpty:'ยังไม่มีของในตะกร้า เลือกชุดใบงานหรือของเล่นด้านล่างได้เลย',cartTotal:'รวม ฿{p}',cartRm:'เอาออก',cartCopy:'คัดลอกข้อความสั่งซื้อ + รายงานลูก',cartLine:'ส่งทาง LINE',cartPaid:'ชำระแล้ว (เดโม)',cartCopied:'คัดลอกแล้ว วางในแชต LINE หรือ Messenger ของร้านได้เลย',cartPh:'รูปตัวอย่างเร็วๆ นี้',cartNote:'ข้อความมีแค่ชื่อเล่นและอายุของลูก ไม่มีผลคัดกรองอื่น',kSet:'ชุดใบงาน',kToy:'ของเล่น',
+Object.assign(I18N.th,{cartH:'ตะกร้าสั่งซื้อ',cartAdd:'ใส่ตะกร้า ฿{p}',cartIn:'อยู่ในตะกร้า ✓',cartEmpty:'ยังไม่มีของในตะกร้า เลือกชุด Worksheet หรือของเล่นด้านล่างได้เลย',cartTotal:'รวม ฿{p}',cartRm:'เอาออก',cartCopy:'คัดลอกข้อความสั่งซื้อ + รายงานลูก',cartLine:'ส่งทาง LINE',cartPaid:'ชำระแล้ว (เดโม)',cartCopied:'คัดลอกแล้ว วางในแชต LINE หรือ Messenger ของร้านได้เลย',cartPh:'รูปตัวอย่างเร็วๆ นี้',cartNote:'ข้อความมีแค่ชื่อเล่นและอายุของลูก ไม่มีผลคัดกรองอื่น',kSet:'ชุด Worksheet',kToy:'ของเล่น',
  oHead:'🧾 คำสั่งซื้อ Tiny Step Kids',oMem:'รหัสสมาชิก',oKid:'ลูก',oDate:'วันที่',oItems:'รายการ',oTotal:'รวมทั้งหมด',oRep:'📊 สรุปพัฒนาการของลูก (คะแนน 1–5)',oStrong:'จุดเด่น',oGap:'ควรเสริม',oSrc:'ที่มา',oTemp:'สไตล์การเล่น (INNR16)',oCodes:'รหัสผล',oRecT:'ของเล่นที่ระบบแนะนำ',oThanks:'ขอบคุณ 🙏',oFree:'แบบเช็กฟรี',
- imgH:'รูปตัวอย่างสินค้า',imgNote:'ใส่รูปให้ชุดใบงานหรือของเล่น รูปจะขึ้นในตะกร้าและหน้าสรุปสั่งซื้อ ถ้ายังไม่มีรูปจะแสดงกราฟทักษะแทน (ต้นแบบเก็บรูปในเครื่องนี้ ระบบจริงเก็บใน Google Drive)',imgPick:'เลือกสินค้า',imgUp:'อัปโหลดรูป',imgRm:'ลบรูป',imgCount:'มีรูปแล้ว {n} รายการ'});
+ imgH:'รูปตัวอย่างสินค้า',imgNote:'ใส่รูปให้ชุด Worksheet หรือของเล่น รูปจะขึ้นในตะกร้าและหน้าสรุปสั่งซื้อ ถ้ายังไม่มีรูปจะแสดงกราฟทักษะแทน (ต้นแบบเก็บรูปในเครื่องนี้ ระบบจริงเก็บใน Google Drive)',imgPick:'เลือกสินค้า',imgUp:'อัปโหลดรูป',imgRm:'ลบรูป',imgCount:'มีรูปแล้ว {n} รายการ'});
 Object.assign(I18N.en,{cartH:'Order cart',cartAdd:'Add to cart ฿{p}',cartIn:'In cart ✓',cartEmpty:'Your cart is empty. Pick worksheet sets or toys below',cartTotal:'Total ฿{p}',cartRm:'Remove',cartCopy:'Copy order + child report',cartLine:'Send on LINE',cartPaid:'Paid (demo)',cartCopied:'Copied. Paste it into the shop\'s LINE or Messenger chat',cartPh:'Sample photo coming soon',cartNote:'The message holds only your child\'s nickname and age, no screening results',kSet:'Worksheet set',kToy:'Toy',
  oHead:'🧾 Tiny Step Kids order',oMem:'Member code',oKid:'Child',oDate:'Date',oItems:'Items',oTotal:'Total',oRep:'📊 Child development summary (scores 1–5)',oStrong:'Strengths',oGap:'To build',oSrc:'Source',oTemp:'Play style (INNR16)',oCodes:'Result codes',oRecT:'Toys the app suggested',oThanks:'Thank you 🙏',oFree:'free check',
  imgH:'Product sample photos',imgNote:'Add a photo for a worksheet set or toy. It shows in the cart and order summary. Without one, a skill chart shows instead (this prototype keeps photos on this device; the real app keeps them in Google Drive)',imgPick:'Choose item',imgUp:'Upload photo',imgRm:'Remove photo',imgCount:'{n} items have photos'});
@@ -1564,10 +1734,10 @@ $('#imgSel').addEventListener('change',drawImgAdm);
 $('#imgRm').addEventListener('click',()=>{if(adm.imgs)delete adm.imgs[$('#imgSel').value];saveAdm();drawImgAdm()});
 $('#imgFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=async()=>{adm.imgs=adm.imgs||{};adm.imgs[$('#imgSel').value]=await thumb(rd.result,320);try{saveAdm()}catch(x){}e.target.value='';drawImgAdm()};rd.readAsDataURL(f)});
 
-Object.assign(I18N.th,{lpNavModes:'เกมฝึกทักษะ',lpNavSets:'ชุดใบงาน',lpNavToys:'ของเล่น',lpNavMember:'สมาชิก',lpSign:'สมัครสมาชิก',lpHave:'เป็นสมาชิกหรือแอดมินอยู่แล้ว?',lpSignFree:'สมัครฟรี',lpBrowse:'ดูชุดใบงานทั้งหมด',lpHowH:'ใช้งานยังไง',lpHow1:'สมัครฟรีด้วยอีเมลหรือ Google',lpHow2:'เพิ่มโปรไฟล์ลูก แล้วทำแบบเช็กพัฒนาการฟรี',lpHow3:'ระบบแนะนำชุดใบงานและของเล่นที่เหมาะกับลูก',lpHow4:'ซื้อชุดที่ชอบ แล้วพิมพ์ให้ลูกทำที่บ้าน',lpModesH:'เกมฝึกทักษะในใบงาน',lpModesP:'แต่ละเกมฝึกหลายทักษะพร้อมกัน กราฟเล็กๆ บอกว่าเกมไหนเน้นด้านไหน',lpSetsH:'ตัวอย่างชุดใบงาน',lpSetsP:'มี 7 เลเวลตั้งแต่ 3–16 ปี แต่ละเลเวลมีหลายชุดให้เลือก',lpToysH:'ของเล่นแนะนำตามวัย',lpToysP:'คัดตามอายุและทักษะ สมาชิกจะได้คำแนะนำที่ตรงกับลูกโดยเฉพาะ',lpMemH:'ดูฟรี vs สมาชิก',lpFreeH:'ดูได้เลยไม่ต้องสมัคร',lpMemberH:'สมัครสมาชิกฟรี แล้วได้',lpFree:'ดูเกมฝึกทักษะทั้งหมด|ดูชุดใบงานทุกเลเวลและราคา|ดูของเล่นแนะนำตามวัย|ทำแบบประเมินพัฒนาการฟรีบนเว็บไซต์',lpMember:'โปรไฟล์ลูกพร้อมกราฟทักษะ 6 ด้าน|แบบเช็กพัฒนาการฟรี แล้วระบบเลือกชุดให้|ชุดใบงานเฉพาะลูก ไม่ซ้ำกับที่เคยได้|ซื้อชุดใบงานและพิมพ์ได้ทันที|ของเล่นที่แนะนำตรงกับลูก และสั่งซื้อผ่าน LINE ได้|ประวัติชุดที่ซื้อทั้งหมด',lpLock:'🔒 สมัครสมาชิกเพื่อซื้อและพิมพ์',guestBar:'กำลังดูแบบผู้เยี่ยมชม',guestSign:'สมัคร / เข้าสู่ระบบ'});
+Object.assign(I18N.th,{lpNavModes:'เกมฝึกทักษะ',lpNavSets:'ชุด Worksheet',lpNavToys:'ของเล่น',lpNavMember:'สมาชิก',lpSign:'สมัครสมาชิก',lpHave:'เป็นสมาชิกหรือแอดมินอยู่แล้ว?',lpSignFree:'สมัครฟรี',lpBrowse:'ดูชุด Worksheet ทั้งหมด',lpHowH:'ใช้งานยังไง',lpHow1:'สมัครฟรีด้วยอีเมลหรือ Google',lpHow2:'เพิ่มโปรไฟล์ลูก แล้วทำแบบเช็กพัฒนาการฟรี',lpHow3:'ระบบแนะนำชุด Worksheet และของเล่นที่เหมาะกับลูก',lpHow4:'ซื้อชุดที่ชอบ แล้วพิมพ์ให้ลูกทำที่บ้าน',lpModesH:'เกมฝึกทักษะใน Worksheet',lpModesP:'แต่ละเกมฝึกหลายทักษะพร้อมกัน กราฟเล็กๆ บอกว่าเกมไหนเน้นด้านไหน',lpSetsH:'ตัวอย่างชุด Worksheet',lpSetsP:'มี 7 เลเวลตั้งแต่ 3–16 ปี แต่ละเลเวลมีหลายชุดให้เลือก',lpToysH:'ของเล่นแนะนำตามวัย',lpToysP:'คัดตามอายุและทักษะ สมาชิกจะได้คำแนะนำที่ตรงกับลูกโดยเฉพาะ',lpMemH:'ดูฟรี vs สมาชิก',lpFreeH:'ดูได้เลยไม่ต้องสมัคร',lpMemberH:'สมัครสมาชิกฟรี แล้วได้',lpFree:'ดูเกมฝึกทักษะทั้งหมด|ดูชุด Worksheet ทุกเลเวลและราคา|ดูของเล่นแนะนำตามวัย|ทำแบบประเมินพัฒนาการฟรีบนเว็บไซต์',lpMember:'โปรไฟล์ลูกพร้อมกราฟทักษะ 6 ด้าน|แบบเช็กพัฒนาการฟรี แล้วระบบเลือกชุดให้|ชุด Worksheet เฉพาะลูก ไม่ซ้ำกับที่เคยได้|ซื้อชุด Worksheet และพิมพ์ได้ทันที|ของเล่นที่แนะนำตรงกับลูก และสั่งซื้อผ่าน LINE ได้|ประวัติชุดที่ซื้อทั้งหมด',lpLock:'🔒 สมัครสมาชิกเพื่อซื้อและพิมพ์',guestBar:'กำลังดูแบบผู้เยี่ยมชม',guestSign:'สมัคร / เข้าสู่ระบบ'});
 Object.assign(I18N.en,{lpNavModes:'Skill games',lpNavSets:'Worksheet sets',lpNavToys:'Toys',lpNavMember:'Membership',lpSign:'Sign up',lpHave:'Already a member or admin?',lpSignFree:'Sign up free',lpBrowse:'Browse all sets',lpHowH:'How it works',lpHow1:'Sign up free with email or Google',lpHow2:'Add your child, then take the free development check',lpHow3:'Get worksheet sets and toys that fit your child',lpHow4:'Buy the sets you like and print them at home',lpModesH:'Skill games in our worksheets',lpModesP:'Each game trains several skills at once. The small chart shows what it focuses on',lpSetsH:'Sample worksheet sets',lpSetsP:'7 levels from age 3 to 16, with several sets in each level',lpToysH:'Toy ideas by age',lpToysP:'Picked by age and skill. Members get suggestions made for their child',lpMemH:'Free vs member',lpFreeH:'Free to browse, no account needed',lpMemberH:'Sign up free and you get',lpFree:'See every skill game|See every set at every level, with prices|See toy ideas by age|Take the free development check on our website',lpMember:'A child profile with a 6-skill chart|A free development check that picks sets for you|Personal sets that never repeat|Buy sets and print right away|Toy suggestions for your child, ordered through LINE|A history of every set you bought',lpLock:'🔒 Sign up to buy and print',guestBar:'Browsing as a guest',guestSign:'Sign up / Log in'});
 function drawLanding(){if(!$('#lpModes'))return;$('#lpTools').innerHTML=toolLinks();
-  $('#lpModes').innerHTML=MODES.map(m=>`<div class="lpc">${radar(m.sk,{mini:1,col:m.mc||'#8b5cf6'})}<div><b>${esc(mName(m))}</b><small>${esc(m.age||'')} · ${topSk(m.sk)}</small></div><p class="lpt">${esc(mDesc(m))}</p></div>`).join('');
+  $('#lpModes').innerHTML=MODES.filter(modeOn).map(m=>`<div class="lpc">${radar(m.sk,{mini:1,col:m.mc||'#8b5cf6'})}<div><b>${esc(mName(m))}</b><small>${esc(m.age||'')} · ${topSk(m.sk)}</small></div><p class="lpt">${esc(mDesc(m))}</p></div>`).join('');
   const sets=[LEVELS[1],LEVELS[3],LEVELS[5]].flatMap(L=>setsOf(L).slice(0,2));
   $('#lpSets').innerHTML=sets.map(s=>`<div class="lpc">${radar(s.sk,{mini:1,col:'#8b5cf6'})}<div><b>${setTitle(s)}</b><small>${ti('pages',{n:s.n})} · ${thName(s.theme)} · ฿${priceOf(s)}</small></div><p class="lock">${ti('lpLock')}</p></div>`).join('');
   const toys=[0,3,4,7,9,10].map(i=>TOYS[i]).filter(Boolean);
@@ -1579,7 +1749,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#gmodal').hidde
 $('#gbrowse').addEventListener('click',()=>{setUser('guest');adm.view='demo';saveAdm();applyView();scrollTo(0,0)});
 /* ---------- Coding & Thinking Lab (module in lab/) ---------- */
 window.TSKHost={get adm(){return adm},get TOYS(){return TOYS},applyView,saveAdm,signedIn,childRef,sendRow,radar,ageOf,wdot,authed,SK_TH,SK_EN};
-Object.assign(I18N.th,{tlab:'🧪 Lab',ptWs:'🧩 แบบฝึกหัดและของเล่น',ptLab:'🧪 Coding & Thinking Lab',lpNavLab:'Coding Lab',lpLabH:'ใหม่! Coding & Thinking Lab',lpLabP:'ฝึกคิดแบบนักโค้ดตัวน้อย: การคิดเชิงคำนวณ โค้ดดิ้ง และทักษะสมอง EF ผ่านเกมและภารกิจ แยกจากแบบประเมินพัฒนาการ ใช้คู่กันหรือแยกกันก็ได้',lpLab1:'เรียนรู้ 16 ทักษะ พร้อมกิจกรรมทำที่บ้าน',lpLab2:'ฝึกทีละทักษะ และโจทย์ผสม 3 ระดับ',lpLab3:'ภารกิจใหญ่ Save the Magic Forest',lpLab4:'สมุดแบบฝึก A4 ขาวดำ พร้อมเฉลย',lpLabBtn:'ลองเล่น Lab ฟรี'});
+Object.assign(I18N.th,{tlab:'🧪 Lab',ptWs:'🧩 Worksheet และของเล่น',ptLab:'🧪 Coding & Thinking Lab',lpNavLab:'Coding Lab',lpLabH:'ใหม่! Coding & Thinking Lab',lpLabP:'ฝึกคิดแบบนักโค้ดตัวน้อย: การคิดเชิงคำนวณ โค้ดดิ้ง และทักษะสมอง EF ผ่านเกมและภารกิจ แยกจากแบบประเมินพัฒนาการ ใช้คู่กันหรือแยกกันก็ได้',lpLab1:'เรียนรู้ 16 ทักษะ พร้อมกิจกรรมทำที่บ้าน',lpLab2:'ฝึกทีละทักษะ และโจทย์ผสม 3 ระดับ',lpLab3:'ภารกิจใหญ่ Save the Magic Forest',lpLab4:'สมุดแบบฝึก A4 ขาวดำ พร้อมเฉลย',lpLabBtn:'ลองเล่น Lab ฟรี'});
 Object.assign(I18N.en,{tlab:'🧪 Lab',ptWs:'🧩 Worksheets & toys',ptLab:'🧪 Coding & Thinking Lab',lpNavLab:'Coding Lab',lpLabH:'New! Coding & Thinking Lab',lpLabP:'Think like a little coder: computational thinking, coding and executive-function skills through games and missions. It is separate from the development check, so use them together or on their own.',lpLab1:'Learn 16 skills with at-home activities',lpLab2:'Skill practice and mixed challenges at 3 levels',lpLab3:'Grand Challenge: Save the Magic Forest',lpLab4:'A4 black-and-white workbooks with answer keys',lpLabBtn:'Try the Lab free'});
 $('#glab').addEventListener('click',()=>{setUser('guest');adm.view='lab';saveAdm();applyView();scrollTo(0,0)});
 $('#ptabs').addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(!b)return;adm.view=b.dataset.pv;applyView();scrollTo(0,0)});

@@ -10,7 +10,7 @@ Open it at `/Tinystep-toy/#lab`, from the landing page ("Try the Lab free"), fro
 |---|---|
 | `lab-data.js` | Pure data and generators, no DOM: 16 skills, mapping onto the 6 Tiny Step axes, content banks, item generators, robot world, Integrated and Grand Challenge definitions. Exposes `window.TSKLabData`. |
 | `lab.js` | UI: the 6 sections, item renderers, robot editor with 3-step hints, Thinking Games, progress store, workbook builder and print. Exposes `window.TSKLab`. |
-| `lab.css` | Styles, using the app's design (white and light blue, purple `#8B5CF6` pills, radius 24, Nunito, Fredoka One, Mali). Includes the A4 print styles. |
+| `lab.css` | Styles, using the app's design (white and light blue, purple `#8B5CF6` pills, radius 24, Nunito, Fredoka One, Mitr). Includes the A4 print styles. |
 
 `index.html` only adds: the CSS/JS includes, `<section id="v-lab">`, the parent switcher `#ptabs`, an admin tab, a landing section, a `window.TSKHost` bridge, `adm.view === 'lab'` handling in `applyView()`, and one call to `TSKLab.recBox(w)` inside `drawRec()`.
 
