@@ -1,9 +1,9 @@
 /* Tiny Step Kids · Coding & Thinking Lab — uses the app's look: white + light blue, purple #8B5CF6 pills, radius 24 */
 #v-lab{max-width:1500px;margin:0 auto;padding:12px 20px 48px}
-.lab{display:grid;gap:16px;color:#3b3355;font-family:Nunito,Mali,"IBM Plex Sans Thai",system-ui,sans-serif}
-html[lang=th] .lab{font-family:Mali,"IBM Plex Sans Thai",Nunito,sans-serif}
-.lab h1,.lab h2,.lab h3{font-family:'Fredoka One',Mali,Nunito,sans-serif;font-weight:700;font-synthesis:none;color:#3b3355;margin:0}
-html[lang=th] .lab h1,html[lang=th] .lab h2,html[lang=th] .lab h3{font-family:Mali,'Fredoka One',sans-serif}
+.lab{display:grid;gap:16px;color:#3b3355;font-family:Nunito,Mitr,"Noto Sans Thai Looped",system-ui,sans-serif}
+html[lang=th] .lab{font-family:Mitr,"Noto Sans Thai Looped",Nunito,sans-serif}
+.lab h1,.lab h2,.lab h3{font-family:'Fredoka One',Mitr,Nunito,sans-serif;font-weight:700;font-synthesis:none;color:#3b3355;margin:0}
+html[lang=th] .lab h1,html[lang=th] .lab h2,html[lang=th] .lab h3{font-family:Mitr,'Fredoka One',sans-serif}
 .lbhead{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#AEE6F5,#d4f0ff 55%,#fef9ff);border-radius:24px;padding:22px 24px;border:2px solid #e8f4fd}
 .lbhead h1{font-size:clamp(26px,3.4vw,38px)}
 .lbhead p{margin:4px 0 0;color:#5b5675}
@@ -116,7 +116,7 @@ html[lang] .lbmem:not(.pop){font-size:clamp(18px,3vw,26px)}
 .rbgrid.shake{animation:lbshake .35s}
 @keyframes lbshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .rbvar{font-weight:800;font-size:18px;margin:0;background:#fff7e6;border-radius:14px;padding:6px 12px;justify-self:start}
-.rbright h3{font-size:17px;display:flex;gap:8px;align-items:center}.rbright h3 small{font-family:Nunito,Mali,sans-serif;font-size:13px;color:#6b6880}
+.rbright h3{font-size:17px;display:flex;gap:8px;align-items:center}.rbright h3 small{font-family:Nunito,Mitr,sans-serif;font-size:13px;color:#6b6880}
 .rbright h3 small.over{color:#c2410c}
 .rbprog{display:flex;flex-wrap:wrap;gap:6px;min-height:58px;background:#f5f0ff;border-radius:16px;padding:8px}
 .rbblk{font:inherit;font-size:24px;min-width:52px;height:48px;border-radius:12px;border:2px solid #c4b5fd;background:#fff;cursor:pointer;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:2px;padding:0 6px}
@@ -179,7 +179,7 @@ html[lang] .lbmem:not(.pop){font-size:clamp(18px,3vw,26px)}
 .wbbook{zoom:.55;display:grid;gap:20px;justify-content:center}
 @media(max-width:700px){.wbbook{zoom:.38}}
 /* printable pages: A4, black & white */
-.wbpage{width:210mm;height:297mm;background:#fff;color:#111;padding:14mm 14mm 18mm;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:6mm;font-family:Mali,"IBM Plex Sans Thai",Nunito,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.12);overflow:hidden}
+.wbpage{width:210mm;height:297mm;background:#fff;color:#111;padding:14mm 14mm 18mm;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:6mm;font-family:Mitr,"Noto Sans Thai Looped",Nunito,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.12);overflow:hidden}
 .wbpage *{color:#111}
 .wbfoot{position:absolute;left:14mm;right:14mm;bottom:8mm;display:flex;justify-content:space-between;font-size:9pt;border-top:.4mm solid #111;padding-top:2mm}
 .wbitem{flex:1 1 0;border:.5mm solid #111;border-radius:5mm;padding:5mm;display:flex;flex-direction:column;gap:3mm;min-height:0;overflow:hidden}
@@ -213,7 +213,7 @@ html[lang] .lbmem:not(.pop){font-size:clamp(18px,3vw,26px)}
 .wbpage.cover{justify-content:center}
 .wbcov{display:grid;gap:5mm;text-align:center;justify-items:center}
 .wbbrand{font-family:'Fredoka One',Nunito,sans-serif;font-size:16pt;letter-spacing:.08em;margin:0}
-.wbcov h1{font-family:'Fredoka One',Mali,sans-serif;font-size:34pt;line-height:1.15;margin:0}
+.wbcov h1{font-family:'Fredoka One',Mitr,sans-serif;font-size:34pt;line-height:1.15;margin:0}
 .wbrobotbig{font-size:40pt;margin:0;filter:grayscale(1)}
 .wbname{font-size:15pt;margin:0}.wbname span{display:inline-block;min-width:70mm;border-bottom:.5mm solid #111;text-align:left}
 .wbsk{display:flex;flex-wrap:wrap;gap:2mm;justify-content:center;max-width:160mm}.wbsk span{border:.35mm solid #111;border-radius:10mm;padding:1mm 3mm;font-size:10.5pt}
