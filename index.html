@@ -1045,8 +1045,8 @@ function swapImgs(html){if(html.indexOf('§')<0)return html;const m=packImg();
   return html.replace(/§([\w-]+)/g,(a,id)=>m[id]?`<img class="emi" src="${m[id]}" alt="">`:'')}
 function logPrint(){const nb=st.batch||1,per=MODES.filter(m=>st.modes.has(m.id)).length*st.count,L=prodLog();
   for(let b=0;b<nb;b++){const code=setCode(st.sku,st.seed,b,nb);
-    const who=$('#acct').value.trim(),key=code+'|'+who.toUpperCase();if(L[key])continue;L[key]={code,who,alt:Object.keys(st.alt||{}).length?{...st.alt}:undefined,sku:st.sku,seed:st.seed,b,theme:st.theme,pages:per,at:new Date().toISOString()};
-    sendRow('printed',{code,swapped_pages:Object.entries(st.alt||{}).map(([i,n])=>(+i+1)+'x'+n).join(' '),customer:who,sku:st.sku||'',theme:st.theme,level:st.level,pages:per})}
+    const who=$('#acct').value.trim(),key=code+'|'+who.toUpperCase();if(L[key])continue;L[key]={code,who,alt:Object.keys(st.alt||{}).length?{...st.alt}:undefined,sku:st.sku,seed:st.seed,b,theme:st.theme,pages:per,at:new Date().toISOString(),by:SS.get('tsk-staff')||'Admin'};
+    sendRow('printed',{code,swapped_pages:Object.entries(st.alt||{}).map(([i,n])=>(+i+1)+'x'+n).join(' '),customer:who,sku:st.sku||'',theme:st.theme,level:st.level,pages:per,printed_by:SS.get('tsk-staff')||'Admin'})}
   saveAdm();drawLog()}
 function drawStudio(){
   if(!$('#stuCat'))return;syncPacks();
@@ -1089,11 +1089,11 @@ $('#stFor').addEventListener('input',e=>{$('#acct').value=e.target.value;save();
 $('#stFor').addEventListener('change',()=>{const w=curWho();if(Object.values(prodLog()).some(x=>x.seed===st.seed&&x.sku===st.sku&&String(x.who||'').toUpperCase()===w)){st.seed=freshSeed();render()}});
 $('#lgGo').addEventListener('click',()=>{const q=$('#lgQ').value.trim().toUpperCase().replace(/\s/g,'');if(!q)return;
   const hit=Object.entries(prodLog()).map(([k,x])=>[x.code||k,x]).filter(([k,x])=>k.toUpperCase().includes(q)||String(x.who||'').toUpperCase().replace(/\s/g,'').includes(q)).slice(0,20);
-  $('#lgRes').innerHTML=hit.length?hit.map(([k,x])=>`<b>${esc(k)}</b> · 👤 ${esc(x.who||(en()?'stock (no customer)':'สต็อก (ไม่ระบุลูกค้า)'))} · ${new Date(x.at).toLocaleString(en()?'en-GB':'th-TH')} · ${x.manual?'📒 '+ti('osTag')+(x.sku?' · '+esc(x.sku):'')+(x.note?' · '+esc(x.note):''):esc(thName(x.theme))+' · '+x.pages+' '+(en()?'pages':'หน้า')}`).join('<br>'):ti('lgNone')});
+  $('#lgRes').innerHTML=hit.length?hit.map(([k,x])=>`<b>${esc(k)}</b> · 👤 ${esc(x.who||(en()?'stock (no customer)':'สต็อก (ไม่ระบุลูกค้า)'))} · ${new Date(x.at).toLocaleString(en()?'en-GB':'th-TH')}${x.by?' · 🛠 '+esc(x.by):''} · ${x.manual?'📒 '+ti('osTag')+(x.sku?' · '+esc(x.sku):'')+(x.note?' · '+esc(x.note):''):esc(thName(x.theme))+' · '+x.pages+' '+(en()?'pages':'หน้า')}`).join('<br>'):ti('lgNone')});
 
 $('#osAdd').addEventListener('click',()=>{const w=$('#osWho').value.trim(),sku=$('#osSku').value.trim().toUpperCase().replace(/\s/g,''),code=$('#osCode').value.trim().toUpperCase().replace(/\s/g,''),n=Math.max(1,Math.min(200,+$('#osN').value||1)),note=$('#osNoteIn').value.trim();
   if(!w||!sku){$('#osRes').textContent=ti('osNeed');return}const L=prodLog(),at=new Date().toISOString(),base='OLD-'+sku+'-'+Date.now().toString(36).toUpperCase();
-  for(let i=0;i<n;i++){const c=code?(n>1?code+'-'+(i+1):code):base+(n>1?'-'+(i+1):'');L[c+'|'+w.toUpperCase()]={code:c,who:w,sku,seed:null,b:0,theme:'',pages:0,at,manual:1,note};sendRow('printed',{code:c,customer:w,sku,note:(note?note+' · ':'')+'manual'})}
+  for(let i=0;i<n;i++){const c=code?(n>1?code+'-'+(i+1):code):base+(n>1?'-'+(i+1):'');L[c+'|'+w.toUpperCase()]={code:c,who:w,sku,seed:null,b:0,theme:'',pages:0,at,manual:1,note,by:SS.get('tsk-staff')||'Admin'};sendRow('printed',{code:c,customer:w,sku,note:(note?note+' · ':'')+'manual'})}
   saveAdm();$('#osRes').textContent=ti('osOk',{n,w});$('#osCode').value='';$('#osNoteIn').value='';drawLog()});
 $('#pages').addEventListener('click',e=>{const b=e.target.closest('[data-rr]');if(!b)return;const i=+b.dataset.rr;st.alt=st.alt||{};st.alt[i]=(st.alt[i]||0)+1;render()});
 $('#pkList').addEventListener('click',e=>{const b=e.target.closest('[data-pkdel]');if(!b)return;delete adm.packs[b.dataset.pkdel];if(st.theme==='pk:'+b.dataset.pkdel)st.theme='animals';saveAdm();drawStudio();render()});
@@ -1258,11 +1258,11 @@ $('#backadmin').addEventListener('click',()=>{adm.view='create';applyView()});
 /* ---------- admin gate (prototype only: real app needs server auth) ---------- */
 const SMEM={},SS={get:k=>{if(k in SMEM)return SMEM[k];try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{SMEM[k]=String(v);try{sessionStorage.setItem(k,String(v))}catch(e){}},del:k=>{delete SMEM[k];try{sessionStorage.removeItem(k)}catch(e){}}};
 const authed=()=>SS.get('tsk-admin')==='1';
-const setAuth=v=>{v?SS.set('tsk-admin','1'):(SS.del('tsk-admin'),KEEP.drop('a'))};
+const setAuth=v=>{v?SS.set('tsk-admin','1'):(SS.del('tsk-admin'),SS.del('tsk-staff'),KEEP.drop('a'),KEEP.drop('s'))};
 const userSess=()=>{const v=SS.get('tsk-user');return v==='guest'||(v==='1'&&signedIn())};
 /* "Remember me on this device": the main site's login saves localStorage tsk-keep {u,a}; restore the session flags from it */
 const KEEP={get:()=>{try{return JSON.parse(localStorage.getItem('tsk-keep')||'{}')||{}}catch(e){return {}}},drop:k=>{try{const o=KEEP.get();delete o[k];Object.keys(o).length?localStorage.setItem('tsk-keep',JSON.stringify(o)):localStorage.removeItem('tsk-keep')}catch(e){}}};
-{const k=KEEP.get();if(k.u&&!SS.get('tsk-user'))SS.set('tsk-user','1');if(k.a&&!SS.get('tsk-admin'))SS.set('tsk-admin','1')}
+{const k=KEEP.get();if(k.u&&!SS.get('tsk-user'))SS.set('tsk-user','1');if(k.a&&!SS.get('tsk-admin')){SS.set('tsk-admin','1');if(k.s)SS.set('tsk-staff',k.s)}}
 const setUser=v=>{v?SS.set('tsk-user',v==='guest'?'guest':'1'):(SS.del('tsk-user'),KEEP.drop('u'))};
 function needGate(){return !authed()&&!userSess()}
 /* Prototype only: the admin check lives in this file. The real app checks it on a server. */
