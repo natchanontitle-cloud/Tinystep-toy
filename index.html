@@ -263,7 +263,7 @@ body.mobile .rgrid{grid-template-columns:minmax(0,1fr)}
 .gsheet i{font-style:normal}.s1{left:0;top:30px;width:150px;height:150px;grid-template-columns:1fr 1fr;transform:rotate(-6deg)}.s2{left:170px;top:0;width:150px;height:150px;animation-delay:-2s}.s2 svg{width:120px}.s3{left:340px;top:44px;width:140px;height:120px;grid-template-columns:repeat(3,1fr);transform:rotate(5deg);animation-delay:-4s}
 .gart #glogo{position:absolute;right:-10px;top:-30px;width:86px;height:86px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.12))}
 @keyframes gfloat{50%{translate:0 -8px}}@media (prefers-reduced-motion:reduce){.gsheet{animation:none}}
-.gnav{display:flex;gap:18px}.gnav a{color:#3b3355;font-weight:800;text-decoration:none;font-size:14px}.gnav a:hover{color:#8b5cf6}
+.gnav{display:flex;gap:18px}.hubback{font-weight:800;color:#8b5cf6;text-decoration:none;border:2px solid #e3d9fd;border-radius:999px;padding:6px 12px;font-size:13px;margin-right:6px;white-space:nowrap}.gnav .gnhome{color:#8b5cf6}.gnav a{color:#3b3355;font-weight:800;text-decoration:none;font-size:14px}.gnav a:hover{color:#8b5cf6}
 .gacts{display:flex;gap:8px;align-items:center}.gsm{min-height:40px;padding:0 16px;font-size:14px}
 .gcta{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}.ghave{margin:-6px 0 16px;font-size:14px;color:#5b5675}.glink{background:none;border:0;padding:0;font:inherit;font-weight:800;color:#8b5cf6;text-decoration:underline;cursor:pointer}.gcta .gbtn{padding:0 22px}
 .lps{max-width:1120px;margin:0 auto;padding:30px 22px}.lps h2{font-family:'Fredoka One',Mali,Nunito,sans-serif;font-weight:700;font-synthesis:none;font-size:30px;color:#3b3355;margin:0 0 6px}
@@ -328,7 +328,7 @@ body.locked .shell{display:none}
 <body>
 <div class="gate" id="gate" hidden>
  <header class="gtop"><a class="gbrand" id="ghome" href="https://natchanontitle-cloud.github.io/Tinystepkids-krulukpad/"><img alt="" id="glogo2"> <span class="gbn">Tiny Step Kids</span></a>
-  <nav class="gnav"><a href="#lp-modes" data-i="lpNavModes"></a><a href="#lp-sets" data-i="lpNavSets"></a><a href="#lp-toys" data-i="lpNavToys"></a><a href="#lp-member" data-i="lpNavMember"></a><a href="#lp-lab" data-i="lpNavLab"></a><a href="#lp-tools" data-i="lpNavTools"></a></nav>
+  <nav class="gnav"><a href="https://natchanontitle-cloud.github.io/Tinystepkids-krulukpad/" class="gnhome" title="Tiny Steps Kids" aria-label="Tiny Steps Kids home">🏠</a><a href="#lp-modes" data-i="lpNavModes"></a><a href="#lp-sets" data-i="lpNavSets"></a><a href="#lp-toys" data-i="lpNavToys"></a><a href="#lp-member" data-i="lpNavMember"></a><a href="#lp-lab" data-i="lpNavLab"></a><a href="#lp-tools" data-i="lpNavTools"></a></nav>
   <div class="gacts"><div class="seg" id="glang"></div><button class="gbtn gsm" type="button" data-open="in" data-i="gIn"></button><button class="gbtn gpri gsm" type="button" data-open="up" data-i="lpSign"></button></div></header>
  <main>
   <section class="gmain">
@@ -372,7 +372,7 @@ body.locked .shell{display:none}
   <div class="ctl"><span data-i="viewas"></span><div class="seg" id="dev"></div><div class="seg" id="lang" aria-label="TH / EN"></div></div>
 </header>
 <nav class="ptabs" id="ptabs" aria-label="Tiny Step"><button type="button" data-pv="demo" data-i="ptWs"></button><button type="button" data-pv="lab"><span data-i="ptLab"></span><span class="new">NEW</span></button></nav>
-<nav class="tabs adm" role="tablist"><span class="who" data-i="admin"></span><button type="button" role="tab" data-v="create" data-i="tcreate"></button><button type="button" role="tab" data-v="library" data-i="tlib"></button><button type="button" role="tab" data-v="members" data-i="tmem"></button><button type="button" role="tab" data-v="lab" data-i="tlab"></button><button type="button" role="tab" data-v="demo" data-i="tdemo"></button><button type="button" role="tab" data-v="settings" data-i="tset"></button><button type="button" id="logout" data-i="logout"></button></nav>
+<nav class="tabs adm" role="tablist"><span class="who" data-i="admin"></span><a class="hubback" href="https://natchanontitle-cloud.github.io/Tinystepkids-krulukpad/#admin">🏠 หลังบ้านหลัก</a><button type="button" role="tab" data-v="create" data-i="tcreate"></button><button type="button" role="tab" data-v="library" data-i="tlib"></button><button type="button" role="tab" data-v="members" data-i="tmem"></button><button type="button" role="tab" data-v="lab" data-i="tlab"></button><button type="button" role="tab" data-v="demo" data-i="tdemo"></button><button type="button" role="tab" data-v="settings" data-i="tset"></button><button type="button" id="logout" data-i="logout"></button></nav>
 <main class="app" id="v-create">
   <aside class="panel">
     <div class="usr ubox">
@@ -1008,7 +1008,7 @@ seg($('#glang'),[['en','EN'],['th','TH']],()=>adm.lang,v=>{adm.lang=v;applyView(
 seg($('#gmode'),()=>[['in',ti('gIn')],['up',ti('gUp')]],()=>adm.gmode||'in',v=>{adm.gmode=v;$('#gerr').textContent='';drawGate()});
 {const h=location.hash;if(/(^|[#&])(login|signup)\b/.test(h)){$('#gate').classList.add('compact');adm.gmode=/signup/.test(h)?'up':'in';$('#gmodal').hidden=false}}
 function drawGate(){const up=adm.gmode==='up';$('#gh').textContent=up?ti('gUpH'):ti('gInH');$('#guLabel').textContent=up?ti('gEmail'):ti('gUser');$('#gsubmit').textContent=up?ti('gUp'):ti('gIn');$('#gu').type=up?'email':'text';$('#gpw').autocomplete=up?'new-password':'current-password'}
-function enterParent(){$('#gmodal').hidden=true;$('#gate').classList.remove('compact');setUser(true);adm.view='demo';saveAdm();$('#gpw').value='';$('#gerr').textContent='';applyView()}
+function enterParent(){if(/back=hub/.test(location.hash)){saveAdm();location.href='https://natchanontitle-cloud.github.io/Tinystepkids-krulukpad/#cart';return}$('#gmodal').hidden=true;$('#gate').classList.remove('compact');setUser(true);adm.view='demo';saveAdm();$('#gpw').value='';$('#gerr').textContent='';applyView()}
 function newParent(em,pwh){adm.acct={email:em,pwh,code:'TSK-'+String(hash(em)%1000000).padStart(6,'0'),at:new Date().toISOString()};adm.uin=true;adm.owned=[];adm.psets=[];adm.pcount=0;adm.child=null;adm.check=null;adm.innr=null;saveAdm();sendRow('members',{member:adm.acct.code,email:em,signup_at:adm.acct.at})}
 $('#gform').addEventListener('submit',e=>{e.preventDefault();const u=$('#gu').value.trim(),pw=$('#gpw').value.trim(),err=t=>{$('#gerr').textContent=t};
   if(adm.gmode!=='up'&&u.toLowerCase()==='admin'){if(hash('admin:'+pw)===ADMIN_H){$('#gmodal').hidden=true;$('#gate').classList.remove('compact');setAuth(true);adm.view='create';$('#gpw').value='';err('');applyView()}else{err(ti('gErr'));$('#gpw').select()}return}
@@ -1150,6 +1150,11 @@ function doPost(e) {
   if (d.action === 'imgstatus') return out(imageStatus(d));
   if (d.action === 'members') return out(listMembers(d));
   if (d.action === 'delmember') return out(deleteMember(d));
+  if (d.action === 'order') return out(newOrder(d));
+  if (d.action === 'myorder') return out(myOrder(d));
+  if (d.action === 'orders') return out(listOrders(d));
+  if (d.action === 'setorder') return out(setOrder(d));
+  if (d.action === 'setfile') return out(setFile(d));
   if (d.secret !== SECRET) return out({ ok: false, error: 'secret' });
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const sh = ss.getSheetByName(d.sheet) || ss.insertSheet(d.sheet);
@@ -1252,6 +1257,73 @@ function imageStatus(d) {
   const v = sh.getDataRange().getValues();
   for (let r = 1; r < v.length; r++) if (v[r][6] === d.fileId) sh.getRange(r + 1, 8).setValue(d.status);
   if (d.status === 'rejected') DriveApp.getFileById(d.fileId).setTrashed(true);
+  return { ok: true };
+}
+
+// ---------- shop orders from the main website (tab: shop_orders) ----------
+// Customers send 'order' and 'myorder' (no secret: they only add a row or read their own order).
+// 'orders', 'setorder' and 'setfile' are admin only (ADMIN_KEY).
+const SHOP_H = ['order_id', 'date', 'status', 'name', 'phone', 'contact', 'address', 'items', 'total', 'note', 'slip', 'tracking', 'updated', 'member'];
+function shopTab(name, head) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(name) || ss.insertSheet(name);
+  if (sh.getLastRow() === 0) sh.appendRow(head);
+  return sh;
+}
+function cut(s, n) { return String(s == null ? '' : s).slice(0, n); }
+function digits(s) { return String(s || '').replace(/\\D/g, ''); }
+function newOrder(d) {
+  const o = d.order || {};
+  if (!o.name || digits(o.phone).length < 9 || !Array.isArray(o.items) || !o.items.length || o.items.length > 60) return { ok: false, error: 'missing' };
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const sh = shopTab('shop_orders', SHOP_H);
+    const id = 'TS' + Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyMMdd') + '-' + String(sh.getLastRow()).padStart(3, '0');
+    let slip = '';
+    const m = String(o.slip || '').match(/^data:(image\\/(?:jpeg|png|webp));base64,(.+)$/);
+    if (m && m[2].length < 4000000 && prop('DRIVE_FOLDER_ID')) {
+      const f = DriveApp.getFolderById(prop('DRIVE_FOLDER_ID')).createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), m[1], 'slip-' + id + '.jpg'));
+      slip = f.getUrl();
+    }
+    const items = o.items.map(i => ({ sku: cut(i.sku, 40), name: cut(i.name, 120), qty: Math.max(1, Math.min(99, +i.qty || 1)), price: +i.price || 0, sale: cut(i.sale, 10) }));
+    sh.appendRow([id, new Date(), 'new', cut(o.name, 120), "'" + cut(o.phone, 30), cut(o.contact, 120), cut(o.address, 600), JSON.stringify(items), +o.total || 0, cut(o.note, 500), slip, '', new Date(), cut(o.member, 40)]);
+    return { ok: true, id: id };
+  } finally { lock.releaseLock(); }
+}
+function findOrder(id) {
+  const sh = shopTab('shop_orders', SHOP_H), v = sh.getDataRange().getValues(), h = v[0];
+  for (let r = 1; r < v.length; r++) if (v[r][0] === id) { const o = {}; h.forEach((k, i) => o[k] = v[r][i] instanceof Date ? v[r][i].toISOString() : v[r][i]); return { sh: sh, row: r + 1, h: h, o: o }; }
+  return null;
+}
+function fileMap() {
+  const m = {}; readTab('shop_files').forEach(r => { if (r.sku) m[r.sku] = r.url; }); return m;
+}
+// customer checks own order with order id + last 4 digits of phone
+function myOrder(d) {
+  const f = findOrder(cut(d.id, 30));
+  if (!f || digits(f.o.phone).slice(-4) !== digits(d.phone4).slice(-4)) return { ok: false, error: 'notfound' };
+  const paid = ['paid', 'shipped', 'done'].indexOf(f.o.status) >= 0, files = paid ? fileMap() : {};
+  const items = JSON.parse(f.o.items || '[]').map(i => ({ sku: i.sku, name: i.name, qty: i.qty, sale: i.sale, url: paid && i.sale === 'online' ? (files[i.sku] || '') : '' }));
+  return { ok: true, id: f.o.order_id, status: f.o.status, tracking: f.o.tracking, items: items };
+}
+function isAdmin(d) { return prop('ADMIN_KEY') && d.adminKey === prop('ADMIN_KEY'); }
+function listOrders(d) {
+  if (!isAdmin(d)) return { ok: false, error: 'admin' };
+  return { ok: true, orders: readTab('shop_orders').reverse().slice(0, 500), files: fileMap() };
+}
+function setOrder(d) {
+  if (!isAdmin(d)) return { ok: false, error: 'admin' };
+  const f = findOrder(cut(d.id, 30)); if (!f) return { ok: false, error: 'notfound' };
+  if (['new', 'paid', 'shipped', 'done', 'cancel'].indexOf(d.status) >= 0) f.sh.getRange(f.row, f.h.indexOf('status') + 1).setValue(d.status);
+  if (d.tracking != null) f.sh.getRange(f.row, f.h.indexOf('tracking') + 1).setValue(cut(d.tracking, 80));
+  f.sh.getRange(f.row, f.h.indexOf('updated') + 1).setValue(new Date());
+  return { ok: true };
+}
+// download link for an "online" worksheet; kept here so it never sits in the public page
+function setFile(d) {
+  if (!isAdmin(d)) return { ok: false, error: 'admin' };
+  const sh = shopTab('shop_files', ['sku', 'url', 'updated']), v = sh.getDataRange().getValues();
+  for (let r = 1; r < v.length; r++) if (v[r][0] === d.sku) { sh.getRange(r + 1, 2, 1, 2).setValues([[cut(d.url, 500), new Date()]]); return { ok: true }; }
+  sh.appendRow([cut(d.sku, 40), cut(d.url, 500), new Date()]);
   return { ok: true };
 }
 
@@ -1512,6 +1584,7 @@ Object.assign(I18N.en,{tlab:'🧪 Lab',ptWs:'🧩 Worksheets & toys',ptLab:'🧪
 $('#glab').addEventListener('click',()=>{setUser('guest');adm.view='lab';saveAdm();applyView();scrollTo(0,0)});
 $('#ptabs').addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(!b)return;adm.view=b.dataset.pv;applyView();scrollTo(0,0)});
 if(/(^|[#&])lab\b/.test(location.hash)){if(needGate())setUser('guest');adm.view='lab';saveAdm();applyView()}
+{const m=location.hash.match(/adm=(create|library|members|settings|lab)/);if(m){if(authed()){adm.view=m[1];saveAdm()}else{$('#gate').classList.add('compact');adm.gmode='in';$('#gmodal').hidden=false;drawGate()}}}
 $('#plogout').addEventListener('click',()=>{const g=!signedIn();setUser(false);adm.uin=false;adm.open=null;saveAdm();applyView();if(g)openLogin('up')});
 
 applyView();
