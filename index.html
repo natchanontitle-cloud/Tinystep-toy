@@ -341,6 +341,24 @@ body.mobile .tabs.adm{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}body
 .cch{margin-left:auto;display:flex;gap:1.2cqw;border-left:.25cqw dashed #bbb;padding-left:1.4cqw;flex:none}
 .cch span{font-size:4.2cqw;width:8cqw;height:8cqw;border-radius:50%;border:.25cqw solid #bbb;display:grid;place-items:center;font-weight:700}
 .key .cch span.ans{background:#fff1a6;border-color:#e0a100}
+.mrows,.frows{display:flex;flex-direction:column;gap:1.8cqw;flex:1}
+.mrow,.frow{display:flex;align-items:center;gap:1.6cqw;border:.3cqw solid var(--mc);border-radius:2cqw;padding:1.3cqw 1.6cqw;flex:1;font-size:3.3cqw;flex-wrap:wrap}
+.mic{font-size:6cqw}.mcs{display:flex;flex-wrap:wrap;gap:.8cqw;align-items:center;flex:1}
+.mny.nt{width:14cqw}.mny{flex:none;vertical-align:middle}.mq{flex:1;display:flex;align-items:center;gap:1.2cqw;flex-wrap:wrap}.mq .mny.nt{width:12cqw}.mq2{font-size:3.1cqw;color:#444;flex-basis:100%;display:flex;align-items:center;gap:1cqw;padding-left:7cqw}.mq2 .em{font-size:4.6cqw}.mq2 .cch{margin-left:auto}.mq2 .cch span{width:auto;min-width:9cqw;height:6.4cqw;border-radius:3cqw;padding:0 1.6cqw;font-size:3.2cqw}
+.mbox,.frbox,.chbox{margin-left:auto;min-width:12cqw;width:auto}
+.frs{width:17cqw;flex:none}.frb{flex:none}.frb rect{stroke-width:1.4px}.sol2{}.key .sol2{fill:#ffd2cc}
+.frc{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;font-weight:700;font-size:4cqw;vertical-align:middle}.frc i{font-style:normal}.frc i:first-child{border-bottom:.35cqw solid currentColor;padding:0 .6cqw}
+.frow .cch span{width:10cqw;height:10cqw}.frow .cch .frc{font-size:3.4cqw}.fset{display:flex;flex-wrap:wrap;gap:.6cqw;font-size:5cqw;max-width:34cqw}
+.chsc{display:flex;flex-wrap:wrap;gap:1cqw 2cqw;justify-content:center;font-size:5.4cqw;border:.3cqw dashed var(--mc);border-radius:2cqw;padding:1.6cqw}
+.chw{display:flex;gap:4cqw;flex:1;align-items:center;justify-content:center}
+.chg{display:grid;grid-template-columns:repeat(var(--c),7.4cqw);grid-auto-rows:5.4cqw;gap:.5cqw;align-self:center}
+.chc{border:.25cqw solid #999;border-radius:.6cqw}.key .chc.sol3{background:var(--mc);opacity:.5}.chl{text-align:center;font-size:5cqw;line-height:1}
+.chq{display:flex;flex-direction:column;justify-content:center;gap:3cqw;flex:1;font-size:3.4cqw}.chq .chbox{margin-left:auto}.chq>div{display:flex;align-items:center;gap:1.2cqw;flex-wrap:wrap}.chq .em{font-size:4.6cqw}
+.cbw{display:flex;gap:3cqw;flex:1;align-items:center}
+.cbg{display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);aspect-ratio:1;width:62cqw;border:.4cqw solid #333}
+.cbc{border:.12cqw solid #999;display:grid;place-items:center;font-size:2.6cqw;color:#666}.cbc b{font-weight:600}.key .cbc:not(.z){background:var(--k)}.key .cbc b{color:#fff}
+.cbk{display:flex;flex-direction:column;gap:1.4cqw;font-size:3.3cqw;flex:1}.cbk>div{display:flex;align-items:center;gap:1.2cqw}.cbk b{width:5cqw;height:5cqw;border:.25cqw solid #555;border-radius:50%;display:grid;place-items:center;font-size:3cqw}.cbk>div:not(.cbic)>span{width:5cqw;height:5cqw;border-radius:1cqw;border:.2cqw solid #555}.cbic{display:flex}
+.cbtip{font-size:2.8cqw;color:#777}.cbic{font-size:7cqw;gap:2cqw;margin-top:2cqw}
 .emi{width:1em;height:1em;object-fit:contain;vertical-align:middle;display:inline-block}
 .stu{border:2px solid #d9cbfd;border-radius:20px;padding:12px;margin-bottom:12px;background:linear-gradient(#fbf9ff,#fff);display:grid;gap:10px}.stu h2{margin:0;font-size:17px}.stu h3{margin:2px 0 0;font-size:14px;color:var(--mute)}
 .stucat{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}.stucat button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:6px;text-align:left;align-items:center;font:inherit;font-size:13px;padding:8px 10px;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}.stucat button span{grid-row:span 2;font-size:20px}.stucat button small{color:var(--mute)}.stucat button.off{opacity:.55}.stucat button[aria-pressed=true],.stusku button[aria-pressed=true],.stuth button[aria-pressed=true]{border-color:#8b5cf6;background:#f1ebff}
@@ -763,6 +781,61 @@ function counting(r,items,l){
   return h;
 }
 
+/* ---------- studio games round 2 (money, fraction, chart, coloring) ---------- */
+const COIN={1:['#d9dde2','#9aa3ad'],2:['#e9d08a','#b8962e'],5:['#d9dde2','#8a939d'],10:['#e7c45a','#d9dde2']};
+const NOTE={20:'#5aa86a',50:'#4f86c9',100:'#d65a4f'};
+function moneySVG(v){
+  if(v>=20)return `<svg viewBox="0 0 64 34" class="mny nt"><rect x="1" y="1" width="62" height="32" rx="4" fill="${NOTE[v]}"/><rect x="5" y="5" width="54" height="24" rx="2" fill="none" stroke="#fff" stroke-opacity=".6"/><circle cx="18" cy="17" r="8" fill="#fff" fill-opacity=".35"/><text x="44" y="18" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="middle" font-family="Mitr,sans-serif" fill="#fff">${v}</text></svg>`;
+  const [a,b]=COIN[v],R=v===10?17:v===5?16:v===2?14:13;
+  return `<svg viewBox="-18 -18 36 36" class="mny cn" style="width:${R/17*7}cqw"><circle r="${R}" fill="${b}"/><circle r="${R-2.4}" fill="${a}"/>${v===10?`<circle r="${R-6}" fill="#e7c45a"/>`:''}<text y="1" font-size="${v===10?10:11}" font-weight="700" text-anchor="middle" dominant-baseline="middle" font-family="Mitr,sans-serif" fill="#444">${v}</text></svg>`}
+function money(r,items,l){
+  const it=sample(r,pad(items,6),4),pool=[[1,2,5],[1,2,5,10],[1,2,5,10,20,50]][l],cap=[10,40,100][l];
+  return `<div class="mrows">${it.map((x,i)=>{
+    if(l===2&&i>=2){const price=ri(r,11,89),pay=price<=50&&r()<.5?50:100,ch=pay-price;
+      return `<div class="mrow"><span class="em mic">${x[0]}</span><div class="mq">${en()?`Price <b>${price}</b> baht. You pay`:`ราคา <b>${price}</b> บาท จ่ายด้วย`}${moneySVG(pay)}${en()?'Change?':'ได้เงินทอนเท่าไร'}</div><div class="box mbox"><span class="sol">${ch}</span></div></div>`}
+    let cs=[],t=0,goal=ri(r,Math.ceil(cap/3),cap);
+    while(t<goal&&cs.length<9){const c=pick(r,pool.filter(v=>v<=goal-t));if(!c)break;cs.push(c);t+=c}
+    cs.sort((a,b)=>b-a);
+    const buy=l>=1&&i%2===1;
+    return `<div class="mrow"><span class="em mic">${x[0]}</span><div class="mcs">${cs.map(moneySVG).join('')}</div><div class="box mbox"><span class="sol">${t}</span></div>${buy?(()=>{const pr=t+pick(r,[-3,-1,2,4]),ok=t>=pr;return `<div class="mq2">${en()?'Enough to buy a':'พอซื้อ'} <span class="em">${pick(r,pad(items,6))[0]}</span> ${en()?'priced':'ราคา'} <b>${pr}</b> ${en()?'baht?':'บาทไหม'}<div class="cch"><span class="${ok?'ans':''}">${en()?'Yes':'พอ'}</span><span class="${ok?'':'ans'}">${en()?'No':'ไม่พอ'}</span></div></div>`})():''}</div>`}).join('')}</div>`}
+function fracSVG(kind,n,k,show){
+  if(kind==='pie'){let s='<svg viewBox="-22 -22 44 44" class="frs">';for(let i=0;i<n;i++){const a0=i/n*2*Math.PI-Math.PI/2,a1=(i+1)/n*2*Math.PI-Math.PI/2,big=1/n>.5?1:0;
+      const p=n===1?'<circle r="20"':`<path d="M0 0L${f1(20*Math.cos(a0))} ${f1(20*Math.sin(a0))}A20 20 0 ${big} 1 ${f1(20*Math.cos(a1))} ${f1(20*Math.sin(a1))}Z"`;
+      s+=`${p} class="${i<k?(show?'fsh':'fsh sol2'):''}" fill="${i<k&&show?'var(--mc)':'#fff'}" stroke="#444" stroke-width=".8"/>`}return s+'</svg>'}
+  let s=`<svg viewBox="0 0 ${n*10+2} 14" class="frb" style="width:${Math.max(22,Math.min(38,n*6))}cqw">`;for(let i=0;i<n;i++)s+=`<rect x="${1+i*10}" y="1" width="10" height="12" fill="${i<k&&show?'var(--mc)':'#fff'}" class="${i<k&&!show?'sol2':''}" stroke="#444" stroke-width=".8" vector-effect="non-scaling-stroke"/>`;return s+'</svg>'}
+const fr=(k,n)=>`<span class="frc"><i>${k}</i><i>${n}</i></span>`;
+function fraction(r,items,l){
+  const ns=[[2,3,4],[2,3,4,5,6,8],[2,3,4,5,6,8]][l],it=pad(items,6),rows=[];
+  for(let i=0;i<4;i++){const n=pick(r,ns),k=ri(r,1,n-1),kind=pick(r,['pie','bar']);
+    if(l===2&&i>=2){const n2=pick(r,ns),k2=ri(r,1,n2-1),s=Math.sign(k/n-k2/n2);
+      rows.push(`<div class="frow">${fracSVG(kind,n,k,1)}${fr(k,n)}<div class="box frbox"><span class="sol">${s>0?'>':s<0?'<':'='}</span></div>${fr(k2,n2)}${fracSVG(kind,n2,k2,1)}</div>`);continue}
+    if(l>=1&&i===1){rows.push(`<div class="frow">${en()?'Colour':'ระบายสีให้ได้'} ${fr(k,n)}${fracSVG(kind,n,k,0)}</div>`);continue}
+    if(i===3&&l>=1){const tot=pick(r,[4,6,8]),d=pick(r,[2,4].filter(v=>tot%v===0)),x=pick(r,it),ans=tot/d;
+      rows.push(`<div class="frow"><div class="fset">${Array(tot).fill(`<span class="em">${x[0]}</span>`).join('')}</div>${en()?'Circle':'วงกลม'} ${fr(1,d)} ${en()?'of them. How many?':'ของทั้งหมด ได้กี่ชิ้น'}<div class="box frbox"><span class="sol">${ans}</span></div></div>`);continue}
+    const ch=shuf(r,[[k,n],[n-k,n],[k,n+1]].filter((v,j,a)=>v[0]>0&&a.findIndex(w=>w[0]===v[0]&&w[1]===v[1])===j));
+    rows.push(`<div class="frow">${fracSVG(kind,n,k,1)}<div class="cch">${ch.map(([a,b])=>`<span class="${a===k&&b===n?'ans':''}">${fr(a,b)}</span>`).join('')}</div></div>`)}
+  return `<div class="frows">${rows.join('')}</div>`}
+function chart(r,items,l){
+  const nc=[3,4,5][l],mx=[5,7,9][l],it=sample(r,pad(items,nc),nc),cnt=it.map(()=>ri(r,1,mx));
+  const uniq=new Set(cnt);while(uniq.size<Math.min(nc,mx)&&cnt.length){const i=ri(r,0,nc-1);cnt[i]=ri(r,1,mx);uniq.clear();cnt.forEach(v=>uniq.add(v))}
+  const bag=shuf(r,it.flatMap((x,i)=>Array(cnt[i]).fill(x[0])));
+  const scat=`<div class="chsc">${bag.map(e=>`<span class="em" style="transform:rotate(${ri(r,-20,20)}deg)">${e}</span>`).join('')}</div>`;
+  const grid=`<div class="chg" style="--c:${nc};--m:${mx}">${[...Array(mx)].map((_,y)=>it.map((x,c)=>`<div class="chc${mx-y<=cnt[c]?' sol3':''}"></div>`).join('')).join('')}${it.map(x=>`<div class="chl em">${x[0]}</div>`).join('')}</div>`;
+  const most=cnt.indexOf(Math.max(...cnt)),least=cnt.indexOf(Math.min(...cnt)),[a,b]=sample(r,[...it.keys()],2);
+  const q=[[en()?'Which has the most?':'อะไรมีมากที่สุด',`<span class="em">${it[most][0]}</span>`],[en()?'Which has the fewest?':'อะไรมีน้อยที่สุด',`<span class="em">${it[least][0]}</span>`]];
+  if(l>=1)q.push([`<span class="em">${it[a][0]}</span> ${en()?'and':'กับ'} <span class="em">${it[b][0]}</span> ${en()?'differ by?':'ต่างกันกี่ชิ้น'}`,Math.abs(cnt[a]-cnt[b])]);
+  if(l>=2)q.push([en()?'How many in all?':'รวมทั้งหมดกี่ชิ้น',bag.length]);
+  return `${scat}<div class="chw">${grid}<div class="chq">${q.map(([t,a])=>`<div>${t}<div class="box chbox"><span class="sol">${a}</span></div></div>`).join('')}</div></div>`}
+const CPAL=[['#e9473f','แดง','red'],['#f6c431','เหลือง','yellow'],['#3a8fd9','ฟ้า','blue'],['#46b05a','เขียว','green'],['#9b5de5','ม่วง','purple'],['#f28c38','ส้ม','orange']];
+function coloring(r,items,l){
+  const n=[8,10,12][l],nc=[3,4,5][l],pal=sample(r,CPAL,nc),half=Math.ceil(n/2),g=[];
+  for(let y=0;y<n;y++){g.push([]);for(let x=0;x<half;x++)g[y].push(0)}
+  // grow a few symmetric blobs from random seeds, then mirror
+  for(let c0=0;c0<nc*2;c0++){const c=c0%nc+1;let y=ri(r,0,n-1),x=ri(r,0,half-1);const len=ri(r,n,n*1.8);for(let s=0;s<len;s++){g[y][x]=c;const d=pick(r,[[0,1],[1,0],[0,-1],[-1,0]]);y=Math.max(0,Math.min(n-1,y+d[0]));x=Math.max(0,Math.min(half-1,x+d[1]))}}
+  const full=g.map(row=>row.concat(row.slice(0,n-half).reverse()));
+  const cell=v=>v?`<div class="cbc" style="--k:${pal[v-1][0]}"><b>${v}</b></div>`:`<div class="cbc z"></div>`;
+  return `<div class="cbw"><div class="cbg" style="--n:${n}">${full.map(row=>row.map(cell).join('')).join('')}</div><div class="cbk">${pal.map((p,i)=>`<div><b>${i+1}</b><span style="background:${p[0]}"></span>${en()?p[2]:p[1]}</div>`).join('')}<div class="cbtip">${en()?'Blank squares stay white':'ช่องว่างไม่ต้องระบาย'}</div><div class="cbic">${sample(r,pad(items,3),2).map(x=>`<span class="em">${x[0]}</span>`).join('')}</div></div></div>`}
+
 const MODES=[
  {id:'ferris',name:'ชิงช้าสวรรค์',mc:'#2a9d8f',age:'5–8 ปี',desc:'หมุนชิงช้าในใจ หาว่าใครไปอยู่ตรงไหน',ins:'ดูภาพชิงช้าสวรรค์ อ่านโจทย์แต่ละข้อ แล้ววงกลมคำตอบที่ถูกต้อง',sk:[1,4,5,3,1,1],gen:ferris},
  {id:'arrows',name:'เดินตามลูกศร',mc:'#5f9a32',age:'4–7 ปี',desc:'เริ่มที่ภาพแรก เดินในตารางตามลูกศรทีละช่อง',ins:'หาภาพแรกในตาราง เดินตามลูกศรทีละช่อง แล้ววาดหรือตัดภาพด้านล่างมาแปะในกรอบ',sk:[2,4,5,1,1,1],gen:arrows},
@@ -772,7 +845,11 @@ const MODES=[
  {id:'pattern',name:'แบบรูปถัดไป',mc:'#8e5cc9',age:'4–7 ปี',isNew:1,desc:'หาว่าภาพไหนต้องมาแทน ? ตามแบบรูป',ins:'ดูแบบรูปของภาพในแต่ละแถว แล้ววงกลมภาพที่ต้องมาแทนเครื่องหมาย ?',sk:[1,3,5,1,2,1],gen:pattern},
  {id:'sudoku',studio:1,name:'ซูโดกุภาพ',mc:'#c0563b',age:'4–9 ปี',desc:'เติมภาพให้ครบ ไม่ซ้ำในแถว คอลัมน์ และกรอบ',ins:'เติมภาพในช่องว่าง ให้แต่ละแถว แต่ละคอลัมน์ และแต่ละกรอบหนา มีภาพครบไม่ซ้ำกัน',sk:[2,5,5,1,1,1],gen:sudoku},
  {id:'clock',studio:1,name:'อ่านนาฬิกา',mc:'#2f7fa8',age:'5–9 ปี',desc:'อ่านเวลาจากเข็มนาฬิกา และวาดเข็มตามเวลา',ins:'เขียนเวลาที่นาฬิกาบอกลงในกรอบ ถ้ามีเวลาให้แล้ว ให้วาดเข็มสั้นและเข็มยาวเอง',sk:[3,3,5,2,1,1],gen:clock},
- {id:'counting',studio:1,name:'นับจำนวน',mc:'#3c9a5f',age:'3–6 ปี',desc:'นับภาพในแต่ละแถว แล้ววงกลมตัวเลขที่ถูก',ins:'นับภาพในแต่ละแถว (ถ้ามี + ให้นับรวมกัน) แล้ววงกลมตัวเลขที่ถูกต้อง',sk:[2,3,5,2,1,1],gen:counting}
+ {id:'counting',studio:1,name:'นับจำนวน',mc:'#3c9a5f',age:'3–6 ปี',desc:'นับภาพในแต่ละแถว แล้ววงกลมตัวเลขที่ถูก',ins:'นับภาพในแต่ละแถว (ถ้ามี + ให้นับรวมกัน) แล้ววงกลมตัวเลขที่ถูกต้อง',sk:[2,3,5,2,1,1],gen:counting},
+ {id:'money',studio:1,name:'เงินและการซื้อของ',mc:'#c08a1e',age:'5–9 ปี',desc:'นับเหรียญและธนบัตร รวมเงิน และหาเงินทอน',ins:'นับเงินในแต่ละแถว แล้วเขียนว่ารวมกี่บาทลงในกรอบ ถ้ามีคำถามเรื่องเงินทอน ให้เขียนเงินทอนลงในกรอบ',sk:[1,3,5,2,1,3],gen:money},
+ {id:'fraction',studio:1,name:'เศษส่วน',mc:'#d0548f',age:'6–10 ปี',desc:'ดูส่วนที่ระบาย เลือกเศษส่วนที่ถูก ระบายเอง และเปรียบเทียบ',ins:'ดูรูปที่แบ่งเป็นส่วนเท่าๆ กัน วงกลมเศษส่วนที่ถูก ระบายสีตามเศษส่วนที่กำหนด และเติม > < หรือ = ลงในกรอบ',sk:[2,3,5,2,2,1],gen:fraction},
+ {id:'chart',studio:1,name:'กราฟรูปภาพ',mc:'#3d7cc9',age:'5–9 ปี',desc:'นับภาพ ระบายกราฟแท่ง แล้วตอบคำถามจากกราฟ',ins:'นับภาพแต่ละชนิดด้านบน ระบายช่องในกราฟให้เท่ากับจำนวนที่นับได้ แล้วตอบคำถาม',sk:[3,4,5,2,1,1],gen:chart},
+ {id:'coloring',studio:1,name:'ระบายสีตามตัวเลข',mc:'#9b5de5',age:'3–8 ปี',desc:'ระบายช่องตามตัวเลขและสี จะได้ภาพลายสมมาตร',ins:'ดูตัวเลขในแต่ละช่อง แล้วระบายสีตามตารางสีด้านขวา ช่องที่ไม่มีตัวเลขไม่ต้องระบาย',sk:[5,4,2,1,4,1],gen:coloring}
 ];
 
 /* ---------- radar ---------- */
@@ -864,8 +941,12 @@ const MEN={ferris:['Ferris wheel','Turn the wheel in your head and find who ends
  pattern:['What comes next','Find the picture that belongs where the ? is','Look at the pattern in each row, then circle the picture that goes where the ? is'],
  sudoku:['Picture sudoku','Fill the grid so no picture repeats in a row, column or box','Fill each empty square so every row, column and thick box has each picture once'],
  clock:['Tell the time','Read the clock hands, then draw hands for a given time','Write the time each clock shows. Where the time is given, draw the short and long hands'],
- counting:['Counting','Count the pictures in each row and circle the number','Count the pictures in each row (add both groups if there is a +), then circle the right number']};
-const MAGE={ferris:5,arrows:4,dots:4,paths:4,balance:6,pattern:4,sudoku:4,clock:5,counting:3};
+ counting:['Counting','Count the pictures in each row and circle the number','Count the pictures in each row (add both groups if there is a +), then circle the right number'],
+ money:['Money & shopping','Count coins and notes, add up and work out change','Count the money in each row and write the total in the box. For change questions, write the change in the box'],
+ fraction:['Fractions','Spot the shaded part, colour a fraction and compare','Each shape is cut into equal parts. Circle the right fraction, colour the given fraction and write > < or = in the box'],
+ chart:['Picture graph','Count pictures, colour a bar graph, then answer','Count each kind of picture at the top, colour that many squares in the graph, then answer the questions'],
+ coloring:['Colour by number','Colour each square by its number to reveal a symmetric picture','Look at the number in each square and colour it using the key on the right. Leave blank squares white']};
+const MAGE={ferris:5,arrows:4,dots:4,paths:4,balance:6,pattern:4,sudoku:4,clock:5,counting:3,money:5,fraction:6,chart:5,coloring:3};
 const modeOn=m=>m.studio?adm.on[m.id]===true:adm.on[m.id]!==false;
 const en=()=>adm.lang==='en';
 const ov=(m,k)=>{const e=adm.edits[m.id];return e&&e[adm.lang]&&e[adm.lang][k]||''};
@@ -934,7 +1015,7 @@ $('#print').addEventListener('click',()=>{if(!asUser()&&!adm.preview&&authed())l
 /* ---------- worksheet SKUs (W-*) -> generator presets ---------- */
 const SKU_RAW='W-CT1|Cut&Stick LV.1;W-CT2|Cut&Stick LV.2;W-CT3|Cut&Stick LV.3;W-ฟัง1|การฟัง LV.1;W-ฟัง2|การฟัง LV.2;W-BE1|Baby Exercise Book 1;W-BE2|Baby Exercise Book 2;W-CO1|Counting&Number LV.1;W-CO2|Counting&Number LV.2;W-CO3|Counting&Number LV.3;W-MT1|Math LV.1;W-MT2|Math LV.2;W-WG1|Weight LV.1;W-WG2|Weight LV.2;W-WG3|Weight LV.3;W-MP1|Math Problem LV.1;W-MP2|Math Problem LV.2;W-MP3|Math Problem LV.3;W-MP4|Math Problem LV.4;W-MU1|Multiple Book1;W-CL|Clock&Time;W-FC|Fraction LV.1;W-MN|Money LV.1;W-CH|Chart LV.1;W-MC|Math Crossword LV.1;W-IQ M1|IQ Math Book 1;W-IQ M2|IQ Math Book 2;W-IQ M3|IQ Math Book 3;W-IQ M4|IQ Math Book 4;W-BC1|Basic Coding Book 1;W-CODING1|Coding LV.1;W-CODING2|Coding LV.2;W-CODING3|Coding LV.3;W-CODING4|Coding LV.4;W-CODING5|Coding LV.5;W-CODING6|Coding LV.6;W-FL1|Flow&Coding LV.1;W-FL2|Flow&Coding LV.2;W-FL3|Flow&Coding LV.3;W-TH|Thai Book 1;W-TH VO|Thai Vocab&Alphabet Book 1;W-TR1|Tracing Book 1;W-TR2|Tracing Book 2;W-SH|Shape&Color LV.1;W-FV|Fruit&Vet LV.1;W-BD|Body LV.1;W-MAZE1|Maze LV.1;W-MAZE2|Maze LV.2;W-DP1|Domino LV.1;W-DP2|Domino LV.2;W-DT|Dot to Dot LV.1;W-IQ1|IQ LV.1;W-IQ2|IQ LV.2;W-IQ3|IQ LV.3;W-IQ4|IQ LV.4;W-IQ5|IQ LV.5;W-IQ6|IQ LV.6;W-IQ7|IQ LV.7;W-IQ8|IQ LV.8;W-IQ9|IQ LV.9;W-IQ10|IQ LV.10;W-IQ11|IQ LV.11;W-IQ12|IQ LV.12;W-IQ13|IQ LV.13;W-COLOR|Coloring Book 1;W-JIG|Jigsaw LV.1;W-SU1|Animal Sudoku LV.1;W-SU2|Sudoku LV.2;W-SU3|Sudoku LV.3;W-BB|Build a Block;W-TAN1|Tangram Book 1;W-TAN2|Tangram Book 2;W-EN|English Book 1;W-VO1|Vocab&Alphabet Book 1;W-VO2|Vocab&Alphabet Book 2;W-BV1|Basic Vocab Book 1;W-BV2|Basic Vocab Book 2;W-SS1|Set&Subset Book 1;W-SS2|Set&Subset Book 2;W-IQ READ1|IQ Reading Book 1;W-IQ READ2|IQ Reading Book 2;W-LG1|Logic Game Book 1';
 /* keyword rules: first match wins; [] = no game yet */
-const SKU_RULES=[[/^W-SU/,['sudoku']],[/^W-CL/,['clock']],[/^W-CO\d/,['counting']],[/^W-IQ M/,['balance','pattern']],[/^W-IQ READ/,[]],[/^W-IQ\d/,['ferris','pattern','balance','paths'],'mixed'],[/^W-(WG|MT|MP|MU|MC)/,['balance']],[/^W-CO\d/,['balance','pattern']],[/^W-(BC|CODING)/,['arrows']],[/^W-FL/,['arrows','paths']],[/^W-MAZE/,['paths','arrows']],[/^W-DT/,['dots']],[/^W-TR/,['paths','dots']],[/^W-BE/,['dots','pattern']],[/^W-(SH|DP|SS)/,['pattern']],[/^W-FV/,['pattern','paths'],'fruit'],[/^W-BD/,['pattern']],[/^W-LG/,['ferris','arrows','balance','pattern']]];
+const SKU_RULES=[[/^W-SU/,['sudoku']],[/^W-MN/,['money']],[/^W-FC/,['fraction']],[/^W-CH/,['chart']],[/^W-COLOR/,['coloring']],[/^W-CL/,['clock']],[/^W-CO\d/,['counting']],[/^W-IQ M/,['balance','pattern']],[/^W-IQ READ/,[]],[/^W-IQ\d/,['ferris','pattern','balance','paths'],'mixed'],[/^W-(WG|MT|MP|MU|MC)/,['balance']],[/^W-CO\d/,['balance','pattern']],[/^W-(BC|CODING)/,['arrows']],[/^W-FL/,['arrows','paths']],[/^W-MAZE/,['paths','arrows']],[/^W-DT/,['dots']],[/^W-TR/,['paths','dots']],[/^W-BE/,['dots','pattern']],[/^W-(SH|DP|SS)/,['pattern']],[/^W-FV/,['pattern','paths'],'fruit'],[/^W-BD/,['pattern']],[/^W-LG/,['ferris','arrows','balance','pattern']]];
 const SKUS=SKU_RAW.split(';').map(x=>{const[sku,name]=x.split('|'),lv=+((name.match(/(?:LV\.|Book ?)(\d+)/)||[])[1]||1);return{sku,name,lv}});
 SKUS.forEach(o=>{const fam=SKUS.filter(x=>x.sku.replace(/\d+$/,'')===o.sku.replace(/\d+$/,'')),mx=Math.max(...fam.map(x=>x.lv));o.d=mx<=1?0:Math.min(2,Math.round((o.lv-1)/(mx-1)*2));const r=SKU_RULES.find(([re])=>re.test(o.sku));o.m=r?r[1]:[];o.th=r&&r[2]||''});
 const skuPre=sku=>{const o=SKUS.find(x=>x.sku===sku);if(!o)return null;const e=(adm.skumap||{})[sku];return e?{...o,...e,edited:1}:o};
@@ -954,7 +1035,7 @@ $('#skusave').addEventListener('click',()=>{if(!st.sku)return;adm.skumap=adm.sku
 seg($('#batch'),[[1,'1'],[3,'3'],[5,'5'],[10,'10'],[20,'20'],[50,'50']],()=>st.batch,v=>{st.batch=+v;save();render();drawStudio()});
 $('#batchN').addEventListener('change',e=>{const v=Math.max(1,Math.min(50,Math.round(+e.target.value)||1));e.target.value=v;st.batch=v;save();SEGS.forEach(f=>f());render();drawStudio()});
 /* ---------- worksheet studio: categories, picture packs ---------- */
-const SCATS=[['iq','🧠','IQ / ตรรกะ','IQ / Logic',/^W-(IQ\d|LG)/],['math','⚖️','คณิต / ตาชั่ง','Math / Weight',/^W-(WG|MT|MP|MU|MC|IQ M)/],['count','🔢','นับเลข','Counting',/^W-CO\d/],['code','🤖','Coding / Flow','Coding / Flow',/^W-(BC|CODING|FL)/],['maze','🌀','เขาวงกต / ลากเส้น / ต่อจุด','Maze / Tracing / Dots',/^W-(MAZE|TR|DT)/],['shape','🔷','รูปทรง / แบบรูป','Shapes / Patterns',/^W-(SH|DP|SS|BE|FV|BD)/],['sudoku','🧩','ซูโดกุ','Sudoku',/^W-SU/],['clock','⏰','นาฬิกา / เวลา','Clock / Time',/^W-CL/],['lang','🔤','ภาษาไทย / อังกฤษ','Thai / English',/^W-(TH|EN|VO|BV|IQ READ|ฟัง)/],['other','✂️','ตัดแปะ / ระบาย / อื่นๆ','Craft / other',/./]];
+const SCATS=[['iq','🧠','IQ / ตรรกะ','IQ / Logic',/^W-(IQ\d|LG)/],['math','⚖️','คณิต / ตาชั่ง','Math / Weight',/^W-(WG|MT|MP|MU|MC|IQ M|MN|FC|CH)/],['count','🔢','นับเลข','Counting',/^W-CO\d/],['code','🤖','Coding / Flow','Coding / Flow',/^W-(BC|CODING|FL)/],['maze','🌀','เขาวงกต / ลากเส้น / ต่อจุด','Maze / Tracing / Dots',/^W-(MAZE|TR|DT)/],['shape','🔷','รูปทรง / แบบรูป','Shapes / Patterns',/^W-(SH|DP|SS|BE|FV|BD)/],['sudoku','🧩','ซูโดกุ','Sudoku',/^W-SU/],['clock','⏰','นาฬิกา / เวลา','Clock / Time',/^W-CL/],['lang','🔤','ภาษาไทย / อังกฤษ','Thai / English',/^W-(TH|EN|VO|BV|IQ READ|ฟัง)/],['other','✂️','ตัดแปะ / ระบาย / อื่นๆ','Craft / other',/./]];
 const skuCat=sku=>SCATS.find(c=>c[4].test(sku))[0];
 const packs=()=>adm.packs||{};
 function syncPacks(){Object.keys(TH).filter(k=>k.startsWith('pk:')).forEach(k=>delete TH[k]);Object.entries(packs()).forEach(([n,a])=>{if(a.length>=4)TH['pk:'+n]={name:'🎨 '+n,pack:1,items:a.map(x=>['§'+x.id,x.name||n])}})}
@@ -964,8 +1045,8 @@ function swapImgs(html){if(html.indexOf('§')<0)return html;const m=packImg();
   return html.replace(/§([\w-]+)/g,(a,id)=>m[id]?`<img class="emi" src="${m[id]}" alt="">`:'')}
 function logPrint(){const nb=st.batch||1,per=MODES.filter(m=>st.modes.has(m.id)).length*st.count,L=prodLog();
   for(let b=0;b<nb;b++){const code=setCode(st.sku,st.seed,b,nb);
-    const who=$('#acct').value.trim(),key=code+'|'+who.toUpperCase();if(L[key])continue;L[key]={code,who,alt:Object.keys(st.alt||{}).length?{...st.alt}:undefined,sku:st.sku,seed:st.seed,b,theme:st.theme,pages:per,at:new Date().toISOString()};
-    sendRow('printed',{code,swapped_pages:Object.entries(st.alt||{}).map(([i,n])=>(+i+1)+'x'+n).join(' '),customer:who,sku:st.sku||'',theme:st.theme,level:st.level,pages:per})}
+    const who=$('#acct').value.trim(),key=code+'|'+who.toUpperCase();if(L[key])continue;L[key]={code,who,alt:Object.keys(st.alt||{}).length?{...st.alt}:undefined,sku:st.sku,seed:st.seed,b,theme:st.theme,pages:per,at:new Date().toISOString(),by:SS.get('tsk-staff')||'Admin'};
+    sendRow('printed',{code,swapped_pages:Object.entries(st.alt||{}).map(([i,n])=>(+i+1)+'x'+n).join(' '),customer:who,sku:st.sku||'',theme:st.theme,level:st.level,pages:per,printed_by:SS.get('tsk-staff')||'Admin'})}
   saveAdm();drawLog()}
 function drawStudio(){
   if(!$('#stuCat'))return;syncPacks();
@@ -1008,11 +1089,11 @@ $('#stFor').addEventListener('input',e=>{$('#acct').value=e.target.value;save();
 $('#stFor').addEventListener('change',()=>{const w=curWho();if(Object.values(prodLog()).some(x=>x.seed===st.seed&&x.sku===st.sku&&String(x.who||'').toUpperCase()===w)){st.seed=freshSeed();render()}});
 $('#lgGo').addEventListener('click',()=>{const q=$('#lgQ').value.trim().toUpperCase().replace(/\s/g,'');if(!q)return;
   const hit=Object.entries(prodLog()).map(([k,x])=>[x.code||k,x]).filter(([k,x])=>k.toUpperCase().includes(q)||String(x.who||'').toUpperCase().replace(/\s/g,'').includes(q)).slice(0,20);
-  $('#lgRes').innerHTML=hit.length?hit.map(([k,x])=>`<b>${esc(k)}</b> · 👤 ${esc(x.who||(en()?'stock (no customer)':'สต็อก (ไม่ระบุลูกค้า)'))} · ${new Date(x.at).toLocaleString(en()?'en-GB':'th-TH')} · ${x.manual?'📒 '+ti('osTag')+(x.sku?' · '+esc(x.sku):'')+(x.note?' · '+esc(x.note):''):esc(thName(x.theme))+' · '+x.pages+' '+(en()?'pages':'หน้า')}`).join('<br>'):ti('lgNone')});
+  $('#lgRes').innerHTML=hit.length?hit.map(([k,x])=>`<b>${esc(k)}</b> · 👤 ${esc(x.who||(en()?'stock (no customer)':'สต็อก (ไม่ระบุลูกค้า)'))} · ${new Date(x.at).toLocaleString(en()?'en-GB':'th-TH')}${x.by?' · 🛠 '+esc(x.by):''} · ${x.manual?'📒 '+ti('osTag')+(x.sku?' · '+esc(x.sku):'')+(x.note?' · '+esc(x.note):''):esc(thName(x.theme))+' · '+x.pages+' '+(en()?'pages':'หน้า')}`).join('<br>'):ti('lgNone')});
 
 $('#osAdd').addEventListener('click',()=>{const w=$('#osWho').value.trim(),sku=$('#osSku').value.trim().toUpperCase().replace(/\s/g,''),code=$('#osCode').value.trim().toUpperCase().replace(/\s/g,''),n=Math.max(1,Math.min(200,+$('#osN').value||1)),note=$('#osNoteIn').value.trim();
   if(!w||!sku){$('#osRes').textContent=ti('osNeed');return}const L=prodLog(),at=new Date().toISOString(),base='OLD-'+sku+'-'+Date.now().toString(36).toUpperCase();
-  for(let i=0;i<n;i++){const c=code?(n>1?code+'-'+(i+1):code):base+(n>1?'-'+(i+1):'');L[c+'|'+w.toUpperCase()]={code:c,who:w,sku,seed:null,b:0,theme:'',pages:0,at,manual:1,note};sendRow('printed',{code:c,customer:w,sku,note:(note?note+' · ':'')+'manual'})}
+  for(let i=0;i<n;i++){const c=code?(n>1?code+'-'+(i+1):code):base+(n>1?'-'+(i+1):'');L[c+'|'+w.toUpperCase()]={code:c,who:w,sku,seed:null,b:0,theme:'',pages:0,at,manual:1,note,by:SS.get('tsk-staff')||'Admin'};sendRow('printed',{code:c,customer:w,sku,note:(note?note+' · ':'')+'manual'})}
   saveAdm();$('#osRes').textContent=ti('osOk',{n,w});$('#osCode').value='';$('#osNoteIn').value='';drawLog()});
 $('#pages').addEventListener('click',e=>{const b=e.target.closest('[data-rr]');if(!b)return;const i=+b.dataset.rr;st.alt=st.alt||{};st.alt[i]=(st.alt[i]||0)+1;render()});
 $('#pkList').addEventListener('click',e=>{const b=e.target.closest('[data-pkdel]');if(!b)return;delete adm.packs[b.dataset.pkdel];if(st.theme==='pk:'+b.dataset.pkdel)st.theme='animals';saveAdm();drawStudio();render()});
@@ -1177,11 +1258,11 @@ $('#backadmin').addEventListener('click',()=>{adm.view='create';applyView()});
 /* ---------- admin gate (prototype only: real app needs server auth) ---------- */
 const SMEM={},SS={get:k=>{if(k in SMEM)return SMEM[k];try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{SMEM[k]=String(v);try{sessionStorage.setItem(k,String(v))}catch(e){}},del:k=>{delete SMEM[k];try{sessionStorage.removeItem(k)}catch(e){}}};
 const authed=()=>SS.get('tsk-admin')==='1';
-const setAuth=v=>{v?SS.set('tsk-admin','1'):(SS.del('tsk-admin'),KEEP.drop('a'))};
+const setAuth=v=>{v?SS.set('tsk-admin','1'):(SS.del('tsk-admin'),SS.del('tsk-staff'),KEEP.drop('a'),KEEP.drop('s'))};
 const userSess=()=>{const v=SS.get('tsk-user');return v==='guest'||(v==='1'&&signedIn())};
 /* "Remember me on this device": the main site's login saves localStorage tsk-keep {u,a}; restore the session flags from it */
 const KEEP={get:()=>{try{return JSON.parse(localStorage.getItem('tsk-keep')||'{}')||{}}catch(e){return {}}},drop:k=>{try{const o=KEEP.get();delete o[k];Object.keys(o).length?localStorage.setItem('tsk-keep',JSON.stringify(o)):localStorage.removeItem('tsk-keep')}catch(e){}}};
-{const k=KEEP.get();if(k.u&&!SS.get('tsk-user'))SS.set('tsk-user','1');if(k.a&&!SS.get('tsk-admin'))SS.set('tsk-admin','1')}
+{const k=KEEP.get();if(k.u&&!SS.get('tsk-user'))SS.set('tsk-user','1');if(k.a&&!SS.get('tsk-admin')){SS.set('tsk-admin','1');if(k.s)SS.set('tsk-staff',k.s)}}
 const setUser=v=>{v?SS.set('tsk-user',v==='guest'?'guest':'1'):(SS.del('tsk-user'),KEEP.drop('u'))};
 function needGate(){return !authed()&&!userSess()}
 /* Prototype only: the admin check lives in this file. The real app checks it on a server. */
