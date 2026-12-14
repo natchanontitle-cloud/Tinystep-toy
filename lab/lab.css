@@ -240,3 +240,11 @@ body.as-user .ptabs{display:flex}
 .ptabs .new{font-size:11px;background:#f6b01c;color:#fff;border-radius:100px;padding:1px 7px;margin-left:4px;vertical-align:middle}
 @media print{.ptabs{display:none!important}}
 .lbsec>.lbbtn,.lbsec>.lbrow{justify-self:start}
+.lbsay{font:inherit;font-size:22px;line-height:1;width:48px;height:48px;border-radius:50%;border:2px solid #c4b5fd;background:#f5f0ff;cursor:pointer;vertical-align:middle;margin-right:8px;display:inline-grid;place-items:center;float:left}
+.lbsay:hover{background:#8b5cf6;border-color:#8b5cf6}
+.lbsaytog[aria-pressed=true]{background:#f5f0ff;border-color:#8b5cf6;color:#5b21b6}
+.lbhow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#fff7e6;border-radius:18px;padding:8px 14px;justify-self:start}
+.lbhow span{display:grid;justify-items:center;gap:2px}.lbhow b{font-size:30px;line-height:1}.lbhow small{font-size:12.5px;font-weight:700;color:#7a5a12}
+.lbhow i{font-style:normal;font-size:20px;color:#c08a1c}
+.lbopt .lbdots{display:block;font-size:11px;letter-spacing:2px;color:#8b5cf6;max-width:90px;line-height:1.3}
+.lbopt:has(.lbdots){flex-direction:column;gap:2px}

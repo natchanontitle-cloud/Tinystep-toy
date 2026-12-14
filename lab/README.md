@@ -62,3 +62,10 @@ alter table lab_progress enable row level security;
 ## Printable Workbook
 
 Pick skills, level, count (6/10/16/20) and language (TH/EN). It builds A4 pages: a cover with a parent guide, 2 items per page with space to write, draw and trace, and an answer key at the back. The set code `TSKL-<E|M|H>-<seed>` rebuilds the same workbook, so fixed sets can later be sold as products. The footer carries the member code. Printing needs sign-in (or admin), like worksheets. Use the browser's "Save as PDF".
+
+## Read aloud and picture instructions (ages 4–6)
+
+- Every question, rule and story gets a 🔊 button. It uses the browser's speech (`speechSynthesis`) in Thai (`th-TH`) or English (`en-US`) and turns emoji and symbols into words (⬆️ → "up", 🍓🍓 → "2 berries", `×3` → "3 times"). Text choices are read after the question.
+- At Easy level the question is read automatically and the feedback is spoken. Parents can switch this off with the "Read aloud" button in the Lab header (saved in `localStorage['tsk-lab-ui']`).
+- Each question shows a picture strip of what to do (👀 look → 👆 tap → ✅ check; ⬆️➡️ → ▶️ → 🏠 for the robot). At Easy level, number answers also show dots to count.
+- If a device has no Thai voice, the app shows a short note. The parent can add a Thai voice in the device settings.

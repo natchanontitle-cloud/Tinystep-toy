@@ -32,6 +32,8 @@ const I = {
     grandH: 'Save the Magic Forest 🌳', grandP: 'ป่าวิเศษต้องการความช่วยเหลือ! ควบคุมหุ่นยนต์ช่วยสัตว์ เก็บอาหาร ซ่อมสะพาน ผ่านเขาวงกต ด่านถัดไปเปิดเมื่อผ่านด่านก่อนหน้า มีหลายวิธีแก้ และมีคำใบ้ 3 ขั้น (ไม่เฉลยทันที)', locked: 'ล็อกอยู่', newForest: '🔀 ป่าแบบใหม่', saved6: 'ช่วยป่าวิเศษสำเร็จแล้ว! 🎉🌳', mission: 'ภารกิจ {i}', nextM: 'ภารกิจต่อไป →', toMap: 'กลับแผนที่', skillsUsed: 'ทักษะที่ใช้',
     progH: 'ความคืบหน้า', progSep: 'ข้อมูลการฝึกนี้แยกจากผลประเมินพัฒนาการ ไม่นำไปปนกัน', statAct: 'กิจกรรม', statStars: 'ดาว', statMin: 'นาที', statDays: 'วันที่ฝึก', radarH: 'ด้านที่ได้ฝึกใน Lab', radarP: 'คำนวณจากดาวที่ได้ในแต่ละทักษะ (ไม่ใช่ผลประเมิน)', skillTbl: 'ดาวรายทักษะ', recent: 'ล่าสุด', none: 'ยังไม่มีข้อมูล เริ่มฝึกได้เลย!', toysH: 'ของเล่นที่ต่อยอดสิ่งที่ฝึก', toysBtn: 'ดูของเล่นทั้งหมด', exportBtn: 'ดาวน์โหลดข้อมูล (JSON)', resetBtn: 'ล้างความคืบหน้า', resetSure: 'แตะอีกครั้งเพื่อยืนยันการล้าง', grandProg: 'ภารกิจใหญ่', sheetNote: 'เมื่อเข้าสู่ระบบ ระบบส่งความคืบหน้าเข้า Google Sheet แท็บ lab_progress',
     bookH: 'สมุดแบบฝึกพิมพ์ได้', bookP: 'เลือกทักษะ ระดับ และจำนวนข้อ แล้วพิมพ์เป็น PDF ขนาด A4 ขาวดำ มีเฉลยแยกท้ายเล่ม', bSkills: '1. เลือกทักษะ', bLevel: '2. ระดับ', bCount: '3. จำนวนข้อ', bLang: 'ภาษาในสมุด', bKey: 'ใส่เฉลยท้ายเล่ม', bName: 'ชื่อเล่นบนปก (ไม่บันทึก)', bCode: 'รหัสชุด', bNew: '🔀 ชุดใหม่', bLoad: 'ใช้รหัสนี้', bMake: 'สร้างสมุด', bPrint: '🖨️ พิมพ์ / บันทึก PDF', bPrintTip: 'ในหน้าต่างพิมพ์ เลือก “บันทึกเป็น PDF” กระดาษ A4 ขอบ “ไม่มี” หรือ “ค่าเริ่มต้น”', bAll: 'ทั้งหมด', bNone: 'ล้าง', bNeed: 'เลือกอย่างน้อย 1 ทักษะ', bSign: 'สมัครสมาชิกฟรีเพื่อพิมพ์สมุด', bPages: '{n} หน้า', bPreview: 'ตัวอย่าง',
+    sayOn: '🔊 อ่านให้ฟัง: เปิด', sayOff: '🔇 อ่านให้ฟัง: ปิด', sayBtn: 'ฟังโจทย์', sayNoTh: 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดเสียงภาษาไทยในการตั้งค่าของเครื่อง', choices: 'ตัวเลือก',
+    hwLook: 'ดู', hwTap: 'แตะ', hwCheck: 'ตรวจ', hwOrder: 'แตะตามลำดับ', hwSort: 'แตะสลับ A / B', hwFind: 'หา', hwMem: 'จำ', hwArrows: 'วางลูกศร', hwRun: 'กดเริ่ม', hwHome: 'ถึงบ้าน', hwMany: 'เลือกหลายข้อ',
     recH: '🧪 ฝึกต่อใน Coding & Thinking Lab', recP: 'ทักษะที่เข้ากับเป้าหมายนี้:', recGo: 'ไปที่ Lab', recLab: 'เปิด Lab'
   },
   en: { title: 'Coding & Thinking Lab', sub: 'Think like a little coder through games, missions and practice', tLearn: 'Learn & Explore', tPractice: 'Skill Practice', tGames: 'Thinking Games', tGrand: 'Grand Challenge', tProg: 'My Progress', tBook: 'Printable Workbook',
@@ -53,6 +55,8 @@ const I = {
     grandH: 'Save the Magic Forest 🌳', grandP: 'The Magic Forest needs help! Guide the robot to rescue animals, gather food, fix the bridge and get through the maze. Each mission opens the next. There are many ways to solve each one, and 3 step-by-step hints that never give the answer away.', locked: 'Locked', newForest: '🔀 New forest', saved6: 'You saved the Magic Forest! 🎉🌳', mission: 'Mission {i}', nextM: 'Next mission →', toMap: 'Back to map', skillsUsed: 'Skills used',
     progH: 'My Progress', progSep: 'Practice data is kept apart from development check results. They are never mixed.', statAct: 'Activities', statStars: 'Stars', statMin: 'Minutes', statDays: 'Days', radarH: 'Areas practised in the Lab', radarP: 'Worked out from stars in each skill (not an assessment)', skillTbl: 'Stars by skill', recent: 'Recent', none: 'Nothing yet. Start practising!', toysH: 'Toys that build on this practice', toysBtn: 'See all toys', exportBtn: 'Download data (JSON)', resetBtn: 'Reset progress', resetSure: 'Tap again to confirm reset', grandProg: 'Grand Challenge', sheetNote: 'When signed in, progress is also sent to the Google Sheet tab lab_progress.',
     bookH: 'Printable Workbook', bookP: 'Pick skills, level and number of questions, then print an A4 black-and-white PDF with an answer key at the back.', bSkills: '1. Skills', bLevel: '2. Level', bCount: '3. Questions', bLang: 'Workbook language', bKey: 'Add answer key at the back', bName: 'Nickname on cover (not saved)', bCode: 'Set code', bNew: '🔀 New set', bLoad: 'Use this code', bMake: 'Make workbook', bPrint: '🖨️ Print / Save PDF', bPrintTip: 'In the print window choose "Save as PDF", paper A4, margins "None" or "Default".', bAll: 'All', bNone: 'Clear', bNeed: 'Pick at least 1 skill', bSign: 'Sign up free to print workbooks', bPages: '{n} pages', bPreview: 'Preview',
+    sayOn: '🔊 Read aloud: on', sayOff: '🔇 Read aloud: off', sayBtn: 'Listen', sayNoTh: 'This device has no Thai voice yet. Turn on a Thai voice in the device settings.', choices: 'Choices',
+    hwLook: 'Look', hwTap: 'Tap', hwCheck: 'Check', hwOrder: 'Tap in order', hwSort: 'Tap for A / B', hwFind: 'Find', hwMem: 'Remember', hwArrows: 'Add arrows', hwRun: 'Press start', hwHome: 'Reach home', hwMany: 'Pick several',
     recH: '🧪 Keep practising in the Coding & Thinking Lab', recP: 'Skills that fit this goal:', recGo: 'Go to Lab', recLab: 'Open Lab'
   }
 };
@@ -90,7 +94,7 @@ const lv = () => S.lv == null ? autoLv() : S.lv;
 const root = () => document.getElementById('v-lab');
 let timers = [];
 const later = (f, ms) => { const id = setTimeout(f, ms); timers.push(id); return id; };
-const stopTimers = () => { timers.forEach(clearTimeout); timers = []; if (S.keyH) { document.removeEventListener('keydown', S.keyH); S.keyH = null; } };
+const stopTimers = () => { timers.forEach(clearTimeout); timers = []; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) { } if (S.keyH) { document.removeEventListener('keydown', S.keyH); S.keyH = null; } };
 
 /* ---------- shapes (SVG) ---------- */
 let defsDone = false;
@@ -122,7 +126,7 @@ function render(force) {
   const LV = D.LEVELS;
   el.innerHTML = `<div class="lab">
    <header class="lbhead"><div><span class="lbpill">NEW</span><h1>${t('title')}</h1><p>${t('sub')}</p></div>
-    <div class="lbkid"><span>👧 ${nick ? esc(t('forKid', { n: nick })) : t('guest')}</span><div class="lbseg" role="group" aria-label="${t('level')}">${LV.map(x => `<button type="button" data-lv="${x.id}" aria-pressed="${lv() === x.id}">${x[L]}</button>`).join('')}</div><small>${t('autoLv', { l: LV[autoLv()][L] + ' (' + LV[autoLv()].age + ')' })}</small></div></header>
+    <div class="lbkid"><span>👧 ${nick ? esc(t('forKid', { n: nick })) : t('guest')}</span><div class="lbseg" role="group" aria-label="${t('level')}">${LV.map(x => `<button type="button" data-lv="${x.id}" aria-pressed="${lv() === x.id}">${x[L]}</button>`).join('')}</div><small>${t('autoLv', { l: LV[autoLv()][L] + ' (' + LV[autoLv()].age + ')' })}</small>${canSpeak() ? `<button type="button" class="lbbtn xs lbsaytog" data-saytog="1" aria-pressed="${readOn()}">${readOn() ? t('sayOn') : t('sayOff')}</button>` : ''}</div></header>
    <nav class="lbnav" role="tablist">${TABS.map(([id, ic, k]) => `<button type="button" role="tab" data-tab="${id}" aria-selected="${S.tab === id}"><span>${ic}</span>${t(k)}</button>`).join('')}</nav>
    <div class="lbbody" id="lbBody"></div></div>`;
   drawTab();
@@ -199,9 +203,10 @@ function drawSession(b) {
 
 /* ---------- item renderers ---------- */
 const optHTML = (o, pr) => o.shape ? shapeSVG(o.shape, pr) : `${o.ic ? `<span class="lbem">${o.ic}</span>` : ''}<span>${esc(tx(o.t))}</span>`;
-function feedback(el, ok, txt) { el.className = 'lbfb ' + (ok ? 'ok' : 'no'); el.textContent = txt; }
+function feedback(el, ok, txt) { el.className = 'lbfb ' + (ok ? 'ok' : 'no'); el.textContent = txt; if (readOn() && txt) speak(txt); }
 const goodMsg = () => { const g = t('good'); return g[Math.floor(Math.random() * g.length)]; };
 function renderItem(el, it, onFirst, onNext) {
+  el.dataset.kind = it.kind;
   if (it.kind === 'robot') return robotUI(el, it, res => { onFirst(true); onNext(res); });
   if (it.kind === 'memory') return memoryItem(el, it, onFirst, onNext);
   let first = true, done = false;
@@ -263,7 +268,7 @@ function renderItem(el, it, onFirst, onNext) {
   const nx = el.querySelector('#lbNext'); if (nx) nx.onclick = () => onNext();
 }
 function memoryItem(el, it, onFirst, onNext) {
-  S.cur = it;
+  S.cur = it; el.dataset.kind = 'memory';
   let input = [], phase = 'ready';
   const pad = `<div class="lbpad">${['U', 'L', 'D', 'R'].map(d => `<button type="button" class="lbopt" data-d="${d}" aria-label="${d}">${D.ARROW[d]}</button>`).join('')}</div>`;
   el.innerHTML = `<p class="lbq">${esc(tx(it.prompt))}</p><div class="lbmem" id="lbMem" aria-live="polite">🤖</div><div class="lbmemin" id="lbMin"></div>${pad}<p class="lbfb" id="lbFb" role="status"></p><div class="lbrow"><button type="button" class="lbbtn pri" id="lbGo">${t('memShow')}</button><button type="button" class="lbbtn pri" id="lbNext" hidden>${t('next')}</button></div>`;
@@ -285,6 +290,7 @@ function memoryItem(el, it, onFirst, onNext) {
 const CELL = { '#': '🌳', '~': '🌊', 'B': '🪵', '*': '🍓', 'G': '🏠', '.': '', 'S': '' };
 function robotUI(el, it, onSolved) {
   S.cur = it; // current puzzle (for tests / future AI tutor)
+  el.dataset.kind = 'robot';
   const m = it.map, L = lang(), hasF = m.g.join('').includes('B'), hasItems = m.g.join('').includes('*');
   const R = { prog: (it.start || []).map(b => ({ ...b })), fn: [], sel: null, editFn: false, hints: 0, running: false, done: false, ghost: [], glow: null, glowBlock: null, tries: 0 };
   const goalIc = it.goal || '🏠';
@@ -606,11 +612,77 @@ function printBook() {
   setTimeout(() => { try { window.print(); } catch (e) { } setTimeout(() => { if (!window.matchMedia || !window.matchMedia('print').matches) { /* keep class until afterprint */ } }, 0); }, 60);
 }
 
+/* ---------- read aloud + picture instructions (for children who cannot read yet) ---------- */
+const UI = (() => { try { return JSON.parse(localStorage.getItem('tsk-lab-ui') || '{}'); } catch (e) { return {}; } })();
+const saveUI = () => { try { localStorage.setItem('tsk-lab-ui', JSON.stringify(UI)); } catch (e) { } };
+const canSpeak = () => 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+const readOn = () => canSpeak() && (UI.read != null ? UI.read : lv() === 0); // on by default at Easy (4–6)
+const WORDS = {
+  th: { '⬆️': 'ขึ้น', '⬇️': 'ลง', '⬅️': 'ซ้าย', '➡️': 'ขวา', '↑': 'ขึ้น', '↓': 'ลง', '←': 'ซ้าย', '🏠': 'บ้าน', '🍓': 'สตรอว์เบอร์รี', '🤖': 'หุ่นยนต์', '🐰': 'กระต่าย', '🦊': 'จิ้งจอก', '🔧': 'ประแจซ่อม', '⭐': 'ดาว', '🌙': 'พระจันทร์', '📦': 'กล่อง', '🐞': 'บั๊ก', '🌳': 'ต้นไม้', '🪵': 'สะพานพัง', '✨': 'เครื่องเวทมนตร์', '▲': 'สามเหลี่ยมทึบ', '🍎': 'แอปเปิล', '🍊': 'ส้ม', '🍌': 'กล้วย', '🫐': 'บลูเบอร์รี', '🟢': 'ไฟเขียว', '👏': 'ตบมือ', '🔔': 'กระดิ่ง', '🥁': 'กลอง', '🔵': '', '🟣': '' },
+  en: { '⬆️': 'up', '⬇️': 'down', '⬅️': 'left', '➡️': 'right', '↑': 'up', '↓': 'down', '←': 'left', '🏠': 'home', '🍓': 'berry', '🤖': 'robot', '🐰': 'bunny', '🦊': 'fox', '🔧': 'wrench', '⭐': 'star', '🌙': 'moon', '📦': 'box', '🐞': 'bug', '🌳': 'tree', '🪵': 'broken bridge', '✨': 'magic machine', '▲': 'filled triangle', '🍎': 'apple', '🍊': 'orange', '🍌': 'banana', '🫐': 'blueberry', '🟢': 'green light', '👏': 'clap', '🔔': 'bell', '🥁': 'drum', '🔵': '', '🟣': '' }
+};
+function spoken(txt, L) {
+  L = L || lang(); const W = WORDS[L]; let s = String(txt || '');
+  s = s.replace(/(🍎|🍓|🍊|🍌|🫐|⭐)(?:\1)+/gu, m => { const e = [...m.matchAll(/🍎|🍓|🍊|🍌|🫐|⭐/gu)]; return ` ${e.length} ${W[e[0][0]]} `; });
+  s = s.replace(/ → ✨ → /g, L === 'th' ? ' เข้าเครื่องเวทมนตร์ ได้ ' : ' into the magic machine gives ');
+  const keys = Object.keys(W).sort((a, b) => b.length - a.length);
+  keys.forEach(k => { if (W[k]) { s = s.split(k + ' ' + W[k]).join(W[k]).split(W[k] + ' ' + k).join(W[k]); } }); // "📦 กล่อง" → "กล่อง"
+  keys.forEach(k => { s = s.split(k).join(' ' + W[k] + ' '); });
+  s = s.replace(/×\s*(\d)/g, L === 'th' ? ' $1 ครั้ง' : ' $1 times').replace(/→/g, L === 'th' ? ' แล้ว ' : ' then ').replace(/−/g, L === 'th' ? ' ลบ ' : ' minus ').replace(/\+/g, L === 'th' ? ' บวก ' : ' plus ').replace(/=\s*\?/g, L === 'th' ? ' เท่ากับเท่าไร ' : ' equals what? ').replace(/=/g, L === 'th' ? ' เท่ากับ ' : ' equals ');
+  return s.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D|[·•●()\[\]"“”]/gu, ' ').replace(/\s+/g, ' ').replace(/^[\s.]+/, '').trim();
+}
+let thWarned = false;
+function speak(txt) {
+  if (!canSpeak()) return; const L = lang(), line = spoken(txt, L); if (!line) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(line), want = L === 'th' ? 'th' : 'en';
+    const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith(want));
+    u.lang = L === 'th' ? 'th-TH' : 'en-US'; if (v) u.voice = v; u.rate = .9; u.pitch = 1.1;
+    if (L === 'th' && !v && speechSynthesis.getVoices().length && !thWarned) { thWarned = true; const m = document.querySelector('#v-lab .lbfb'); if (m && !m.textContent) m.textContent = t('sayNoTh'); }
+    speechSynthesis.speak(u);
+  } catch (e) { }
+}
+const stopSpeak = () => { try { speechSynthesis.cancel(); } catch (e) { } };
+function sayText(btn) { // the 🔊 reads its prompt plus any text choices
+  const host2 = btn.closest('[data-kind]') || btn.parentElement, q = btn.parentElement;
+  let s = (q.innerText || q.textContent).replace(/\n+/g, '. ');
+  const opts = host2 && host2.dataset.kind !== 'robot' ? [...host2.querySelectorAll('.lbopts .lbopt')].map(o => o.textContent.trim()).filter(Boolean) : [];
+  if (opts.length && opts.join('').replace(/\p{Extended_Pictographic}|\uFE0F|\s/gu, '')) s += '. ' + t('choices') + ': ' + opts.join(', ');
+  return s;
+}
+const HOW = {
+  mc: [['👀', 'hwLook'], ['👆', 'hwTap']], multi: [['👀', 'hwLook'], ['👆👆', 'hwMany'], ['✅', 'hwCheck']], order: [['👆', 'hwOrder'], ['1️⃣2️⃣3️⃣', ''], ['✅', 'hwCheck']],
+  sort: [['👆', 'hwSort'], ['🅰️🅱️', ''], ['✅', 'hwCheck']], sort2: [['👆', 'hwSort'], ['🅰️🅱️', ''], ['✅', 'hwCheck']], find: [['🔍', 'hwFind'], ['👆', 'hwTap'], ['✅', 'hwCheck']],
+  memory: [['👀', 'hwLook'], ['🧠', 'hwMem'], ['👆', 'hwTap']], robot: [['⬆️➡️', 'hwArrows'], ['▶️', 'hwRun'], ['🏠', 'hwHome']]
+};
+const howHTML = k => HOW[k] ? `<div class="lbhow" aria-hidden="true">${HOW[k].map(([ic, w], i) => `${i ? '<i>→</i>' : ''}<span><b>${ic}</b>${w ? `<small>${t(w)}</small>` : ''}</span>`).join('')}</div>` : '';
+const spokenSeen = new WeakSet();
+function decorate() {
+  const el = root(); if (!el || el.hidden) return;
+  el.querySelectorAll('[data-kind]').forEach(box => { if (!box.querySelector(':scope > .lbhow, .lbrobot .lbhow') && HOW[box.dataset.kind]) { const first = box.querySelector('.lbq'); if (first) first.insertAdjacentHTML('beforebegin', howHTML(box.dataset.kind)); } });
+  if (!canSpeak()) return;
+  el.querySelectorAll('.lbq, .lbrule, .lbmbox > p, .lbsec > .lbnote, .lbsess > .lbnote').forEach(q => {
+    if (q.querySelector(':scope > .lbsay') || !q.textContent.trim()) return;
+    q.insertAdjacentHTML('afterbegin', `<button type="button" class="lbsay" data-say="1" aria-label="${t('sayBtn')}" title="${t('sayBtn')}">🔊</button> `);
+  });
+  if (lv() === 0) el.querySelectorAll('[data-kind=mc] .lbopts .lbopt, #rbAsk .lbopt').forEach(o => { // picture count under small numbers
+    if (o.querySelector('.lbdots')) return; const n = o.textContent.trim(); if (/^\d+$/.test(n) && +n > 0 && +n <= 12) o.insertAdjacentHTML('beforeend', `<span class="lbdots" aria-hidden="true">${'●'.repeat(+n)}</span>`);
+  });
+  if (readOn()) { const q = [...el.querySelectorAll('[data-kind] .lbq, [data-kind] .lbrule, .lbrule.flash')].find(x => x.textContent.replace('🔊', '').trim()); if (q && !spokenSeen.has(q)) { spokenSeen.add(q); const b = q.querySelector('.lbsay'); speak(b ? sayText(b) : q.textContent); } }
+}
+let decoT = 0;
+const watch = () => { const el = root(); if (!el || el.dataset.watch) return; el.dataset.watch = 1; new MutationObserver(() => { clearTimeout(decoT); decoT = setTimeout(decorate, 30); }).observe(el, { childList: true, subtree: true }); };
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+if (canSpeak()) try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => { }; } catch (e) { }
+
 /* ---------- events ---------- */
 function onClick(e) {
   const el = root(); if (!el || !el.contains(e.target)) return;
   const q = s => e.target.closest(s);
   let x;
+  if ((x = q('[data-say]'))) { speak(sayText(x)); return; }
+  if (q('[data-saytog]')) { UI.read = !readOn(); saveUI(); if (!UI.read) stopSpeak(); else speak(t('sayOn').replace(/^\S+\s/, '')); render(true); return; }
   if ((x = q('[data-tab]'))) { S.tab = x.dataset.tab; S.sess = S.game = S.gm = null; S.open = null; S.resetArm = 0; render(true); return; }
   if ((x = q('[data-lv]'))) { S.lv = +x.dataset.lv; if (S.wb) S.wb.lv = S.lv; S.sess = S.game = S.gm = null; render(true); return; }
   if ((x = q('[data-skill]'))) { S.open = x.dataset.skill; drawTab(); const c = el.querySelector('.lbx'); if (c) c.focus(); return; }
