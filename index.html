@@ -947,7 +947,7 @@ function drawSku(){
 }
 $('#skusel').addEventListener('change',e=>skuApply(e.target.value));
 $('#skusave').addEventListener('click',()=>{if(!st.sku)return;adm.skumap=adm.skumap||{};adm.skumap[st.sku]={m:MODES.filter(m=>st.modes.has(m.id)).map(m=>m.id),d:st.level,th:st.theme,n:st.count};saveAdm();drawSku();$('#skuinfo').textContent+=' · '+ti('skuSaved')});
-seg($('#batch'),[[1,'1'],[3,'3'],[5,'5'],[10,'10']],()=>st.batch,v=>{st.batch=+v;save();render()});
+seg($('#batch'),[[1,'1'],[3,'3'],[5,'5'],[10,'10'],[20,'20'],[50,'50']],()=>st.batch,v=>{st.batch=+v;save();render()});
 /* ---------- worksheet studio: categories, picture packs ---------- */
 const SCATS=[['iq','🧠','IQ / ตรรกะ','IQ / Logic',/^W-(IQ\d|LG)/],['math','⚖️','คณิต / ตาชั่ง','Math / Weight',/^W-(WG|MT|MP|MU|MC|IQ M)/],['count','🔢','นับเลข','Counting',/^W-CO\d/],['code','🤖','Coding / Flow','Coding / Flow',/^W-(BC|CODING|FL)/],['maze','🌀','เขาวงกต / ลากเส้น / ต่อจุด','Maze / Tracing / Dots',/^W-(MAZE|TR|DT)/],['shape','🔷','รูปทรง / แบบรูป','Shapes / Patterns',/^W-(SH|DP|SS|BE|FV|BD)/],['sudoku','🧩','ซูโดกุ','Sudoku',/^W-SU/],['clock','⏰','นาฬิกา / เวลา','Clock / Time',/^W-CL/],['lang','🔤','ภาษาไทย / อังกฤษ','Thai / English',/^W-(TH|EN|VO|BV|IQ READ|ฟัง)/],['other','✂️','ตัดแปะ / ระบาย / อื่นๆ','Craft / other',/./]];
 const skuCat=sku=>SCATS.find(c=>c[4].test(sku))[0];
