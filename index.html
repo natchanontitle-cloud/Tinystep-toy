@@ -73,6 +73,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .ins{font-size:2.6cqw;margin:1.2cqw 0 1.6cqw;font-weight:600;line-height:1.35}
 .pb{flex:1;border:.35cqw solid var(--mc);border-radius:2.5cqw;padding:2.4cqw;display:flex;flex-direction:column;gap:1.8cqw;min-height:0}
 .pf{font-size:1.55cqw;color:#8a96a0;text-align:center;margin-top:1.2cqw;font-family:"Noto Sans Thai Looped",sans-serif}
+.wmlogo{position:absolute;left:50%;top:54%;width:62%;transform:translate(-50%,-50%);opacity:.07;pointer-events:none;z-index:0}.page>*:not(.wmlogo){position:relative;z-index:1}.page>.wm{position:absolute}
 .wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-32deg);pointer-events:none;font-size:6cqw;color:rgba(30,40,60,.045);font-weight:700;white-space:nowrap}
 .em{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .sol{visibility:hidden}
@@ -1113,7 +1114,7 @@ function render(){
   const date=new Date().toLocaleDateString(en()?'en-GB':'th-TH',{day:'numeric',month:'short',year:'numeric'});
   $('#pages').innerHTML=spec.list.map(([id,k,b],idx)=>{const m=MODES.find(x=>x.id===id),r=mul(spec.seed+(b||0)*15485863+MODES.indexOf(m)*104729+k*7919);const per=spec.nb>1?spec.list.length/spec.nb:0,pno=per?`${ti('skuSet')} ${(b||0)+1}/${spec.nb} · ${idx%per+1}/${per}`:`${idx+1}/${spec.list.length}`,ser=(spec.sku?spec.sku.replace(/\s/g,'')+'-':'')+serial+(per?'-'+((b||0)+1):'');
     let tk=spec.theme;if(tk==='rotate'){const pk=Object.keys(TH).filter(k=>TH[k].pack);tk=pk.length?pk[(b||0)%pk.length]:'animals'}if(tk==='surprise')tk=pick(r,Object.keys(TH));if(!TH[tk]&&tk!=='mixed')tk='animals';const items=tk==='mixed'?allItems:TH[tk].items;const body=swapImgs(m.gen(r,items,spec.d));
-    return `<section class="page" style="--mc:${m.mc}" aria-label="${mName(m)} ${idx+1}"><div class="ph"><span class="mn">${mName(m)}<small>${thName(tk)}</small></span>${hdrLogo()}<span class="no">${pno}</span></div><div class="nm">${ti('namel')}</div><div class="ins">${mIns(m)}</div><div class="pb${m.id==='paths'?' pw':''}">${body}</div><div class="pf">${ti('foot',{a:esc(acct),s:esc(ser)+'-'+String(per?idx%per+1:idx+1).padStart(2,'0'),d:date})}</div><div class="wm">${esc(acct)} · ${esc(ser)}</div></section>`}).join('');
+    return `<section class="page" style="--mc:${m.mc}" aria-label="${mName(m)} ${idx+1}"><div class="ph"><span class="mn">${mName(m)}<small>${thName(tk)}</small></span>${hdrLogo()}<span class="no">${pno}</span></div><div class="nm">${ti('namel')}</div><div class="ins">${mIns(m)}</div><div class="pb${m.id==='paths'?' pw':''}">${body}</div><div class="pf">${ti('foot',{a:esc(acct),s:esc(ser)+'-'+String(per?idx%per+1:idx+1).padStart(2,'0'),d:date})}</div><img class="wmlogo" src="${LOGOC}" alt=""><div class="wm">${esc(acct)} · ${esc(ser)}</div></section>`}).join('');
   const used=[...new Set(spec.list.map(x=>x[0]))].map(id=>MODES.find(m=>m.id===id)),cnt=id=>spec.list.filter(x=>x[0]===id).length;
   const avg=SK_TH.map((_,i)=>used.reduce((a,m)=>a+m.sk[i]*cnt(m.id),0)/spec.list.length);
   $('#bigradar').innerHTML=radar(avg);
