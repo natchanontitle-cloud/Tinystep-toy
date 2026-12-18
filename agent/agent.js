@@ -26,7 +26,7 @@ var LIKES=[[/ฮีโร่|ซูเปอร์|ซุปเปอร์|supe
  [/ผลไม้|ผัก|fruit/i,'fruit'],[/ขนม|ไอศกรีม|เค้ก|snack|sweet/i,'snack'],[/คริสต์มาส|christmas/i,'xmas'],[/ตรุษจีน/,'cny'],[/สงกรานต์/,'songkran'],[/ลอยกระทง/,'loy'],[/ฮาโลวีน|halloween/i,'halloween']];
 var BRAND=/spider|สไปเดอร์|marvel|มาร์เวล|batman|แบทแมน|superman|ซูเปอร์แมน|iron ?man|ไอรอนแมน|avengers|ultraman|อุลตร้าแมน|elsa|เอลซ่า|frozen|pokemon|โปเกม่อน|doraemon|โดราเอมอน/i;
 
-var S;function reset(){S={age:null,skills:[],all:false,theme:'',brand:false,out:'',pages:2,level:null,shown:null}}reset();
+var S;function reset(){S={age:null,skills:[],all:false,theme:'',brand:false,out:'',pages:2,level:null,shown:null,req:''}}reset();
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
 function read(q){
@@ -72,6 +72,29 @@ function llm(prompt){var u=apiUrl(),k=akey();if(!u||!k)return Promise.reject(new
   return fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'llm',provider:sessionStorage.getItem('tsk-agent-prov')||'anthropic',prompt:prompt,key:k})})
    .then(function(r){return r.json()}).then(function(j){if(!j||j.error)throw new Error(j&&j.error||'bad');var t=String(j.text||'');return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))})}
 
+/* ---------- parents' requests (queue): parents can only ask; the admin approves here ---------- */
+function admKey(){var a=document.getElementById('agxAdm'),b=document.getElementById('aiKey');return (a&&a.value.trim())||(b&&b.value.trim())||''}
+function gas(body){var u=apiUrl();if(!u)return Promise.reject(new Error('noapi'));
+  return fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+function parseReq(code){var m=/^TSKW1\.(\d{1,2}(?:\.5)?)\.([A-Z-]+)\.([a-z]+)\.([A-Z0-9]+)$/.exec(String(code||'').trim());if(!m)return null;
+  return {age:+m[1],skills:m[2]==='ALL'?[]:m[2].split('-').filter(function(k){return SK.indexOf(k)>=0}),theme:m[3],code:m[0]}}
+function openReq(code,note){var r=parseReq(code);if(!r){say('b','รหัสคำขอไม่ถูกต้องค่ะ รูปแบบคือ TSKW1.อายุ.ทักษะ.ธีม.รหัส');return}
+  reset();S.out='ws';S.age=r.age;S.skills=r.skills;S.all=!r.skills.length;S.theme=(H().studio&&H().studio.TH[r.theme])?r.theme:'animals';S.req=r.code;
+  say('u','เปิดคำขอ '+r.code);S.shown=plan();
+  say('b','คำขอจากผู้ปกครอง '+r.code+(note?'\nผู้ปกครองเล่าว่า: '+note:'')+'\nAI ร่างแผนไว้ให้แล้ว กดสร้างตัวอย่างเพื่อตรวจ ถ้าโอเคค่อยกดอนุมัติ',planHtml(S.shown));
+  chips(['ยากขึ้น','ง่ายลง','3 หน้า','เปลี่ยนเกม'])}
+function loadQueue(){var k=admKey(),el=document.getElementById('agxQ');if(!k){el.innerHTML='<p class="agx-s">ใส่ ADMIN_KEY ก่อน หรือวางรหัสคำขอที่ผู้ปกครองส่งมาทางแชท</p>';return}
+  el.innerHTML='<p class="agx-s">กำลังโหลด…</p>';
+  gas({action:'wsreqs',adminKey:k}).then(function(j){if(!j||!j.ok)throw new Error(j&&j.error||'x');
+    el.innerHTML=j.rows.length?j.rows.map(function(r){return '<div class="agx-req"><b>'+esc(r.code)+'</b><span>'+esc(String(r.note||'').slice(0,90))+'</span><button type="button" data-req="'+esc(r.code)+'" data-note="'+esc(r.note||'')+'">เปิด</button></div>'}).join(''):'<p class="agx-s">ไม่มีคำขอค้าง</p>'})
+  .catch(function(e){el.innerHTML='<p class="agx-s">โหลดคิวไม่ได้ ('+esc(e.message)+') ตรวจว่าวางโค้ดคิวคำขอใน Apps Script และ Deploy แล้ว หรือวางรหัสคำขอเอง</p>'})}
+function decide(st){if(!S.req)return;var k=admKey();
+  var done=function(ok){say('b',st==='approved'?('อนุมัติคำขอ '+S.req+' แล้วค่ะ'+(ok?' (บันทึกในชีตแล้ว)':' (ยังไม่ได้บันทึกในชีต)')+'\nขั้นต่อไป: ช่อง "ทำให้ลูกค้า" ใส่รหัสคำขอให้แล้ว กด "สร้างชุดใหม่" หรือพิมพ์ แล้วส่งให้ผู้ปกครอง'):('ปฏิเสธคำขอ '+S.req+' แล้วค่ะ แจ้งผู้ปกครองทางแชทได้เลย'));
+    if(st==='approved'){var f=document.getElementById('stFor');if(f){f.value=S.req;f.dispatchEvent(new Event('input',{bubbles:true}))}}
+    S.req='';chips(['เด็กคนใหม่'])};
+  if(!k)return done(false);
+  gas({action:'setwsreq',adminKey:k,code:S.req,status:st,set:st==='approved'?(S.shown?S.shown.games.map(function(g){return g.id}).join('+')+'/'+S.shown.theme:''):''}).then(function(j){done(!!(j&&j.ok))},function(){done(false)})}
+
 /* ---------- view ---------- */
 var CSS='.agx{border:2px solid #cdb8ff;border-radius:20px;padding:12px;margin-bottom:12px;background:linear-gradient(160deg,#eef9fd,#fbf9ff);display:grid;gap:8px}'+
 '.agx h2{margin:0;font-size:17px;display:flex;align-items:center;gap:8px}.agx .agx-s{font-size:12.5px;color:var(--mute);margin:0}'+
@@ -82,21 +105,27 @@ var CSS='.agx{border:2px solid #cdb8ff;border-radius:20px;padding:12px;margin-bo
 '.agx form button,.agx-go{font:inherit;font-weight:700;padding:9px 14px;border-radius:999px;border:none;background:#8b5cf6;color:#fff;cursor:pointer}'+
 '.agx-plan{background:#fff;border:1px solid #e3eef6;border-radius:14px;padding:10px;margin-top:6px;display:grid;gap:4px;font-size:13.5px;white-space:normal}.agx-plan b{font-family:Mitr,sans-serif}'+
 '.agx-plan .agx-w{color:#b45309;font-size:12.5px}.agx-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.agx-row a{font-size:13px;font-weight:700;color:#5b2fd6}'+
-'.agx details{font-size:12.5px;color:var(--mute)}.agx details input{border-radius:10px;margin-top:4px}';
+'.agx details{font-size:12.5px;color:var(--mute)}.agx details input{border-radius:10px;margin-top:4px}'+
+'.agx-req{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #e3eef6;border-radius:12px;padding:6px 10px;font-size:13px}.agx-req span{flex:1;min-width:0;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.agx-req button,.agx-rq button{font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;border:1.5px solid #8b5cf6;background:#fff;color:#5b2fd6;cursor:pointer}'+
+'.agx-rq{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.agx-rq input{flex:1;min-width:160px;font:inherit;font-size:13px;padding:7px 10px;border-radius:10px;border:1.5px solid #dcecf7}.agx-ok{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}';
 var box,log,qEl,inp,busy=false,hist=[];
 function mount(){
   var host=document.getElementById('stu');if(!host||document.getElementById('agx'))return;
   var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
   box=document.createElement('div');box.className='agx';box.id='agx';
   box.innerHTML='<h2>🤖 ผู้ช่วย AI ออกแบบ Worksheet</h2><p class="agx-s">เล่าว่าเด็กเป็นยังไง ชอบอะไร AI จะถามเพิ่มให้ชัด แล้วจัดชุดเกมให้ดูตัวอย่างก่อน แอดมินตรวจแล้วค่อยกดสร้างชุดหรือพิมพ์</p>'+
+   '<details open><summary><b>📥 คำขอจากผู้ปกครอง (รออนุมัติ)</b></summary><div class="agx-rq" style="margin-top:6px"><input id="agxCode" placeholder="วางรหัสคำขอ TSKW1…" autocomplete="off"><button type="button" id="agxOpen">เปิดคำขอ</button><button type="button" id="agxLoad">ดึงคิวจากชีต</button></div><div id="agxQ" style="display:grid;gap:6px;margin-top:6px"></div></details>'+
    '<div class="agx-log" aria-live="polite"></div><div class="agx-q"></div>'+
    '<form><input type="text" maxlength="400" autocomplete="off" placeholder="เช่น เด็ก 5 ขวบ นั่งไม่ติด ชอบไดโนเสาร์" aria-label="ข้อความถึงผู้ช่วย AI"><button type="submit">ส่ง</button></form>'+
-   '<details><summary>เชื่อม LLM (ไม่บังคับ)</summary>ใส่ AGENT_KEY จาก Script Properties เก็บไว้ในแท็บนี้เท่านั้น <select id="agxProv"><option value="anthropic">Claude</option><option value="gemini">Gemini</option><option value="openai">OpenAI</option><option value="grok">Grok</option><option value="compat">อื่นๆ</option></select><input type="password" id="agxKey" autocomplete="off" placeholder="AGENT_KEY"></details>';
+   '<details><summary>เชื่อม LLM (ไม่บังคับ)</summary>ใส่ AGENT_KEY จาก Script Properties เก็บไว้ในแท็บนี้เท่านั้น <select id="agxProv"><option value="anthropic">Claude</option><option value="gemini">Gemini</option><option value="openai">OpenAI</option><option value="grok">Grok</option><option value="compat">อื่นๆ</option></select><input type="password" id="agxKey" autocomplete="off" placeholder="AGENT_KEY"><br>ADMIN_KEY (สำหรับดึงคิวและอนุมัติ ไม่ถูกเก็บ) <input type="password" id="agxAdm" autocomplete="off" placeholder="ADMIN_KEY"></details>';
   host.parentNode.insertBefore(box,host);
   log=box.querySelector('.agx-log');qEl=box.querySelector('.agx-q');inp=box.querySelector('form input');
   box.querySelector('form').onsubmit=function(e){e.preventDefault();send(inp.value)};
   qEl.onclick=function(e){var b=e.target.closest('[data-q]');if(b)send(b.getAttribute('data-q'))};
-  log.onclick=function(e){if(e.target.closest('[data-apply]'))apply()};
+  log.onclick=function(e){if(e.target.closest('[data-apply]'))apply();var d=e.target.closest('[data-decide]');if(d)decide(d.getAttribute('data-decide'))};
+  box.querySelector('#agxOpen').onclick=function(){openReq(box.querySelector('#agxCode').value)};
+  box.querySelector('#agxLoad').onclick=loadQueue;
+  box.querySelector('#agxQ').onclick=function(e){var b=e.target.closest('[data-req]');if(b)openReq(b.getAttribute('data-req'),b.getAttribute('data-note'))};
   var k=box.querySelector('#agxKey'),p=box.querySelector('#agxProv');k.value=akey();p.value=sessionStorage.getItem('tsk-agent-prov')||'anthropic';
   k.onchange=function(){try{sessionStorage.setItem('tsk-agent-key',k.value.trim())}catch(e){}};p.onchange=function(){try{sessionStorage.setItem('tsk-agent-prov',p.value)}catch(e){}};
   say('b','สวัสดีค่ะ วันนี้อยากให้ช่วยเรื่องไหนคะ สร้าง Worksheet ใหม่ให้เด็ก หรือแนะนำของเล่นจากร้าน');chips(['สร้าง Worksheet ใหม่','แนะนำของเล่น','ทั้งสองอย่าง','ตัวอย่าง: 5 ขวบ นั่งไม่ติด ชอบซูเปอร์ฮีโร่']);
@@ -114,7 +143,8 @@ function toyHtml(list){if(!list.length)return '<div class="agx-plan">โหล�
   return '<div class="agx-plan"><b>ของจากร้านที่เหมาะ</b>'+list.map(function(x){return '<div>• '+esc(x.p.name_th||x.p.name)+' (อายุ '+x.f.a+'–'+x.f.b+' ปี) · เสริม'+x.why.map(function(k){return SKN[k]}).join(', ')+' <a href="'+HUB+'#p='+encodeURIComponent(x.p.sku)+'" target="_blank" rel="noopener">ดูสินค้า ›</a></div>'}).join('')+'</div>'}
 function apply(){var p=S.shown,h=H();if(!p||!h||!h.studio)return;
   h.studio.apply({modes:p.games.map(function(g){return g.id}),level:p.level,theme:p.theme,pages:p.pages});
-  say('b','ตัวอย่างพร้อมแล้วค่ะ ตรวจหน้าตัวอย่างด้านขวาได้เลย ถ้าโอเคกด "สร้างชุดใหม่" หรือพิมพ์ตามปกติ ถ้าอยากปรับ พิมพ์บอกได้ เช่น ยากขึ้น, 3 หน้า, เปลี่ยนเกม, ธีมอวกาศ');
+  if(S.req)say('b','ตัวอย่างของคำขอ '+S.req+' พร้อมแล้วค่ะ ตรวจหน้าตัวอย่างด้านขวา แล้วตัดสินใจ','<div class="agx-row"><button type="button" class="agx-go agx-ok" data-decide="approved">✅ อนุมัติคำขอ</button><button type="button" class="agx-go" style="background:#fff;color:#b91c1c;border:1.5px solid #b91c1c" data-decide="rejected">✖ ปฏิเสธ</button></div>');
+  else say('b','ตัวอย่างพร้อมแล้วค่ะ ตรวจหน้าตัวอย่างด้านขวาได้เลย ถ้าโอเคกด "สร้างชุดใหม่" หรือพิมพ์ตามปกติ ถ้าอยากปรับ พิมพ์บอกได้ เช่น ยากขึ้น, 3 หน้า, เปลี่ยนเกม, ธีมอวกาศ');
   chips(['ยากขึ้น','ง่ายลง','3 หน้า','เปลี่ยนเกม','เด็กคนใหม่']);
   var pg=document.getElementById('pages');if(pg)setTimeout(function(){pg.scrollIntoView({behavior:'smooth',block:'start'})},80)}
 function ask(n){
