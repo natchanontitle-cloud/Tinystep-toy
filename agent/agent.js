@@ -175,6 +175,10 @@ function send(q){q=String(q||'').trim().slice(0,400);if(!q||busy)return;say('u',
   if(S.out!=='ws')loadRecs(go);else go()}
 
 window.TSKAgent={mount:mount,state:function(){return S}};
-function start(){mount()}
+function start(){mount();
+  /* back office (main site #admin) can hand a request over: #adm=create&ai=<text> */
+  var m=location.hash.match(/[#&]ai=([^&]*)/);if(m&&box){var q='';try{q=decodeURIComponent(m[1]).slice(0,300)}catch(e){}
+    setTimeout(function(){box.scrollIntoView({behavior:'smooth',block:'start'});if(q)send(/worksheet|แบบฝึก|สร้าง|ออกแบบ/i.test(q)?q:'สร้าง Worksheet '+q);else inp.focus()},400);
+    try{history.replaceState(null,'',location.pathname+location.search+'#adm=create')}catch(e){}}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
