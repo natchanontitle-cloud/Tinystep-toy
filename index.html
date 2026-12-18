@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="lab/lab.css">
 <script src="lab/lab-data.js"></script>
 <script src="lab/lab.js"></script>
+<script src="agent/agent.js" defer></script>
 <style>
 :root{color-scheme:only light;--blue:light-dark(#ffffff,#15132a);--panel:light-dark(#ffffff,#1f1c3a);--ink:light-dark(#2d2d2d,#eeeaff);--mute:light-dark(#6b6b7b,#b3acd6);--line:light-dark(#e8f4fd,#34305a);--sun:#8b5cf6;--coral:#aee6f5;--deep:light-dark(#e8f4fd,#34305a);--sky:#aee6f5;--hero:light-dark(linear-gradient(160deg,#aee6f5 0%,#d4f0ff 50%,#fef9ff 100%),linear-gradient(160deg,#1d2f4a,#1f1c3a))}
 :root,:root[data-theme=dark]{color-scheme:only light}
@@ -581,6 +582,9 @@ const TH={
  cny:{name:'ตรุษจีน',fest:1,items:parse('🧧 อั่งเปา|🐉 มังกร|🍊 ส้ม|🏮 โคมแดง|🥟 เกี๊ยว|🎆 พลุ|🐲 หัวมังกร|🍵 ชาจีน|🥮 ขนมเปี๊ยะ|🎋 ไม้ไผ่|🐯 เสือ|🐰 กระต่าย|🐴 ม้า|🐷 หมู|🐔 ไก่|🐭 หนู')},
  songkran:{name:'สงกรานต์',fest:1,items:parse('🐘 ช้าง|💦 สาดน้ำ|🌼 ดอกไม้|🪣 ถังน้ำ|🌺 ดอกชบา|🥭 มะม่วง|🍚 ข้าวสวย|🏖️ ชายหาด|🎉 งานรื่นเริง|🌞 พระอาทิตย์|🪷 ดอกบัว|👕 เสื้อลายดอก|🕶️ แว่นกันแดด|🍧 น้ำแข็งไส|🥥 มะพร้าว|🐟 ปลา')},
  loy:{name:'ลอยกระทง',fest:1,items:parse('🌕 พระจันทร์|🏮 โคมไฟ|🪷 ดอกบัว|🕯️ เทียน|🌊 แม่น้ำ|🎆 พลุ|🐟 ปลา|🌸 ดอกไม้|🍌 กล้วย|🎶 ดนตรี|✨ แสงไฟ|🐢 เต่า|🦆 เป็ด|🛶 เรือ|🌙 จันทร์เสี้ยว|⭐ ดาว')},
+ hero:{name:'ฮีโร่ของเรา',items:parse('🦸 ฮีโร่|🦸‍♀️ ฮีโร่สาว|🛡️ โล่|⚡ สายฟ้า|🚀 จรวด|🦺 เสื้อกู้ภัย|🧲 แม่เหล็ก|🔦 ไฟฉาย|🗺️ แผนที่|💎 อัญมณี|🌟 ดาว|🏰 ปราสาท|🤖 หุ่นยนต์|🛸 ยานอวกาศ|🎯 เป้า|🧪 ขวดทดลอง|🔭 กล้องส่องดาว|🚁 เฮลิคอปเตอร์|🚒 รถดับเพลิง|🚓 รถตำรวจ|🚑 รถพยาบาล|🦅 นกอินทรี|🏅 เหรียญ|🎖️ ดาวกล้า|🧭 เข็มทิศ|🔑 กุญแจ')},
+ dino:{name:'ไดโนเสาร์',items:parse('🦕 ไดโนคอยาว|🦖 ทีเร็กซ์|🥚 ไข่|🌋 ภูเขาไฟ|🌴 ต้นปาล์ม|🦴 กระดูก|🐊 จระเข้|🦎 กิ้งก่า|🐢 เต่า|🪨 ก้อนหิน|🌿 ใบไม้|🦤 นกโดโด้|🐚 หอย|🪺 รัง|🌾 หญ้า|🍃 ใบไม้ปลิว|🌊 คลื่น|☄️ ดาวตก|🦣 ช้างแมมมอธ|🐸 กบ|🍄 เห็ด|🦋 ผีเสื้อ|🐞 เต่าทอง|🌞 พระอาทิตย์')},
+ space:{name:'อวกาศ',items:parse('🚀 จรวด|🛸 ยานอวกาศ|🪐 ดาวเสาร์|🌍 โลก|🌙 ดวงจันทร์|☀️ ดวงอาทิตย์|⭐ ดาว|☄️ ดาวหาง|🌌 ทางช้างเผือก|👩‍🚀 นักบินหญิง|👨‍🚀 นักบินชาย|🛰️ ดาวเทียม|🔭 กล้องดูดาว|👽 มนุษย์ต่างดาว|🌠 ดาวตก|🌕 จันทร์เต็มดวง|🌑 จันทร์ดับ|🧑‍🔬 นักวิทยาศาสตร์|🤖 หุ่นยนต์|📡 จานดาวเทียม|🪨 อุกกาบาต|🌎 โลกอีกด้าน|🧭 เข็มทิศ|🔋 แบตเตอรี่')},
  halloween:{name:'ฮาโลวีน',fest:1,items:parse('🎃 ฟักทอง|👻 ผีน้อย|🦇 ค้างคาว|🕸️ ใยแมงมุม|🍬 ลูกอม|🧙 แม่มด|🌙 พระจันทร์|🍭 อมยิ้ม|🐈‍⬛ แมวดำ|🕷️ แมงมุม|🧹 ไม้กวาด|🏰 ปราสาท|🦉 นกฮูก|🍫 ช็อกโกแลต|🎩 หมวก|🍎 แอปเปิล')}
 };
 const allItems=(()=>{const m=new Map();Object.values(TH).forEach(t=>t.items.forEach(i=>m.set(i[0],i)));return [...m.values()]})();
@@ -1850,6 +1854,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#gmodal').hidde
 $('#gbrowse').addEventListener('click',()=>{setUser('guest');adm.view='demo';saveAdm();applyView();scrollTo(0,0)});
 /* ---------- Coding & Thinking Lab (module in lab/) ---------- */
 window.TSKHost={get adm(){return adm},get TOYS(){return TOYS},applyView,saveAdm,signedIn,childRef,sendRow,radar,ageOf,wdot,authed,SK_TH,SK_EN};
+/* admin AI agent (agent/agent.js): read games/themes, fill the studio with a plan for the admin to review */
+TSKHost.studio={MODES,TH,apply(p){const ids=(p.modes||[]).filter(id=>MODES.some(m=>m.id===id));if(!ids.length)return;
+  st.cat='free';st.sku='';st.skq='';const q=$('#stuQ');if(q)q.value='';st.modes=new Set(ids);st.plan={};const lv=Math.max(0,Math.min(2,+p.level||0)),n=Math.max(1,Math.min(10,+p.pages||2));
+  ids.forEach(id=>st.plan[id]={n,l:lv});st.level=lv;if(TH[p.theme])st.theme=p.theme;st.batch=1;st.alt={};adm.preview=null;st.seed=freshSeed();save();SEGS.forEach(f=>f());drawModes();drawStudio();render()}};
 Object.assign(I18N.th,{tlab:'🧪 Lab',ptWs:'🧩 Worksheet และของเล่น',ptLab:'🧪 Coding & Thinking Lab',lpNavLab:'Coding Lab',lpLabH:'ใหม่! Coding & Thinking Lab',lpLabP:'ฝึกคิดแบบนักโค้ดตัวน้อย: การคิดเชิงคำนวณ โค้ดดิ้ง และทักษะสมอง EF ผ่านเกมและภารกิจ แยกจากแบบประเมินพัฒนาการ ใช้คู่กันหรือแยกกันก็ได้',lpLab1:'เรียนรู้ 16 ทักษะ พร้อมกิจกรรมทำที่บ้าน',lpLab2:'ฝึกทีละทักษะ และโจทย์ผสม 3 ระดับ',lpLab3:'ภารกิจใหญ่ Save the Magic Forest',lpLab4:'สมุดแบบฝึก A4 ขาวดำ พร้อมเฉลย',lpLabBtn:'ลองเล่น Lab ฟรี'});
 Object.assign(I18N.en,{tlab:'🧪 Lab',ptWs:'🧩 Worksheets & toys',ptLab:'🧪 Coding & Thinking Lab',lpNavLab:'Coding Lab',lpLabH:'New! Coding & Thinking Lab',lpLabP:'Think like a little coder: computational thinking, coding and executive-function skills through games and missions. It is separate from the development check, so use them together or on their own.',lpLab1:'Learn 16 skills with at-home activities',lpLab2:'Skill practice and mixed challenges at 3 levels',lpLab3:'Grand Challenge: Save the Magic Forest',lpLab4:'A4 black-and-white workbooks with answer keys',lpLabBtn:'Try the Lab free'});
 $('#glab').addEventListener('click',()=>{setUser('guest');adm.view='lab';saveAdm();applyView();scrollTo(0,0)});
