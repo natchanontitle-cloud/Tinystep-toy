@@ -330,9 +330,15 @@ body.locked .shell{display:none}
 @media (max-width:700px){.tabs.adm{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:10px 12px 4px;scrollbar-width:none}.tabs.adm::-webkit-scrollbar{display:none}.tabs.adm>*{flex:0 0 auto}.tabs.adm .who{display:none}.tabs.adm button{min-height:40px;padding:0 13px;font-size:14px}.tabs.adm #logout{margin-left:6px}}
 body.mobile .tabs.adm{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}body.mobile .tabs.adm>*{flex:0 0 auto}body.mobile .tabs.adm .who{display:none}
 .sud{display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);border:.6cqw solid #333;border-radius:1.2cqw;overflow:hidden;width:min(100%,calc(var(--n)*12cqw + 22cqw));margin:auto;aspect-ratio:1;flex:none}
+.sudw{display:flex;flex-direction:column;align-items:center;gap:1.6cqw;margin:auto 0}
+.sudw .sud{width:calc(var(--n)*var(--c));margin:0}
+.sudw .sc{font-size:calc(var(--c)*.62)}
 .sc{border:.15cqw solid #bbb;display:grid;place-items:center;font-size:calc(40cqw/var(--n))}.sc.br{border-right:.6cqw solid #333}.sc.bb{border-bottom:.6cqw solid #333}
 .key .sc .sol{opacity:.45;color:inherit}
 .sudk{display:flex;justify-content:center;gap:2cqw;font-size:5cqw;border-top:.25cqw dashed #bbb;padding-top:1.6cqw}
+.sudt{font-size:2.3cqw;color:#5d6b73;font-weight:600;text-align:center}
+.sudw .sudk{display:grid;grid-template-columns:repeat(auto-fill,calc(var(--c) - .8cqw));justify-content:center;gap:0;width:100%;border:0;padding:0}
+.sudw .sudk span{width:calc(var(--c) - .8cqw);height:calc(var(--c) - .8cqw);display:grid;place-items:center;font-size:calc(var(--c)*.62);border:.25cqw dashed #888;margin:-.125cqw}
 .clks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2cqw;flex:1;align-content:space-around}
 .ck{display:flex;flex-direction:column;align-items:center;gap:1cqw;position:relative}.ck .clk{width:100%;max-width:25cqw;color:var(--mc)}
 .ckic{position:absolute;left:0;top:0;font-size:4.2cqw}.ckt{font-size:3.6cqw}.ckt .box{min-width:14cqw;height:6cqw;border:.3cqw solid #555;border-radius:1cqw;display:grid;place-items:center}
@@ -759,7 +765,10 @@ function sudoku(r,items,l){
   const want=[6,9,18][l],p=g.map(x=>x.slice());let gone=0;
   for(const k of shuf(r,[...Array(n*n).keys()])){if(gone>=want)break;const y=Math.floor(k/n),x=k%n,v=p[y][x];p[y][x]=-1;if(count(p)===1)gone++;else p[y][x]=v}
   const grid=`<div class="sud" style="--n:${n};--bw:${bw};--bh:${bh}">${p.map((row,y)=>row.map((v,x)=>`<div class="sc${x%bw===bw-1&&x<n-1?' br':''}${y%bh===bh-1&&y<n-1?' bb':''}">${v<0?`<span class="sol em">${it[g[y][x]][0]}</span>`:`<span class="em">${it[v][0]}</span>`}</div>`).join('')).join('')}</div>`;
-  return `${grid}<div class="sudk">${it.map(x=>`<span class="em">${x[0]}</span>`).join('')}</div>`;
+  /* cut-and-paste strip: one square piece per empty cell, same size as a grid cell */
+  const pcs=shuf(r,p.flatMap((row,y)=>row.flatMap((v,x)=>v<0?[g[y][x]]:[]))),c=[16,16,12][l]||12;
+  const tag=en()?'✂️ Cut out the pictures along the dashed lines, then stick them in the empty squares':'✂️ ตัดภาพตามเส้นประ แล้วแปะลงช่องว่าง';
+  return `<div class="sudw" style="--c:${c}cqw;--n:${n}">${grid}<div class="sudt">${tag}</div><div class="sudk">${pcs.map(v=>`<span class="em">${it[v][0]}</span>`).join('')}</div></div>`;
 }
 function clockSVG(h,m,hands){
   let s='<svg viewBox="-50 -50 100 100" class="clk"><circle r="46" fill="#fff" stroke="currentColor" stroke-width="3"/>';
