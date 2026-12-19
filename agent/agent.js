@@ -78,7 +78,23 @@ function gas(body){var u=apiUrl();if(!u)return Promise.reject(new Error('noapi')
   return fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
 function parseReq(code){var m=/^TSKW1\.(\d{1,2}(?:\.5)?)\.([A-Z-]+)\.([a-z]+)\.([A-Z0-9]+)$/.exec(String(code||'').trim());if(!m)return null;
   return {age:+m[1],skills:m[2]==='ALL'?[]:m[2].split('-').filter(function(k){return SK.indexOf(k)>=0}),theme:m[3],code:m[0]}}
-function openReq(code,note){var r=parseReq(code);if(!r){say('b','รหัสคำขอไม่ถูกต้องค่ะ รูปแบบคือ TSKW1.อายุ.ทักษะ.ธีม.รหัส');return}
+/* result codes from the assessment / INNR16 / chat (CONTRACT 3.1, 3.2, 3.4): no theme, so the chat asks what the child likes */
+var BAND={a:2,b:4,c:7,d:11,e:14,f:16};
+function weakSkills(six){var v=String(six||'').split('-');if(v.length!==6)return [];
+  return SK.map(function(k,i){return {k:k,n:v[i]==='x'?null:+v[i]}}).filter(function(o){return o.n!=null&&o.n<70}).sort(function(a,b){return a.n-b.n}).slice(0,2).map(function(o){return o.k})}
+function parseResult(text){var t=String(text||''),m;
+  if(m=/TSKC1\.([a-z])\.(m\d{1,3}|x)\.([bgx])\.((?:\d{1,3}|x)(?:-(?:\d{1,3}|x)){5}|x)\.((?:\d{1,3}|x)(?:-(?:\d{1,3}|x)){5}|x)/i.exec(t))
+    return {code:m[0],age:m[2]==='x'?null:Math.max(1,Math.round(+m[2].slice(1)/12)),skills:weakSkills(m[4]),src:'แชท Tiny Smart'};
+  if(m=/TSKD1\.([a-z0-9]{2,8})\.((?:\d{1,3}|x)(?:-(?:\d{1,3}|x)){5})/i.exec(t))return {code:m[0],age:null,skills:weakSkills(m[2]),src:'แบบประเมินพัฒนาการ'};
+  if(m=/TSK1\.([a-f])\.((?:\d{1,3}|x)(?:-(?:\d{1,3}|x)){5})/i.exec(t))return {code:m[0],age:BAND[m[1].toLowerCase()],skills:[],src:'INNR16 (นิสัย)',temper:true};
+  return null}
+function openResult(r){reset();S.out='ws';S.age=r.age;S.skills=r.skills;S.all=!r.skills.length;
+  say('u','เปิดรหัสผล '+r.code);
+  say('b','อ่านรหัสจาก '+r.src+' แล้วค่ะ'+(r.age!=null?'\nอายุประมาณ '+r.age+' ขวบ':'')+(r.skills.length?'\nด้านที่ควรเสริม: '+r.skills.map(function(k){return SKN[k]}).join(' และ '):r.temper?'\nรหัส INNR16 บอกนิสัย ไม่ได้บอกทักษะ ครูจัดชุดแบบรอบด้านให้นะคะ':'\nคะแนนดีทุกด้าน ครูจัดชุดแบบรอบด้านให้นะคะ'));
+  var n=need();if(n){var a=ask(n);say('b',a[0]);chips(a[1]);return}
+  S.shown=plan();say('b','AI ร่างแผนไว้ให้แล้ว กดสร้างตัวอย่างเพื่อตรวจ',planHtml(S.shown));chips(['ยากขึ้น','ง่ายลง','3 หน้า','เปลี่ยนเกม'])}
+function openReq(code,note){var r=parseReq(code);if(!r){var x=parseResult(code);if(x)return openResult(x);
+    say('b','อ่านรหัสนี้ไม่ได้ค่ะ วางได้ 4 แบบ: รหัสคำขอ TSKW1… รหัสผลแบบประเมิน TSKD1… รหัส INNR16 TSK1… หรือรหัสแชท TSKC1…');return}
   reset();S.out='ws';S.age=r.age;S.skills=r.skills;S.all=!r.skills.length;S.theme=(H().studio&&H().studio.TH[r.theme])?r.theme:'animals';S.req=r.code;
   say('u','เปิดคำขอ '+r.code);S.shown=plan();
   say('b','คำขอจากผู้ปกครอง '+r.code+(note?'\nผู้ปกครองเล่าว่า: '+note:'')+'\nAI ร่างแผนไว้ให้แล้ว กดสร้างตัวอย่างเพื่อตรวจ ถ้าโอเคค่อยกดอนุมัติ',planHtml(S.shown));
@@ -114,7 +130,7 @@ function mount(){
   var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
   box=document.createElement('div');box.className='agx';box.id='agx';
   box.innerHTML='<h2>🤖 ผู้ช่วย AI ออกแบบ Worksheet</h2><p class="agx-s">เล่าว่าเด็กเป็นยังไง ชอบอะไร AI จะถามเพิ่มให้ชัด แล้วจัดชุดเกมให้ดูตัวอย่างก่อน แอดมินตรวจแล้วค่อยกดสร้างชุดหรือพิมพ์</p>'+
-   '<details open><summary><b>📥 คำขอจากผู้ปกครอง (รออนุมัติ)</b></summary><div class="agx-rq" style="margin-top:6px"><input id="agxCode" placeholder="วางรหัสคำขอ TSKW1…" autocomplete="off"><button type="button" id="agxOpen">เปิดคำขอ</button><button type="button" id="agxLoad">ดึงคิวจากชีต</button></div><div id="agxQ" style="display:grid;gap:6px;margin-top:6px"></div></details>'+
+   '<details open><summary><b>📥 คำขอจากผู้ปกครอง (รออนุมัติ)</b></summary><div class="agx-rq" style="margin-top:6px"><input id="agxCode" placeholder="วางรหัส TSKW1 / TSKD1 / TSK1 / TSKC1…" autocomplete="off"><button type="button" id="agxOpen">เปิดคำขอ</button><button type="button" id="agxLoad">ดึงคิวจากชีต</button></div><div id="agxQ" style="display:grid;gap:6px;margin-top:6px"></div></details>'+
    '<div class="agx-log" aria-live="polite"></div><div class="agx-q"></div>'+
    '<form><input type="text" maxlength="400" autocomplete="off" placeholder="เช่น เด็ก 5 ขวบ นั่งไม่ติด ชอบไดโนเสาร์" aria-label="ข้อความถึงผู้ช่วย AI"><button type="submit">ส่ง</button></form>'+
    '<details><summary>เชื่อม LLM (ไม่บังคับ)</summary>ใส่ AGENT_KEY จาก Script Properties เก็บไว้ในแท็บนี้เท่านั้น <select id="agxProv"><option value="anthropic">Claude</option><option value="gemini">Gemini</option><option value="openai">OpenAI</option><option value="grok">Grok</option><option value="compat">อื่นๆ</option></select><input type="password" id="agxKey" autocomplete="off" placeholder="AGENT_KEY"><br>ADMIN_KEY (สำหรับดึงคิวและอนุมัติ ไม่ถูกเก็บ) <input type="password" id="agxAdm" autocomplete="off" placeholder="ADMIN_KEY"></details>';
