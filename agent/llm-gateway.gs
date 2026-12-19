@@ -35,6 +35,12 @@
  *      CHAT_PROVIDER      anthropic | gemini | openai | grok | compat
  *      CHAT_DAILY_LIMIT   จำนวนข้อความต่อวันทั้งร้าน (ค่าเริ่ม 300)
  *      (ต้องมี AGENT_KEY และคีย์ของเจ้าที่เลือกด้วย)
+ *    เลือกเจ้า AI + รุ่นได้จากหลังบ้านเว็บหลัก (ตั้งค่าร้าน > AI ของ Tiny Smart) หน้าเว็บส่ง provider/model มาด้วย
+ *      สคริปต์ใช้ได้เฉพาะเจ้าที่มีคีย์ใน Script Properties ถ้าเจ้าที่เลือกล่มหรือคนใช้เยอะ จะลองซ้ำ 1 ครั้ง แล้วลองเจ้าอื่นที่มีคีย์
+ *      (ปิดการสลับเจ้า: CHAT_FALLBACK = off) คำตอบบอกด้วยว่าเจ้าไหน/รุ่นไหนตอบ
+ *      GEMINI_FALLBACK_MODEL  (ไม่บังคับ) รุ่น Gemini สำรองเมื่อรุ่นหลักคนใช้เยอะ เช่นรุ่น Flash-Lite
+ *      ปุ่ม "ทดสอบ" ในหลังบ้านส่ง {action:'chat', info:true} ดูว่ามีคีย์เจ้าไหนบ้าง (ไม่ส่งคีย์ออกมา ไม่เสียโควตา)
+ *    ผลรวมทุกแบบทดสอบ (Tinysteptest #combo) ใช้ action 'chat' เดิม แค่ส่ง task:'combo' มาด้วย ไม่ต้องแก้ doPost แค่วางไฟล์นี้ทับแล้ว Deploy เวอร์ชันใหม่
  *    สคริปต์เป็นคนเขียนคำสั่ง (prompt) เอง หน้าเว็บส่งแค่บทสนทนา + รายการสินค้าที่โค้ดคัดมาแล้ว LLM เลือกได้เฉพาะในรายการนั้น
  *
  * คิวคำขอ Worksheet เฉพาะเด็ก (ผู้ปกครองขอได้อย่างเดียว แอดมินเป็นคนอนุมัติและสร้าง)
@@ -58,6 +64,11 @@ function llm_(b) {
   if (n >= Number(g('LLM_DAILY_LIMIT') || 200)) return { error: 'daily_limit' };
   cache.put('llm' + day, String(n + 1), 21600);
   var prompt = String(b.prompt || '').slice(0, 60000);
+  /* รูปตัวอย่าง 1 รูป (เช่น Worksheet ตัวอย่างที่แอดมินแนบให้ AI สร้างเกมใหม่): b.img = {mime, b64} ไม่เกินราว 1.5 MB */
+  var img = b.img && /^image\/(png|jpeg|webp)$/.test(String(b.img.mime || '')) && typeof b.img.b64 === 'string' && b.img.b64.length < 2000000 ? b.img : null;
+  /* รุ่นที่ส่งมา (จาก chat_) ใช้แทนค่าใน Script Properties ได้ ถ้าชื่อดูเป็นชื่อรุ่นจริง */
+  var mo = /^[\w.\-:\/]{2,80}$/.test(String(b.model || '')) ? String(b.model) : '';
+  var used = '';
   function post(url, headers, payload) {
     var r = UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json', headers: headers, payload: JSON.stringify(payload), muteHttpExceptions: true });
     var j = JSON.parse(r.getContentText() || '{}');
@@ -65,23 +76,28 @@ function llm_(b) {
     return j;
   }
   function chat(url, key, model) {
-    var j = post(url, { Authorization: 'Bearer ' + key }, { model: model, messages: [{ role: 'user', content: prompt }] });
+    var j = post(url, { Authorization: 'Bearer ' + key }, { model: model, messages: [{ role: 'user', content: img ? [{ type: 'text', text: prompt }, { type: 'image_url', image_url: { url: 'data:' + img.mime + ';base64,' + img.b64 } }] : prompt }] });
     return j.choices[0].message.content;
   }
   try {
     switch (b.provider) {
       case 'anthropic':
         var a = post('https://api.anthropic.com/v1/messages', { 'x-api-key': g('ANTHROPIC_KEY'), 'anthropic-version': '2023-06-01' },
-          { model: g('ANTHROPIC_MODEL') || 'claude-sonnet-5-5', max_tokens: 8000, messages: [{ role: 'user', content: prompt }] });
-        return { text: a.content.map(function (x) { return x.text || ''; }).join('') };
+          { model: used = mo || g('ANTHROPIC_MODEL') || 'claude-sonnet-5-5', max_tokens: 8000, messages: [{ role: 'user', content: img ? [{ type: 'image', source: { type: 'base64', media_type: img.mime, data: img.b64 } }, { type: 'text', text: prompt }] : prompt }] });
+        return { text: a.content.map(function (x) { return x.text || ''; }).join(''), model: used };
       case 'gemini':
-        var m = g('GEMINI_TEXT_MODEL') || 'gemini-flash-latest';
-        var ge = post('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', { 'x-goog-api-key': g('GEMINI_KEY') },
-          { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } });
-        return { text: ge.candidates[0].content.parts.map(function (x) { return x.text || ''; }).join('') };
-      case 'openai': return { text: chat('https://api.openai.com/v1/chat/completions', g('OPENAI_KEY'), g('OPENAI_TEXT_MODEL')) };
-      case 'grok':   return { text: chat('https://api.x.ai/v1/chat/completions', g('XAI_KEY'), g('XAI_MODEL')) };
-      case 'compat': return { text: chat(g('COMPAT_URL'), g('COMPAT_KEY'), g('COMPAT_MODEL')) };
+        var m = mo || g('GEMINI_TEXT_MODEL') || 'gemini-flash-latest', ge;
+        var gem = function (model) { return post('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', { 'x-goog-api-key': g('GEMINI_KEY') },
+          { contents: [{ parts: img ? [{ inline_data: { mime_type: img.mime, data: img.b64 } }, { text: prompt }] : [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } }); };
+        try { ge = gem(m); } catch (e1) {
+          /* "high demand" / overloaded: wait a moment, then the fallback model (or the same one) once more */
+          if (!/demand|overload|unavailable|503|429|try again/i.test(String(e1.message || e1))) throw e1;
+          Utilities.sleep(1200); m = g('GEMINI_FALLBACK_MODEL') || m; ge = gem(m);
+        }
+        return { text: ge.candidates[0].content.parts.map(function (x) { return x.text || ''; }).join(''), model: m };
+      case 'openai': used = mo || g('OPENAI_TEXT_MODEL'); return { text: chat('https://api.openai.com/v1/chat/completions', g('OPENAI_KEY'), used), model: used };
+      case 'grok':   used = mo || g('XAI_MODEL'); return { text: chat('https://api.x.ai/v1/chat/completions', g('XAI_KEY'), used), model: used };
+      case 'compat': used = mo || g('COMPAT_MODEL'); return { text: chat(g('COMPAT_URL'), g('COMPAT_KEY'), used), model: used };
     }
     return { error: 'unknown_provider' };
   } catch (err) {
@@ -94,10 +110,17 @@ function chat_(b) {
   var P = PropertiesService.getScriptProperties();
   var g = function (k) { return P.getProperty(k) || ''; };
   if (g('AI_PUBLIC') !== 'on') return { error: 'off' };
+  /* เจ้าที่มีคีย์ + รุ่นตั้งต้นของแต่ละเจ้า (ไม่ส่งคีย์ออกไป) */
+  var PROV = { gemini: ['GEMINI_KEY', 'GEMINI_TEXT_MODEL', 'gemini-flash-latest'], anthropic: ['ANTHROPIC_KEY', 'ANTHROPIC_MODEL', 'claude-sonnet-5-5'],
+    openai: ['OPENAI_KEY', 'OPENAI_TEXT_MODEL', ''], grok: ['XAI_KEY', 'XAI_MODEL', ''], compat: ['COMPAT_KEY', 'COMPAT_MODEL', ''] };
+  var ready = Object.keys(PROV).filter(function (k) { return g(PROV[k][0]) && (k !== 'compat' || g('COMPAT_URL')); });
+  var dflt = g('CHAT_PROVIDER') || (ready[0] || 'anthropic');
+  if (b.info) return { ok: true, chosen: dflt, providers: ready.map(function (k) { return { id: k, model: g(PROV[k][1]) || PROV[k][2] }; }) };
   var day = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyyMMdd'), cache = CacheService.getScriptCache();
   var n = Number(cache.get('chat' + day) || 0);
   if (n >= Number(g('CHAT_DAILY_LIMIT') || 300)) return { error: 'daily_limit' };
   cache.put('chat' + day, String(n + 1), 21600);
+  if (b.task === 'combo') return combo_(b, ready, dflt, g);
   var th = b.lang !== 'en';
   var cands = (b.cands || []).slice(0, 8).map(function (c) {
     return { sku: String(c.sku).slice(0, 30), name: String(c.name).slice(0, 80), type: String(c.type).slice(0, 12), age: String(c.age).slice(0, 10), skills: (c.skills || []).slice(0, 3) };
@@ -117,12 +140,62 @@ function chat_(b) {
     '\nสินค้าที่เลือกได้: ' + JSON.stringify(cands) +
     '\nบทสนทนา:\n' + msgs +
     '\nตอบเป็น JSON อย่างเดียว: {"reply":"ข้อความ","skus":["SKU"]}';
-  var r = llm_({ provider: g('CHAT_PROVIDER') || 'anthropic', prompt: prompt, key: g('AGENT_KEY') });
-  if (r.error) return { error: r.error };
+  /* เจ้าที่หลังบ้านเลือก (ต้องมีคีย์) ไม่งั้นใช้ CHAT_PROVIDER; ถ้าล่ม ลองเจ้าอื่นที่มีคีย์ */
+  var want = ready.indexOf(b.provider) >= 0 ? b.provider : dflt, model = want === b.provider ? String(b.model || '') : '';
+  var order = [want].concat(g('CHAT_FALLBACK') === 'off' ? [] : ready.filter(function (k) { return k !== want; })), r = null, tried = [];
+  for (var i = 0; i < order.length && i < 3; i++) {
+    r = llm_({ provider: order[i], model: i ? '' : model, prompt: prompt, key: g('AGENT_KEY') });
+    tried.push(order[i] + ': ' + (r.error || 'ok'));
+    if (!r.error) { r.provider = order[i]; break; }
+  }
+  if (r.error) return { error: r.error, tried: tried };
   var t = String(r.text || ''), j = null;
   try { j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch (e) { return { error: 'bad_json' }; }
   var ok = {}; cands.forEach(function (c) { ok[c.sku] = 1; });
-  return { reply: String(j.reply || '').slice(0, 700), skus: (j.skus || []).map(String).filter(function (s) { return ok[s]; }).slice(0, 3) };
+  return { reply: String(j.reply || '').slice(0, 700), skus: (j.skus || []).map(String).filter(function (s) { return ok[s]; }).slice(0, 3), provider: r.provider, model: r.model || '', fallback: r.provider !== want };
+}
+
+/* ผลรวมทุกแบบทดสอบ (Tinysteptest #combo): หน้าเว็บส่ง {action:'chat', task:'combo', lang, data:{ageMonths, gender, skills, temperament, parentType}}
+   ไม่มีชื่อเด็กและไม่มีผลคัดกรอง ตัวเลขทุกตัวถูกตัดให้อยู่ 0-100 ก่อนเข้าคำสั่ง ใช้โควตาเดียวกับแชท (CHAT_DAILY_LIMIT) */
+function combo_(b, ready, dflt, g) {
+  var d = b.data || {}, AX = ['FM', 'EF', 'LG', 'LN', 'CR', 'SE'], DK = ['act', 'ada', 'emo', 'sen', 'soc', 'per'];
+  var num = function (v) { v = Number(v); return isFinite(v) ? Math.max(0, Math.min(100, Math.round(v))) : null; };
+  var sk = {}; AX.forEach(function (k) { var v = num((d.skills || {})[k]); if (v !== null && (d.skills || {})[k] !== null) sk[k] = v; });
+  var tp = null; if (d.temperament) { tp = {}; DK.forEach(function (k) { var v = num(d.temperament[k]); if (v !== null && d.temperament[k] !== null && d.temperament[k] !== undefined) tp[k] = v; }); }
+  var pt = /^[EI][NS][TF][JP]$/.test(String(d.parentType || '')) ? String(d.parentType) : null;
+  var age = (d.ageMonths == null || !isFinite(Number(d.ageMonths))) ? null : Math.max(0, Math.min(240, Math.round(Number(d.ageMonths))));
+  var g2 = d.gender === 'b' ? 'ชาย' : d.gender === 'g' ? 'หญิง' : 'ไม่ระบุ';
+  if (!Object.keys(sk).length) return { error: 'no_skills' };
+  var th = b.lang !== 'en';
+  var prompt = 'คุณคือ "Tiny Smart" นักจิตวิทยาเด็กผู้ช่วยครูของ Tiny Step Kids by ครูลูกปัท รวมผลแบบทดสอบหลายชุดของเด็กคนเดียวให้เป็นภาพเดียว' +
+    (th ? ' เขียนภาษาไทยพูดง่าย อบอุ่น เรียกเด็กว่า "น้อง" เรียกผู้อ่านว่า "คุณ"' : ' Write in simple, warm English for parents.') +
+    ' ห้ามวินิจฉัยโรค ห้ามตีตรา ห้ามพูดถึงแบบคัดกรองโรค ห้ามแต่งข้อมูลที่ไม่มี เด็กไม่มีไทป์ INNR16 (ไทป์ใช้กับพ่อแม่เท่านั้น) ห้ามตั้งชื่อสัตว์หรือตัวละครให้เด็ก' +
+    '\nทักษะ 0-100 ยิ่งมากยิ่งดี: FM ร่างกายและการใช้มือ, EF ควบคุมตัวเองและสมาธิ, LG คิดและแก้ปัญหา, LN ภาษา, CR การเล่นและจินตนาการ, SE อารมณ์และสังคม' +
+    '\nนิสัยพื้นฐานของเด็ก 0-100: act พลังงาน (มาก=เคลื่อนไหวมาก), ada การปรับตัว (มาก=ปรับตัวเร็ว), emo การแสดงอารมณ์ (มาก=แรง), sen ความไวต่อสิ่งรอบตัว (มาก=ไว), soc การเข้าหาคน (มาก=เข้าหาเลย), per ความจดจ่อ (มาก=นาน)' +
+    '\nข้อมูล: ' + JSON.stringify({ ageMonths: age, gender: g2, skills: sk, temperament: tp, parentInnr16Type: pt }) +
+    '\nงาน: 1) headline 1 ประโยค 2) summary 3-4 ประโยค เชื่อมทักษะกับนิสัย' + (pt ? 'และสไตล์พ่อแม่' : '') +
+    ' 3) links 3-5 ข้อ แต่ละข้อ from = ผล 2-3 อย่างที่เอามารวมกัน (เช่น "ควรเสริม: ภาษา (40)", "นิสัย: ขอดูก่อน", "พ่อแม่: ' + (pt || 'ESTJ') + '") then = สิ่งที่พ่อแม่ทำได้จริงที่บ้าน 1-2 ประโยค' +
+    ' 4) conflicts = ผลที่ไม่สอดคล้องกันระหว่างทักษะกับนิสัย พร้อมสิ่งที่ครูควรเช็ก (ถ้าไม่มีให้ [])' +
+    ' 5) retest = แบบทดสอบที่ควรทำซ้ำในอีก 3 เดือน 2-3 ข้อ พร้อมเหตุผลสั้นๆ (ใช้ชื่อ "แบบประเมินพัฒนาการ" หรือ "INNR16 โหมดลูกของฉัน" เท่านั้น)' +
+    ' 6) reasoning 3-5 ขั้นว่าคิดอย่างไร' +
+    '\nตอบเป็น JSON อย่างเดียว: {"headline":"","summary":"","links":[{"from":["",""],"then":""}],"conflicts":[""],"retest":[{"test":"","why":""}],"reasoning":[""]}';
+  var want = ready.indexOf(b.provider) >= 0 ? b.provider : dflt;
+  var order = [want].concat(g('CHAT_FALLBACK') === 'off' ? [] : ready.filter(function (k) { return k !== want; })), r = null, tried = [];
+  for (var i = 0; i < order.length && i < 3; i++) {
+    r = llm_({ provider: order[i], model: '', prompt: prompt, key: g('AGENT_KEY') });
+    tried.push(order[i] + ': ' + (r.error || 'ok'));
+    if (!r.error) { r.provider = order[i]; break; }
+  }
+  if (r.error) return { error: r.error, tried: tried };
+  var t = String(r.text || ''), j = null;
+  try { j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch (e) { return { error: 'bad_json' }; }
+  var A = function (v) { return Array.isArray(v) ? v : []; }, S = function (v, n) { return String(v == null ? '' : v).slice(0, n); };
+  return { ok: true, headline: S(j.headline, 200), summary: S(j.summary, 700),
+    links: A(j.links).slice(0, 5).map(function (l) { return { from: A(l && l.from).slice(0, 3).map(function (x) { return S(x, 80); }), then: S(l && l.then, 300) }; }),
+    conflicts: A(j.conflicts).slice(0, 5).map(function (x) { return S(x, 240); }),
+    retest: A(j.retest).slice(0, 4).map(function (x) { return { test: S(x && x.test, 80), why: S(x && x.why, 160) }; }),
+    reasoning: A(j.reasoning).slice(0, 6).map(function (x) { return S(x, 200); }),
+    provider: r.provider, model: r.model || '' };
 }
 
 /* ---------- คิวคำขอ Worksheet ---------- */
