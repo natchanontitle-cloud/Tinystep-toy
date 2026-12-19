@@ -352,13 +352,13 @@ body.mobile .tabs.adm{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}body
 .frow .cch span{width:10cqw;height:10cqw}.frow .cch .frc{font-size:3.4cqw}.fset{display:flex;flex-wrap:wrap;gap:.6cqw;font-size:5cqw;max-width:34cqw}
 .chsc{display:flex;flex-wrap:wrap;gap:1cqw 2cqw;justify-content:center;font-size:5.4cqw;border:.3cqw dashed var(--mc);border-radius:2cqw;padding:1.6cqw}
 .chw{display:flex;gap:4cqw;flex:1;align-items:center;justify-content:center}
-.chg{display:grid;grid-template-columns:repeat(var(--c),7.4cqw);grid-auto-rows:5.4cqw;gap:.5cqw;align-self:center}
+.chg{display:grid;grid-template-columns:repeat(var(--c),var(--w,10cqw));grid-auto-rows:var(--h,5.4cqw);gap:.5cqw;align-self:center}
 .chc{border:.25cqw solid #999;border-radius:.6cqw}.key .chc.sol3{background:var(--mc);opacity:.5}.chl{text-align:center;font-size:5cqw;line-height:1}
 .chq{display:flex;flex-direction:column;justify-content:center;gap:3cqw;flex:1;font-size:3.4cqw}.chq .chbox{margin-left:auto}.chq>div{display:flex;align-items:center;gap:1.2cqw;flex-wrap:wrap}.chq .em{font-size:4.6cqw}
-.cbw{display:flex;gap:3cqw;flex:1;align-items:center}
-.cbg{display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);aspect-ratio:1;width:62cqw;border:.4cqw solid #333}
-.cbc{border:.12cqw solid #999;display:grid;place-items:center;font-size:2.6cqw;color:#666}.cbc b{font-weight:600}.key .cbc:not(.z){background:var(--k)}.key .cbc b{color:#fff}
-.cbk{display:flex;flex-direction:column;gap:1.4cqw;font-size:3.3cqw;flex:1}.cbk>div{display:flex;align-items:center;gap:1.2cqw}.cbk b{width:5cqw;height:5cqw;border:.25cqw solid #555;border-radius:50%;display:grid;place-items:center;font-size:3cqw}.cbk>div:not(.cbic)>span{width:5cqw;height:5cqw;border-radius:1cqw;border:.2cqw solid #555}.cbic{display:flex}
+.cbw{display:flex;flex-direction:column;gap:2.4cqw;flex:1;align-items:center;justify-content:center}
+.cbg{display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);aspect-ratio:1;width:min(78cqw,100%);border:.4cqw solid #333}
+.cbc{border:.12cqw solid #999;display:grid;place-items:center;font-size:3cqw;color:#666}.cbc b{font-weight:600}.key .cbc:not(.z){background:var(--k)}.key .cbc b{color:#fff}
+.cbk{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.4cqw 3.4cqw;font-size:3.3cqw}.cbk>div{display:flex;align-items:center;gap:1.2cqw}.cbk b{width:5cqw;height:5cqw;border:.25cqw solid #555;border-radius:50%;display:grid;place-items:center;font-size:3cqw}.cbk>div:not(.cbic)>span{width:5cqw;height:5cqw;border-radius:1cqw;border:.2cqw solid #555}.cbic{display:flex}
 .cbtip{font-size:2.8cqw;color:#777}.cbic{font-size:7cqw;gap:2cqw;margin-top:2cqw}
 .emi{width:1em;height:1em;object-fit:contain;vertical-align:middle;display:inline-block}
 .stu{border:2px solid #d9cbfd;border-radius:20px;padding:12px;margin-bottom:12px;background:linear-gradient(#fbf9ff,#fff);display:grid;gap:10px}.stu h2{margin:0;font-size:17px}.stu h3{margin:2px 0 0;font-size:14px;color:var(--mute)}
@@ -499,8 +499,10 @@ body.mobile .tabs.adm{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}body
         <div><span class="note" data-i="aiProv"></span><div class="seg" id="aiProv"></div></div>
         <label class="field"><span data-i="aiSubj"></span><input id="aiSubj" maxlength="80" data-ph="aiSubjPh"></label>
         <label class="field"><span data-i="aiTheme"></span><select id="aiTheme"></select></label>
-        <label class="field"><span data-i="aiN"></span><select id="aiN"><option>1</option><option>2</option><option selected>4</option></select></label>
+        <label class="field"><span data-i="aiN"></span><select id="aiN"><option>1</option><option>2</option><option selected>4</option><option>10</option><option>20</option></select></label>
+        <label class="field"><span data-i="aiUrlL"></span><input id="aiUrl" type="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label>
         <label class="field"><span data-i="aiKey"></span><input id="aiKey" type="password" autocomplete="off"></label>
+        <div class="row2"><button class="mini" type="button" id="aiTest" data-i="aiTest"></button></div>
         <details><summary data-i="aiSeeP"></summary><p class="note" id="aiPrompt" style="white-space:pre-wrap"></p></details>
         <button class="mini pri" type="button" id="aiGo" data-i="aiGo" style="min-height:44px"></button>
         <p class="note" id="aiMsg" role="status"></p>
@@ -776,7 +778,7 @@ function clock(r,items,l){
 }
 function counting(r,items,l){
   const it=pad(items,8),mx=[5,10,20][l];let h='';
-  for(let row=0;row<4;row++){
+  for(let row=0;row<[6,5,5][l];row++){
     const two=l===2&&row>=2,[A,B]=sample(r,it,2),a=ri(r,two?2:1,two?9:mx),b=two?ri(r,2,9):0,ans=a+b;
     const grp=(x,k)=>`<div class="cg" style="font-size:${k<=6?6:k<=12?4.4:3.4}cqw">${Array(k).fill(`<span class="em">${x[0]}</span>`).join('')}</div>`;
     const ch=shuf(r,[...new Set([ans,Math.max(1,ans-1),ans+1,ans+2])].slice(0,3).concat(ans).filter((v,i,s)=>s.indexOf(v)===i)).slice(0,3);if(!ch.includes(ans))ch[0]=ans;
@@ -793,7 +795,7 @@ function moneySVG(v){
   const [a,b]=COIN[v],R=v===10?17:v===5?16:v===2?14:13;
   return `<svg viewBox="-18 -18 36 36" class="mny cn" style="width:${R/17*7}cqw"><circle r="${R}" fill="${b}"/><circle r="${R-2.4}" fill="${a}"/>${v===10?`<circle r="${R-6}" fill="#e7c45a"/>`:''}<text y="1" font-size="${v===10?10:11}" font-weight="700" text-anchor="middle" dominant-baseline="middle" font-family="Mitr,sans-serif" fill="#444">${v}</text></svg>`}
 function money(r,items,l){
-  const it=sample(r,pad(items,6),4),pool=[[1,2,5],[1,2,5,10],[1,2,5,10,20,50]][l],cap=[10,40,100][l];
+  const it=sample(r,pad(items,6),5),pool=[[1,2,5],[1,2,5,10],[1,2,5,10,20,50]][l],cap=[10,40,100][l];
   return `<div class="mrows">${it.map((x,i)=>{
     if(l===2&&i>=2){const price=ri(r,11,89),pay=price<=50&&r()<.5?50:100,ch=pay-price;
       return `<div class="mrow"><span class="em mic">${x[0]}</span><div class="mq">${en()?`Price <b>${price}</b> baht. You pay`:`ราคา <b>${price}</b> บาท จ่ายด้วย`}${moneySVG(pay)}${en()?'Change?':'ได้เงินทอนเท่าไร'}</div><div class="box mbox"><span class="sol">${ch}</span></div></div>`}
@@ -810,7 +812,7 @@ function fracSVG(kind,n,k,show){
 const fr=(k,n)=>`<span class="frc"><i>${k}</i><i>${n}</i></span>`;
 function fraction(r,items,l){
   const ns=[[2,3,4],[2,3,4,5,6,8],[2,3,4,5,6,8]][l],it=pad(items,6),rows=[];
-  for(let i=0;i<4;i++){const n=pick(r,ns),k=ri(r,1,n-1),kind=pick(r,['pie','bar']);
+  for(let i=0;i<5;i++){const n=pick(r,ns),k=ri(r,1,n-1),kind=pick(r,['pie','bar']);
     if(l===2&&i>=2){const n2=pick(r,ns),k2=ri(r,1,n2-1),s=Math.sign(k/n-k2/n2);
       rows.push(`<div class="frow">${fracSVG(kind,n,k,1)}${fr(k,n)}<div class="box frbox"><span class="sol">${s>0?'>':s<0?'<':'='}</span></div>${fr(k2,n2)}${fracSVG(kind,n2,k2,1)}</div>`);continue}
     if(l>=1&&i===1){rows.push(`<div class="frow">${en()?'Colour':'ระบายสีให้ได้'} ${fr(k,n)}${fracSVG(kind,n,k,0)}</div>`);continue}
@@ -824,9 +826,10 @@ function chart(r,items,l){
   const uniq=new Set(cnt);while(uniq.size<Math.min(nc,mx)&&cnt.length){const i=ri(r,0,nc-1);cnt[i]=ri(r,1,mx);uniq.clear();cnt.forEach(v=>uniq.add(v))}
   const bag=shuf(r,it.flatMap((x,i)=>Array(cnt[i]).fill(x[0])));
   const scat=`<div class="chsc">${bag.map(e=>`<span class="em" style="transform:rotate(${ri(r,-20,20)}deg)">${e}</span>`).join('')}</div>`;
-  const grid=`<div class="chg" style="--c:${nc};--m:${mx}">${[...Array(mx)].map((_,y)=>it.map((x,c)=>`<div class="chc${mx-y<=cnt[c]?' sol3':''}"></div>`).join('')).join('')}${it.map(x=>`<div class="chl em">${x[0]}</div>`).join('')}</div>`;
+  const grid=`<div class="chg" style="--c:${nc};--m:${mx};--h:${[12,9.4,7.4][l]}cqw;--w:${[13,11,10][l]}cqw">${[...Array(mx)].map((_,y)=>it.map((x,c)=>`<div class="chc${mx-y<=cnt[c]?' sol3':''}"></div>`).join('')).join('')}${it.map(x=>`<div class="chl em">${x[0]}</div>`).join('')}</div>`;
   const most=cnt.indexOf(Math.max(...cnt)),least=cnt.indexOf(Math.min(...cnt)),[a,b]=sample(r,[...it.keys()],2);
   const q=[[en()?'Which has the most?':'อะไรมีมากที่สุด',`<span class="em">${it[most][0]}</span>`],[en()?'Which has the fewest?':'อะไรมีน้อยที่สุด',`<span class="em">${it[least][0]}</span>`]];
+  q.push([`${en()?'How many':'มี'} <span class="em">${it[a][0]}</span> ${en()?'?':'กี่ชิ้น'}`,cnt[a]]);
   if(l>=1)q.push([`<span class="em">${it[a][0]}</span> ${en()?'and':'กับ'} <span class="em">${it[b][0]}</span> ${en()?'differ by?':'ต่างกันกี่ชิ้น'}`,Math.abs(cnt[a]-cnt[b])]);
   if(l>=2)q.push([en()?'How many in all?':'รวมทั้งหมดกี่ชิ้น',bag.length]);
   return `${scat}<div class="chw">${grid}<div class="chq">${q.map(([t,a])=>`<div>${t}<div class="box chbox"><span class="sol">${a}</span></div></div>`).join('')}</div></div>`}
@@ -853,7 +856,7 @@ const MODES=[
  {id:'money',studio:1,name:'เงินและการซื้อของ',mc:'#c08a1e',age:'5–9 ปี',desc:'นับเหรียญและธนบัตร รวมเงิน และหาเงินทอน',ins:'นับเงินในแต่ละแถว แล้วเขียนว่ารวมกี่บาทลงในกรอบ ถ้ามีคำถามเรื่องเงินทอน ให้เขียนเงินทอนลงในกรอบ',sk:[1,3,5,2,1,3],gen:money},
  {id:'fraction',studio:1,name:'เศษส่วน',mc:'#d0548f',age:'6–10 ปี',desc:'ดูส่วนที่ระบาย เลือกเศษส่วนที่ถูก ระบายเอง และเปรียบเทียบ',ins:'ดูรูปที่แบ่งเป็นส่วนเท่าๆ กัน วงกลมเศษส่วนที่ถูก ระบายสีตามเศษส่วนที่กำหนด และเติม > < หรือ = ลงในกรอบ',sk:[2,3,5,2,2,1],gen:fraction},
  {id:'chart',studio:1,name:'กราฟรูปภาพ',mc:'#3d7cc9',age:'5–9 ปี',desc:'นับภาพ ระบายกราฟแท่ง แล้วตอบคำถามจากกราฟ',ins:'นับภาพแต่ละชนิดด้านบน ระบายช่องในกราฟให้เท่ากับจำนวนที่นับได้ แล้วตอบคำถาม',sk:[3,4,5,2,1,1],gen:chart},
- {id:'coloring',studio:1,name:'ระบายสีตามตัวเลข',mc:'#9b5de5',age:'3–8 ปี',desc:'ระบายช่องตามตัวเลขและสี จะได้ภาพลายสมมาตร',ins:'ดูตัวเลขในแต่ละช่อง แล้วระบายสีตามตารางสีด้านขวา ช่องที่ไม่มีตัวเลขไม่ต้องระบาย',sk:[5,4,2,1,4,1],gen:coloring}
+ {id:'coloring',studio:1,name:'ระบายสีตามตัวเลข',mc:'#9b5de5',age:'3–8 ปี',desc:'ระบายช่องตามตัวเลขและสี จะได้ภาพลายสมมาตร',ins:'ดูตัวเลขในแต่ละช่อง แล้วระบายสีตามตารางสีด้านล่าง ช่องที่ไม่มีตัวเลขไม่ต้องระบาย',sk:[5,4,2,1,4,1],gen:coloring}
 ];
 
 /* ---------- radar ---------- */
@@ -949,7 +952,7 @@ const MEN={ferris:['Ferris wheel','Turn the wheel in your head and find who ends
  money:['Money & shopping','Count coins and notes, add up and work out change','Count the money in each row and write the total in the box. For change questions, write the change in the box'],
  fraction:['Fractions','Spot the shaded part, colour a fraction and compare','Each shape is cut into equal parts. Circle the right fraction, colour the given fraction and write > < or = in the box'],
  chart:['Picture graph','Count pictures, colour a bar graph, then answer','Count each kind of picture at the top, colour that many squares in the graph, then answer the questions'],
- coloring:['Colour by number','Colour each square by its number to reveal a symmetric picture','Look at the number in each square and colour it using the key on the right. Leave blank squares white']};
+ coloring:['Colour by number','Colour each square by its number to reveal a symmetric picture','Look at the number in each square and colour it using the colour key below. Leave blank squares white']};
 const MAGE={ferris:5,arrows:4,dots:4,paths:4,balance:6,pattern:4,sudoku:4,clock:5,counting:3,money:5,fraction:6,chart:5,coloring:3};
 const modeOn=m=>m.studio?adm.on[m.id]===true:adm.on[m.id]!==false;
 const en=()=>adm.lang==='en';
@@ -1033,7 +1036,7 @@ function samplePages(){const all=[...$('#pages').querySelectorAll('.page')],seen
 $('#stuRv').addEventListener('click',async()=>{const b=$('#stuRv'),m=$('#rvMsg'),pgs=samplePages();m.textContent='';
   if(!pgs.length){m.textContent=ti('rvNoPg');return}
   let sku=st.sku,name=(SKUS.find(o=>o.sku===sku)||{}).name||'';
-  if(!sku){sku=(prompt(ti('rvSku'))||'').trim().slice(0,40);if(!sku)return;name=(prompt(ti('rvName'),sku)||sku).trim().slice(0,80)}
+  if(!sku){const d=st.draft||{};sku=(prompt(ti('rvSku'),d.sku||'')||'').trim().slice(0,40);if(!sku)return;name=(prompt(ti('rvName'),d.name||sku)||sku).trim().slice(0,80)}
   b.disabled=true;m.textContent=ti('rvBusy');
   try{const out=[];for(const pg of pgs)out.push(await shotPage(pg));
     let q=[];try{q=JSON.parse(localStorage.getItem('tsk-review-v1')||'[]')||[]}catch(e){}
@@ -1474,7 +1477,7 @@ function doGet(e) {
 // ---------- AI image library (admin only) ----------
 // Keys live in Project Settings > Script Properties, never in the web page:
 // ADMIN_KEY, OPENAI_KEY, GEMINI_KEY, DRIVE_FOLDER_ID, DAILY_LIMIT (e.g. 20)
-// OPENAI_MODEL (e.g. gpt-image-2.6-sunburst), GEMINI_MODEL (e.g. gemini-nano-banana-2.1)
+// OPENAI_MODEL (e.g. gpt-image-2.6-sunburst), GEMINI_MODEL (e.g. gemini-3.1-flash-image)
 function prop(k, def) { return PropertiesService.getScriptProperties().getProperty(k) || def || ''; }
 function imageAction(d) {
   if (!prop('ADMIN_KEY') || d.adminKey !== prop('ADMIN_KEY')) return { ok: false, error: 'admin' };
@@ -1495,15 +1498,15 @@ function imageAction(d) {
       if (j.error) return { ok: false, error: j.error.message };
       pics = j.data.map(x => x.b64_json);
     } else {
-      model = prop('GEMINI_MODEL', 'gemini-nano-banana-2.1');
+      model = prop('GEMINI_MODEL', 'gemini-3.1-flash-image');
       for (let i = 0; i < n; i++) {
         const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
           method: 'post', contentType: 'application/json', muteHttpExceptions: true,
           headers: { 'x-goog-api-key': prop('GEMINI_KEY') },
-          payload: JSON.stringify({ contents: [{ parts: [{ text: d.prompt }] }], generationConfig: { responseModalities: ['IMAGE'] } }) });
+          payload: JSON.stringify({ contents: [{ parts: [{ text: d.prompt }] }], generationConfig: { responseModalities: ['TEXT', 'IMAGE'] } }) });
         const j = JSON.parse(r.getContentText());
         if (j.error) return { ok: false, error: j.error.message };
-        const part = ((j.candidates || [])[0] || { content: { parts: [] } }).content.parts.find(p => p.inlineData);
+        const part = ((j.candidates || [])[0] || { content: { parts: [] } }).content.parts.filter(p => p.inlineData && !p.thought).pop();
         if (part) pics.push(part.inlineData.data);
       }
     }
@@ -1706,11 +1709,11 @@ function readHub(){try{const h=JSON.parse(localStorage.getItem('tsk-hub')||'{}')
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&readHub()){try{render()}catch(e){}}});
 
 /* ---------- AI image library (admin) ---------- */
-Object.assign(I18N.th,{aiH:'คลังรูป AI',aiNote:'ให้ AI วาดรูปใหม่สำหรับธีม Worksheet ทุกรูปต้องผ่านการตรวจของแอดมินก่อนเข้าคลัง คีย์ API เก็บไว้ใน Apps Script เท่านั้น ไม่อยู่ในหน้าเว็บ',aiProv:'ผู้ให้บริการ',aiSubj:'อยากได้รูปอะไร',aiSubjPh:'เช่น ช้างน้อยถือร่ม',aiTheme:'ธีม',aiN:'จำนวนรูปต่อครั้ง',aiKey:'รหัสแอดมินสำหรับสร้างรูป (ADMIN_KEY)',aiSeeP:'ดูคำสั่งที่ส่งให้ AI',aiGo:'สร้างรูป',aiRes:'รอตรวจ',aiLib:'รูปที่อนุมัติแล้ว',aiSetH:'วิธีตั้งค่าครั้งแรก',aiOk:'อนุมัติ',aiNo:'ไม่ใช้',aiDel:'ลบ',aiAll:'ทั้งหมด',aiWait:'กำลังสร้างรูป รอสักครู่…',aiNoSubj:'ใส่ว่าอยากได้รูปอะไรก่อน',aiDemo:'ยังไม่ได้ใส่ URL ของ Apps Script ในหน้าตั้งค่า เลยแสดงรูปตัวอย่างแทน',aiErrAdmin:'รหัสแอดมินไม่ตรงกับ ADMIN_KEY ใน Apps Script',aiErrLimit:'วันนี้สร้างครบ {l} รูปแล้ว ปรับ DAILY_LIMIT ได้ใน Apps Script',aiErr:'สร้างไม่สำเร็จ: {e}',aiDone:'ได้ {n} รูป วันนี้ใช้ไป {u}/{l}',aiEmpty:'ยังไม่มีรูป',aiDemoTag:'ตัวอย่าง',
- aiSteps:'สมัคร API: OpenAI ที่ platform.openai.com หรือ Gemini ที่ aistudio.google.com แล้วสร้าง API key (ตั้งวงเงินต่อเดือนไว้ด้วย)|เปิด Apps Script ตัวเดิมที่ต่อกับ Google Sheet แล้ววางโค้ดชุดใหม่จากหน้าตั้งค่า (มีส่วนสร้างรูปเพิ่มเข้าไปแล้ว)|สร้างโฟลเดอร์ใน Google Drive ชื่อ "คลังรูป AI" แล้วคัดลอก ID จากลิงก์โฟลเดอร์|ใน Apps Script ไปที่ Project Settings > Script Properties แล้วเพิ่ม OPENAI_KEY หรือ GEMINI_KEY, DRIVE_FOLDER_ID, ADMIN_KEY (ตั้งเอง ไม่ใช่รหัสเดียวกับ SECRET) และ DAILY_LIMIT เช่น 20|ถ้าจะเปลี่ยนรุ่นโมเดล ใส่ OPENAI_MODEL หรือ GEMINI_MODEL ได้เลยโดยไม่ต้องแก้โค้ด|Deploy > Manage deployments > Edit > New version แล้วกด Deploy (URL เดิมใช้ต่อได้)|กลับมาหน้านี้ ใส่ ADMIN_KEY ในช่องรหัสแอดมิน แล้วลองสร้าง 1 รูปก่อน',
+Object.assign(I18N.th,{aiH:'คลังรูป AI',aiNote:'ให้ AI วาดรูปใหม่สำหรับธีม Worksheet ทุกรูปต้องผ่านการตรวจของแอดมินก่อนเข้าคลัง คีย์ API เก็บไว้ใน Apps Script เท่านั้น ไม่อยู่ในหน้าเว็บ',aiProv:'ผู้ให้บริการ',aiSubj:'อยากได้รูปอะไร',aiSubjPh:'เช่น ช้างน้อยถือร่ม',aiTheme:'ธีม',aiN:'จำนวนรูปต่อครั้ง',aiKey:'รหัส AI (AGENT_KEY ใน Apps Script ของ AI)',aiUrlL:'ลิงก์ AI (Apps Script ที่ใส่คีย์ Gemini ไว้)',aiTest:'ทดสอบการเชื่อม AI',aiTesting:'กำลังเช็ก…',aiTestOk:'เชื่อม {p} แล้ว พร้อมสร้างรูป',aiTestBad:'ยังเชื่อมไม่ได้: {e}',aiNoLink:'ใส่ลิงก์ AI และรหัส AI ก่อน (ลิงก์ AI อยู่ในหลังบ้านหลัก ตั้งค่าร้าน)',aiErrKey:'รหัส AI ไม่ตรงกับ AGENT_KEY ใน Apps Script ของ AI',aiGot:'ได้ {n} รูปแล้ว',aiAllOk:'✅ อนุมัติทั้งหมด {n} รูป',aiStep:'กำลังสร้างรูป {i}/{n}: {s}…',aiNames:'AI เลือกให้ {n} แบบ: {l}',aiSubjMany:'เคล็ดลับ: หลายรูปคั่นด้วยจุลภาค หรือพิมพ์ เช่น สัตว์ 10 ชนิด',aiSeeP:'ดูคำสั่งที่ส่งให้ AI',aiGo:'สร้างรูป',aiRes:'รอตรวจ',aiLib:'รูปที่อนุมัติแล้ว',aiSetH:'วิธีตั้งค่าครั้งแรก',aiOk:'อนุมัติ',aiNo:'ไม่ใช้',aiDel:'ลบ',aiAll:'ทั้งหมด',aiWait:'กำลังสร้างรูป รอสักครู่…',aiNoSubj:'ใส่ว่าอยากได้รูปอะไรก่อน',aiDemo:'ยังไม่ได้ใส่ลิงก์ AI เลยแสดงรูปตัวอย่างแทน',aiErrAdmin:'รหัสแอดมินไม่ตรงกับ ADMIN_KEY ใน Apps Script',aiErrLimit:'วันนี้สร้างครบ {l} รูปแล้ว ปรับ IMG_DAILY_LIMIT ได้ใน Apps Script ของ AI',aiErr:'สร้างไม่สำเร็จ: {e}',aiDone:'ได้ {n} รูป วันนี้ใช้ไป {u}/{l}',aiEmpty:'ยังไม่มีรูป',aiDemoTag:'ตัวอย่าง',
+ aiSteps:'เปิด Apps Script ของ AI (ตัวที่มี GEMINI_KEY, AGENT_KEY และ CHAT_PROVIDER) แล้ววางไฟล์ llm-gateway.gs ฉบับใหม่ทับของเดิม (ตอนนี้สร้างรูปได้ด้วย) ไม่ต้องแก้ doPost เพิ่ม|Script Properties เพิ่มได้ถ้าต้องการ: IMG_DAILY_LIMIT (รูปต่อวัน ค่าเริ่ม 40), GEMINI_IMAGE_MODEL (ค่าเริ่ม gemini-3.1-flash-image), DRIVE_FOLDER_ID (เก็บไฟล์รูปเต็มใน Drive ด้วย)|Deploy > Manage deployments > แก้ไข > New version แล้วกด Deploy (ลิงก์เดิมใช้ต่อได้)|หลังบ้านหลัก ตั้งค่าร้าน: ใส่ลิงก์ /exec นั้นในช่อง ลิงก์ AI (หรือวางในช่องด้านบนก็ได้)|ใส่ AGENT_KEY ในช่องรหัส AI กด ทดสอบการเชื่อม AI แล้วลองสร้าง 1 รูปก่อน',
  aiCost:'ราคาโดยประมาณ ณ ธ.ค. 2026: Gemini ประมาณ 0.04 ดอลลาร์ต่อรูป (ราว 1.5 บาท) ส่วน OpenAI คิดตามขนาดและคุณภาพ ราวไม่กี่สตางค์ถึง 7 บาทต่อรูป ราคาเปลี่ยนบ่อย เช็กหน้าราคาของผู้ให้บริการก่อนเปิดใช้จริง รูปที่ได้ต้องตรวจทุกรูปว่าไม่มีตัวหนังสือแปลกๆ ไม่เหมือนตัวการ์ตูนหรือแบรนด์ของคนอื่น'});
-Object.assign(I18N.en,{aiH:'AI image library',aiNote:'Let AI draw new pictures for worksheet themes. Every picture needs admin approval before it joins the library. API keys stay in Apps Script, never in this page',aiProv:'Provider',aiSubj:'What picture do you want',aiSubjPh:'e.g. a little elephant holding an umbrella',aiTheme:'Theme',aiN:'Pictures per run',aiKey:'Admin key for image generation (ADMIN_KEY)',aiSeeP:'See the prompt sent to the AI',aiGo:'Generate',aiRes:'Waiting for review',aiLib:'Approved pictures',aiSetH:'First-time setup',aiOk:'Approve',aiNo:'Reject',aiDel:'Delete',aiAll:'All',aiWait:'Generating, please wait…',aiNoSubj:'Say what picture you want first',aiDemo:'No Apps Script URL in Settings yet, so these are sample pictures',aiErrAdmin:'The admin key does not match ADMIN_KEY in Apps Script',aiErrLimit:'Today\'s limit of {l} pictures is used up. Change DAILY_LIMIT in Apps Script',aiErr:'Could not generate: {e}',aiDone:'{n} pictures ready. Used today: {u}/{l}',aiEmpty:'No pictures yet',aiDemoTag:'Sample',
- aiSteps:'Get an API key: OpenAI at platform.openai.com or Gemini at aistudio.google.com (set a monthly spend limit)|Open the Apps Script already linked to the Google Sheet and paste the new code from Settings (the image part is included)|Make a Google Drive folder called "AI image library" and copy its ID from the folder link|In Apps Script, go to Project Settings > Script Properties and add OPENAI_KEY or GEMINI_KEY, DRIVE_FOLDER_ID, ADMIN_KEY (your own, not the same as SECRET) and DAILY_LIMIT such as 20|To switch model versions, set OPENAI_MODEL or GEMINI_MODEL, no code change needed|Deploy > Manage deployments > Edit > New version, then Deploy (the URL stays the same)|Come back here, enter ADMIN_KEY in the admin key box, and try 1 picture first',
+Object.assign(I18N.en,{aiH:'AI image library',aiNote:'Let AI draw new pictures for worksheet themes. Every picture needs admin approval before it joins the library. API keys stay in Apps Script, never in this page',aiProv:'Provider',aiSubj:'What picture do you want',aiSubjPh:'e.g. a little elephant holding an umbrella',aiTheme:'Theme',aiN:'Pictures per run',aiKey:'AI key (AGENT_KEY in the AI Apps Script)',aiUrlL:'AI link (Apps Script that holds the Gemini key)',aiTest:'Test the AI connection',aiTesting:'Checking…',aiTestOk:'Connected to {p}. Ready to make pictures',aiTestBad:'Not connected: {e}',aiNoLink:'Put the AI link and AI key first (back office Shop settings has the AI link)',aiErrKey:'The AI key does not match AGENT_KEY in the AI Apps Script',aiGot:'{n} pictures ready',aiAllOk:'✅ Approve all {n}',aiStep:'Making picture {i}/{n}: {s}…',aiNames:'AI picked {n} different pictures: {l}',aiSubjMany:'Tip: separate several pictures with commas, or ask for e.g. 10 animals',aiSeeP:'See the prompt sent to the AI',aiGo:'Generate',aiRes:'Waiting for review',aiLib:'Approved pictures',aiSetH:'First-time setup',aiOk:'Approve',aiNo:'Reject',aiDel:'Delete',aiAll:'All',aiWait:'Generating, please wait…',aiNoSubj:'Say what picture you want first',aiDemo:'No AI link yet, so these are sample pictures',aiErrAdmin:'The admin key does not match ADMIN_KEY in Apps Script',aiErrLimit:'Today\'s limit of {l} pictures is used up. Change IMG_DAILY_LIMIT in the AI Apps Script',aiErr:'Could not generate: {e}',aiDone:'{n} pictures ready. Used today: {u}/{l}',aiEmpty:'No pictures yet',aiDemoTag:'Sample',
+ aiSteps:'Open the AI Apps Script (the one with GEMINI_KEY, AGENT_KEY and CHAT_PROVIDER) and replace llm-gateway.gs with the new copy (it now makes pictures too). No change to doPost is needed|Optional Script Properties: IMG_DAILY_LIMIT (pictures per day, default 40), GEMINI_IMAGE_MODEL (default gemini-3.1-flash-image), DRIVE_FOLDER_ID (also keep full-size files in Drive)|Deploy > Manage deployments > Edit > New version, then Deploy (the link stays the same)|Back office Shop settings: put that /exec link in AI link (or paste it in the box above)|Type AGENT_KEY in the AI key box, press Test the AI connection, then try 1 picture first',
  aiCost:'Rough prices as of Dec 2026: Gemini about $0.04 per picture; OpenAI is priced by size and quality, from under a cent to about $0.20. Prices change often, so check the provider\'s pricing page before going live. Check every picture for stray text and for anything that looks like someone else\'s character or brand'});
 const AI_STYLE='Cute children\'s worksheet sticker illustration for ages 3-8. Flat vector style, thick soft dark outline, pastel colours (light blue, lavender, mint, peach), friendly round shapes, single centred subject, plain white background, no shadow. No text, no letters, no numbers, no logos, no watermark, no real brands, no existing cartoon characters. Child-safe.';
 let aiPending=[];
@@ -1723,18 +1726,53 @@ const demoPic=(subj,i)=>{const cols=['#cdeffd','#e4deff','#d6f5e3','#ffe3d3'];re
 function aiCardHTML(x,pending){return `<div class="aipic"><img src="${x.th}" alt="${esc(x.name)}"><small>${esc(x.name)} · ${esc((aiThemes().find(([k])=>k===x.theme)||['',''])[1])}${x.demo?' · '+ti('aiDemoTag'):''}</small><div class="row2">${pending?`<button class="mini pri" type="button" data-aiok="${x.id}">${ti('aiOk')}</button><button class="mini" type="button" data-aino="${x.id}">${ti('aiNo')}</button>`:`<button class="mini" type="button" data-aidel="${x.id}">${ti('aiDel')}</button>`}</div></div>`}
 function drawAi(){if(!$("#aiCard"))return;SEGS.forEach(d=>d());
   const sel=$('#aiTheme'),cur=sel.value||adm.aiTheme||'animals';sel.innerHTML=aiThemes().map(([k,n])=>`<option value="${k}"${k===cur?' selected':''}>${n}</option>`).join('');
-  $('#aiSubj').placeholder=ti('aiSubjPh');$('#aiKey').value=(SS.get('tsk-aikey')||'');$('#aiPrompt').textContent=aiPrompt();
+  $('#aiSubj').placeholder=ti('aiSubjPh');$('#aiKey').value=aiKey();$('#aiUrl').value=aiLink();$('#aiPrompt').textContent=aiPrompt();
   $('#aiSteps').innerHTML=ti('aiSteps').split('|').map(x=>`<li>${x}</li>`).join('');
-  $('#aiRes').innerHTML=aiPending.map(x=>aiCardHTML(x,1)).join('')||`<p class="note">${ti('aiEmpty')}</p>`;
+  $('#aiRes').innerHTML=(aiPending.length>1?`<div style="grid-column:1/-1"><button class="mini pri" type="button" data-aiall="1">${ti('aiAllOk',{n:aiPending.length})}</button></div>`:'')+(aiPending.map(x=>aiCardHTML(x,1)).join('')||`<p class="note">${ti('aiEmpty')}</p>`);
   const f=adm.aiF||'all',lib=(adm.imglib||[]).filter(x=>f==='all'||x.theme===f);
   $('#aiLib').innerHTML=lib.map(x=>aiCardHTML(x,0)).join('')||`<p class="note">${ti('aiEmpty')}</p>`;
 }
+/* AI link: the Apps Script that holds the AI keys (llm-gateway.gs, main site Shop settings "AI link" = TSK_SHOP.ai).
+ * Pictures, the Worksheet designer and reports all go through its action 'llm' with AGENT_KEY (kept in this tab only). */
+let hubAi='';
+const hubShop=()=>{try{return JSON.parse(localStorage.getItem('tsk-shop-v1')||'{}')||{}}catch(e){return {}}};
+fetch('https://natchanontitle-cloud.github.io/Tinystepkids-krulukpad/products.js',{cache:'no-cache'}).then(r=>r.text()).then(t=>{const m=/["']?ai["']?\s*:\s*"(https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec)"/.exec(t);if(m){hubAi=m[1];if($('#aiUrl')&&!$('#aiUrl').value)$('#aiUrl').value=aiLink()}}).catch(()=>{});
+const aiLink=()=>adm.aiUrl||hubShop().ai||hubAi||'';
+const aiKey=()=>SS.get('tsk-agent-key')||'';
+async function aiLLM(body){const u=aiLink(),k=aiKey();if(!u||!k)throw new Error('nolink');
+  const r=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'llm',provider:'auto',...body,key:k})});
+  const j=await r.json();if(!j||j.error)throw new Error(j&&j.error==='forbidden'?'forbidden':String(j&&j.error||'bad'));return j}
+const aiJSON=async prompt=>{const j=await aiLLM({prompt});const t=String(j.text||'');return JSON.parse(t.slice(t.indexOf(t.trim()[0]==='['?'[':'{'),Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'))+1))};
 async function aiCall(body){const c=shCfg();const r=await fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json()}
 $('#aiSubj').addEventListener('input',()=>{$('#aiPrompt').textContent=aiPrompt()});
 $('#aiTheme').addEventListener('change',()=>{adm.aiTheme=$('#aiTheme').value;saveAdm();$('#aiPrompt').textContent=aiPrompt()});
-$('#aiKey').addEventListener('input',()=>SS.set('tsk-aikey',$('#aiKey').value));
+$('#aiKey').addEventListener('input',()=>SS.set('tsk-agent-key',$('#aiKey').value.trim()));
+$('#aiUrl').addEventListener('change',()=>{const v=$('#aiUrl').value.trim();adm.aiUrl=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v)&&v!==(hubShop().ai||hubAi)?v:'';saveAdm();$('#aiUrl').value=aiLink()});
+$('#aiTest').addEventListener('click',async()=>{const msg=$('#aiMsg');msg.textContent=ti('aiTesting');
+  try{const j=await aiLLM({kind:'ping'});msg.textContent=ti('aiTestOk',{p:j.provider||'AI'})}catch(e){msg.textContent=e.message==='nolink'?ti('aiNoLink'):e.message==='forbidden'?ti('aiErrKey'):ti('aiTestBad',{e:String(e.message).slice(0,160)})}});
+/* "10 animals" -> 10 different subjects: comma list as typed, else ask the AI, else the theme's own picture names */
+async function aiSubjects(subj,n,theme){const list=subj.split(/[,，\n]+/).map(x=>x.trim()).filter(Boolean);
+  if(list.length>1)return Array.from({length:Math.max(n,list.length)},(_,i)=>list[i%list.length]).slice(0,Math.max(n,list.length));
+  if(n<3)return Array(n).fill(subj);
+  try{const a=await aiJSON(`List ${n} different, simple, child-friendly picture subjects for a kids' worksheet, matching this request: "${subj}" (theme: ${TH[theme]?TH[theme].name:theme}). No brands, no film or cartoon characters. Answer JSON only: {"items":["subject in Thai", ...]}`);
+    const it=(a.items||a||[]).map(x=>String(x).trim().slice(0,40)).filter(Boolean);if(it.length>=n)return it.slice(0,n)}catch(e){}
+  const own=(TH[theme]?TH[theme].items:[]).map(x=>x[1]).filter(Boolean);
+  return own.length?Array.from({length:n},(_,i)=>own[i%own.length]):Array(n).fill(subj)}
 $('#aiGo').addEventListener('click',async()=>{const msg=$('#aiMsg'),subj=$('#aiSubj').value.trim();if(!subj){msg.textContent=ti('aiNoSubj');$('#aiSubj').focus();return}
   const n=+$('#aiN').value,theme=$('#aiTheme').value,prov=adm.aiProv||'gemini',c=shCfg();
+  if(aiLink()){if(!aiKey()){msg.textContent=ti('aiNoLink');$('#aiKey').focus();return}
+    $('#aiGo').disabled=true;msg.textContent=ti('aiWait');let got=0,last=null;
+    try{const subs=await aiSubjects(subj,n,theme);if(subs.length>1&&new Set(subs).size>1)msg.textContent=ti('aiNames',{n:subs.length,l:subs.join(', ')});
+      for(let i=0;i<subs.length;i++){$('#aiMsg').textContent=ti('aiStep',{i:i+1,n:subs.length,s:subs[i]});
+        const t=aiThemes().find(([k])=>k===theme);
+        const j=await aiLLM({kind:'image',provider:prov,name:subs[i],prompt:`${AI_STYLE}\nSubject: ${subs[i]}${t?`\nTheme: ${t[1]}`:''}`}).catch(e=>({error:e.message}));
+        if(j.error){last=j;break}
+        for(const x of j.images||[]){aiPending.unshift({id:'g'+Date.now()+i,fid:x.id||'',th:await thumb(`data:${x.mime||'image/png'};base64,${x.b64}`),name:subs[i],theme,prov});got++}
+        last=j;drawAi()}
+      if(last&&last.error)msg.textContent=(got?ti('aiGot',{n:got})+' · ':'')+(last.error==='daily_limit'?ti('aiErrLimit',{l:last.lim||''}):last.error==='forbidden'?ti('aiErrKey'):ti('aiErr',{e:esc(String(last.error).slice(0,160))}));
+      else msg.textContent=last&&last.used?ti('aiDone',{n:got,u:last.used,l:last.lim}):ti('aiGot',{n:got})}
+    catch(e){msg.textContent=ti('aiErr',{e:esc(String(e.message||e).slice(0,160))})}finally{$('#aiGo').disabled=false;drawAi()}
+    return}
   if(!c.url){aiPending=[...Array(n).keys()].map(i=>({id:'d'+Date.now()+i,th:demoPic(subj,i),name:subj,theme,prov,demo:1})).concat(aiPending);msg.textContent=ti('aiDemo');drawAi();return}
   msg.textContent=ti('aiWait');$('#aiGo').disabled=true;
   try{const j=await aiCall({action:'image',adminKey:$('#aiKey').value,provider:prov,prompt:aiPrompt(),n,theme,name:subj});
@@ -1743,9 +1781,10 @@ $('#aiGo').addEventListener('click',async()=>{const msg=$('#aiMsg'),subj=$('#aiS
     aiPending=got.concat(aiPending);msg.textContent=ti('aiDone',{n:got.length,u:j.used,l:j.lim});drawAi();
   }catch(e){msg.textContent=ti('aiErr',{e:esc(String(e).slice(0,160))})}finally{$('#aiGo').disabled=false}});
 $('#aiCard').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.aiall){adm.imglib=[...aiPending.map(x=>({...x,at:new Date().toISOString()})),...(adm.imglib||[])].slice(0,120);aiPending=[];saveAdm();drawAi();return}
   const id=b.dataset.aiok||b.dataset.aino||b.dataset.aidel;if(!id)return;const c=shCfg();
   if(b.dataset.aiok||b.dataset.aino){const x=aiPending.find(p=>p.id===id);aiPending=aiPending.filter(p=>p.id!==id);
-    if(b.dataset.aiok&&x){adm.imglib=[{...x,at:new Date().toISOString()},...(adm.imglib||[])].slice(0,80);saveAdm()}
+    if(b.dataset.aiok&&x){adm.imglib=[{...x,at:new Date().toISOString()},...(adm.imglib||[])].slice(0,120);saveAdm()}
     if(x&&x.fid&&c.url)aiCall({action:'imgstatus',adminKey:$('#aiKey').value,fileId:x.fid,status:b.dataset.aiok?'approved':'rejected'}).catch(()=>{})}
   if(b.dataset.aidel){const x=(adm.imglib||[]).find(p=>p.id===id);adm.imglib=(adm.imglib||[]).filter(p=>p.id!==id);saveAdm();
     if(x&&x.fid&&c.url)aiCall({action:'imgstatus',adminKey:$('#aiKey').value,fileId:x.fid,status:'rejected'}).catch(()=>{})}
@@ -1873,11 +1912,11 @@ $('#gate').addEventListener('click',e=>{const b=e.target.closest('[data-open]');
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#gmodal').hidden){$('#gmodal').hidden=true;$('#gate').classList.remove('compact')}});
 $('#gbrowse').addEventListener('click',()=>{setUser('guest');adm.view='demo';saveAdm();applyView();scrollTo(0,0)});
 /* ---------- Coding & Thinking Lab (module in lab/) ---------- */
-window.TSKHost={get adm(){return adm},get TOYS(){return TOYS},applyView,saveAdm,signedIn,childRef,sendRow,radar,ageOf,wdot,authed,SK_TH,SK_EN};
+window.TSKHost={get adm(){return adm},ai:{link:aiLink,key:aiKey,llm:aiLLM,json:aiJSON},get TOYS(){return TOYS},applyView,saveAdm,signedIn,childRef,sendRow,radar,ageOf,wdot,authed,SK_TH,SK_EN};
 /* admin AI agent (agent/agent.js): read games/themes, fill the studio with a plan for the admin to review */
 TSKHost.studio={MODES,TH,apply(p){const ids=(p.modes||[]).filter(id=>MODES.some(m=>m.id===id));if(!ids.length)return;
   st.cat='free';st.sku='';st.skq='';const q=$('#stuQ');if(q)q.value='';st.modes=new Set(ids);st.plan={};const lv=Math.max(0,Math.min(2,+p.level||0)),n=Math.max(1,Math.min(10,+p.pages||2));
-  ids.forEach(id=>st.plan[id]={n,l:lv});st.level=lv;if(TH[p.theme])st.theme=p.theme;st.batch=1;st.alt={};adm.preview=null;st.seed=freshSeed();save();SEGS.forEach(f=>f());drawModes();drawStudio();render()}};
+  ids.forEach(id=>st.plan[id]={n,l:lv});st.level=lv;st.draft=p.draft&&p.draft.sku?{sku:String(p.draft.sku).slice(0,40),name:String(p.draft.name||'').slice(0,80)}:null;if(TH[p.theme])st.theme=p.theme;st.batch=1;st.alt={};adm.preview=null;st.seed=freshSeed();save();SEGS.forEach(f=>f());drawModes();drawStudio();render()}};
 Object.assign(I18N.th,{tlab:'🧪 Lab',ptWs:'🧩 Worksheet และของเล่น',ptLab:'🧪 Coding & Thinking Lab',lpNavLab:'Coding Lab',lpLabH:'ใหม่! Coding & Thinking Lab',lpLabP:'ฝึกคิดแบบนักโค้ดตัวน้อย: การคิดเชิงคำนวณ โค้ดดิ้ง และทักษะสมอง EF ผ่านเกมและภารกิจ แยกจากแบบประเมินพัฒนาการ ใช้คู่กันหรือแยกกันก็ได้',lpLab1:'เรียนรู้ 16 ทักษะ พร้อมกิจกรรมทำที่บ้าน',lpLab2:'ฝึกทีละทักษะ และโจทย์ผสม 3 ระดับ',lpLab3:'ภารกิจใหญ่ Save the Magic Forest',lpLab4:'สมุดแบบฝึก A4 ขาวดำ พร้อมเฉลย',lpLabBtn:'ลองเล่น Lab ฟรี'});
 Object.assign(I18N.en,{tlab:'🧪 Lab',ptWs:'🧩 Worksheets & toys',ptLab:'🧪 Coding & Thinking Lab',lpNavLab:'Coding Lab',lpLabH:'New! Coding & Thinking Lab',lpLabP:'Think like a little coder: computational thinking, coding and executive-function skills through games and missions. It is separate from the development check, so use them together or on their own.',lpLab1:'Learn 16 skills with at-home activities',lpLab2:'Skill practice and mixed challenges at 3 levels',lpLab3:'Grand Challenge: Save the Magic Forest',lpLab4:'A4 black-and-white workbooks with answer keys',lpLabBtn:'Try the Lab free'});
 $('#glab').addEventListener('click',()=>{setUser('guest');adm.view='lab';saveAdm();applyView();scrollTo(0,0)});
@@ -1887,6 +1926,8 @@ if(/(^|[#&])lab\b/.test(location.hash)){if(needGate())setUser('guest');adm.view=
 $('#plogout').addEventListener('click',()=>{const g=!signedIn();setUser(false);adm.uin=false;adm.open=null;saveAdm();applyView();if(g)openLogin('up')});
 
 applyView();
+/* back office tile "AI pictures": #adm=library&ai=pics jumps to the picture maker */
+if(/[#&]ai=pics/.test(location.hash)&&authed())setTimeout(()=>{const c=$('#aiCard');if(c){c.scrollIntoView({behavior:'smooth',block:'start'});($('#aiSubj')||c).focus()}},400);
 
 }
 </script>
