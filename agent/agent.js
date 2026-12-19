@@ -7,8 +7,11 @@
  * Loop: read (rules parse the text) -> ask (code decides what is missing) -> tools (rank studio games by skill and
  * age; TSK_RECS.pick for products) -> LLM (optional: writes the reply and chooses only from the candidates) ->
  * check (ids must exist) -> admin reviews the preview.
- * LLM: the shop Apps Script action 'llm' (same gateway as the INNR16 agent). The admin types AGENT_KEY once per
- * session; it is kept in sessionStorage only. Without it the agent runs on rules.
+ * LLM: action 'llm' of the AI Apps Script (llm-gateway.gs, the main site's Shop settings "AI link" = TSK_SHOP.ai,
+ * falling back to the Sheet script). Provider 'auto' = the gateway's CHAT_PROVIDER (Gemini for this shop).
+ * The admin types AGENT_KEY once per session; it is kept in sessionStorage only. Without it the agent runs on rules.
+ * Each AI-made Worksheet holds ONE game (a plan of 3 games = 3 Worksheets), and every draft goes to the teacher's
+ * "check before sale" through the studio's own send button. The agent can also write a parent report.
  * Superhero themes use the original "hero" picture pack only (no characters from films or comics). */
 (function(){
 'use strict';
@@ -26,7 +29,7 @@ var LIKES=[[/ฮีโร่|ซูเปอร์|ซุปเปอร์|supe
  [/ผลไม้|ผัก|fruit/i,'fruit'],[/ขนม|ไอศกรีม|เค้ก|snack|sweet/i,'snack'],[/คริสต์มาส|christmas/i,'xmas'],[/ตรุษจีน/,'cny'],[/สงกรานต์/,'songkran'],[/ลอยกระทง/,'loy'],[/ฮาโลวีน|halloween/i,'halloween']];
 var BRAND=/spider|สไปเดอร์|marvel|มาร์เวล|batman|แบทแมน|superman|ซูเปอร์แมน|iron ?man|ไอรอนแมน|avengers|ultraman|อุลตร้าแมน|elsa|เอลซ่า|frozen|pokemon|โปเกม่อน|doraemon|โดราเอมอน/i;
 
-var S;function reset(){S={age:null,skills:[],all:false,theme:'',brand:false,out:'',pages:2,level:null,shown:null,req:''}}reset();
+var S;function reset(){S={age:null,skills:[],all:false,theme:'',brand:false,out:'',pages:4,level:null,shown:null,req:'',auto:false}}reset();
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
 function read(q){
@@ -67,9 +70,11 @@ function toys(){if(!window.TSK_RECS)return [];var sk=null;if(S.skills.length){sk
 
 /* optional LLM */
 function apiUrl(){var h=H();try{return (h&&h.adm&&h.adm.sheet&&h.adm.sheet.url)||''}catch(e){return ''}}
+function aiUrl(){var h=H();try{return (h&&h.ai&&h.ai.link())||apiUrl()}catch(e){return apiUrl()}}
 function akey(){try{return sessionStorage.getItem('tsk-agent-key')||''}catch(e){return ''}}
-function llm(prompt){var u=apiUrl(),k=akey();if(!u||!k)return Promise.reject(new Error('off'));
-  return fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'llm',provider:sessionStorage.getItem('tsk-agent-prov')||'anthropic',prompt:prompt,key:k})})
+function prov(){try{return sessionStorage.getItem('tsk-agent-prov')||'auto'}catch(e){return 'auto'}}
+function llm(prompt){var u=aiUrl(),k=akey();if(!u||!k)return Promise.reject(new Error('off'));
+  return fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'llm',provider:prov(),prompt:prompt,key:k})})
    .then(function(r){return r.json()}).then(function(j){if(!j||j.error)throw new Error(j&&j.error||'bad');var t=String(j.text||'');return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))})}
 
 /* ---------- parents' requests (queue): parents can only ask; the admin approves here ---------- */
@@ -93,16 +98,16 @@ function openResult(r){reset();S.out='ws';S.age=r.age;S.skills=r.skills;S.all=!r
   say('b','อ่านรหัสจาก '+r.src+' แล้วค่ะ'+(r.age!=null?'\nอายุประมาณ '+r.age+' ขวบ':'')+(r.skills.length?'\nด้านที่ควรเสริม: '+r.skills.map(function(k){return SKN[k]}).join(' และ '):r.temper?'\nรหัส INNR16 บอกนิสัย ไม่ได้บอกทักษะ ครูจัดชุดแบบรอบด้านให้นะคะ':'\nคะแนนดีทุกด้าน ครูจัดชุดแบบรอบด้านให้นะคะ'));
   var n=need();if(n){var a=ask(n);say('b',a[0]);chips(a[1]);return}
   S.shown=plan();say('b','AI ร่างแผนไว้ให้แล้ว กดสร้างตัวอย่างเพื่อตรวจ',planHtml(S.shown));chips(['ยากขึ้น','ง่ายลง','3 หน้า','เปลี่ยนเกม'])}
-function openReq(code,note){var r=parseReq(code);if(!r){var x=parseResult(code);if(x)return openResult(x);
+function openReq(code,note){S.auto=/^AUTO/.test(String(note||''));var r=parseReq(code);if(!r){var x=parseResult(code);if(x)return openResult(x);
     say('b','อ่านรหัสนี้ไม่ได้ค่ะ วางได้ 4 แบบ: รหัสคำขอ TSKW1… รหัสผลแบบประเมิน TSKD1… รหัส INNR16 TSK1… หรือรหัสแชท TSKC1…');return}
-  reset();S.out='ws';S.age=r.age;S.skills=r.skills;S.all=!r.skills.length;S.theme=(H().studio&&H().studio.TH[r.theme])?r.theme:'animals';S.req=r.code;
+  var au=S.auto;reset();S.auto=au;S.out='ws';S.age=r.age;S.skills=r.skills;S.all=!r.skills.length;S.theme=(H().studio&&H().studio.TH[r.theme])?r.theme:'animals';S.req=r.code;
   say('u','เปิดคำขอ '+r.code);S.shown=plan();
-  say('b','คำขอจากผู้ปกครอง '+r.code+(note?'\nผู้ปกครองเล่าว่า: '+note:'')+'\nAI ร่างแผนไว้ให้แล้ว กดสร้างตัวอย่างเพื่อตรวจ ถ้าโอเคค่อยกดอนุมัติ',planHtml(S.shown));
+  say('b',(S.auto?'คำขออัตโนมัติ '+r.code+'\nเด็กทำแบบประเมินเสร็จ แต่ร้านยังไม่มีสินค้าที่ตรงกับวัยและด้านที่ควรเสริม':'คำขอจากผู้ปกครอง '+r.code+(note?'\nผู้ปกครองเล่าว่า: '+note:''))+'\nAI ร่างแผนไว้ให้แล้ว กดสร้างตัวอย่างเพื่อตรวจ ถ้าโอเคค่อยกดอนุมัติ',planHtml(S.shown));
   chips(['ยากขึ้น','ง่ายลง','3 หน้า','เปลี่ยนเกม'])}
 function loadQueue(){var k=admKey(),el=document.getElementById('agxQ');if(!k){el.innerHTML='<p class="agx-s">ใส่ ADMIN_KEY ก่อน หรือวางรหัสคำขอที่ผู้ปกครองส่งมาทางแชท</p>';return}
   el.innerHTML='<p class="agx-s">กำลังโหลด…</p>';
   gas({action:'wsreqs',adminKey:k}).then(function(j){if(!j||!j.ok)throw new Error(j&&j.error||'x');
-    el.innerHTML=j.rows.length?j.rows.map(function(r){return '<div class="agx-req"><b>'+esc(r.code)+'</b><span>'+esc(String(r.note||'').slice(0,90))+'</span><button type="button" data-req="'+esc(r.code)+'" data-note="'+esc(r.note||'')+'">เปิด</button></div>'}).join(''):'<p class="agx-s">ไม่มีคำขอค้าง</p>'})
+    el.innerHTML=j.rows.length?j.rows.map(function(r){var au=/^AUTO/.test(String(r.note||''));return '<div class="agx-req"><b>'+(au?'🤖 ':'')+esc(r.code)+'</b><span>'+(au?'<em class="agx-auto">ไม่มีสินค้าตรง ให้ AI ร่าง</em> ':'')+esc(String(r.note||'').replace(/^AUTO:?\s*/,'').slice(0,90))+'</span><button type="button" data-req="'+esc(r.code)+'" data-note="'+esc(r.note||'')+'">เปิด</button></div>'}).join(''):'<p class="agx-s">ไม่มีคำขอค้าง</p>'})
   .catch(function(e){el.innerHTML='<p class="agx-s">โหลดคิวไม่ได้ ('+esc(e.message)+') ตรวจว่าวางโค้ดคิวคำขอใน Apps Script และ Deploy แล้ว หรือวางรหัสคำขอเอง</p>'})}
 function decide(st){if(!S.req)return;var k=admKey();
   var done=function(ok){say('b',st==='approved'?('อนุมัติคำขอ '+S.req+' แล้วค่ะ'+(ok?' (บันทึกในชีตแล้ว)':' (ยังไม่ได้บันทึกในชีต)')+'\nขั้นต่อไป: ช่อง "ทำให้ลูกค้า" ใส่รหัสคำขอให้แล้ว กด "สร้างชุดใหม่" หรือพิมพ์ แล้วส่งให้ผู้ปกครอง'):('ปฏิเสธคำขอ '+S.req+' แล้วค่ะ แจ้งผู้ปกครองทางแชทได้เลย'));
@@ -123,6 +128,9 @@ var CSS='.agx{border:2px solid #cdb8ff;border-radius:20px;padding:12px;margin-bo
 '.agx-plan .agx-w{color:#b45309;font-size:12.5px}.agx-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.agx-row a{font-size:13px;font-weight:700;color:#5b2fd6}'+
 '.agx details{font-size:12.5px;color:var(--mute)}.agx details input{border-radius:10px;margin-top:4px}'+
 '.agx-req{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #e3eef6;border-radius:12px;padding:6px 10px;font-size:13px}.agx-req span{flex:1;min-width:0;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.agx-req button,.agx-rq button{font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;border:1.5px solid #8b5cf6;background:#fff;color:#5b2fd6;cursor:pointer}'+
+'.agx-ws{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px dashed #e3eef6;padding-top:4px}.agx-ws button,.agx-mini{font:inherit;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1.5px solid #8b5cf6;background:#fff;color:#5b2fd6;cursor:pointer;flex:none}'+
+'.agx .agx-alt{background:#fff;color:#5b2fd6;border:1.5px solid #8b5cf6}.agx-auto{font-style:normal;color:#b45309;font-weight:700}'+
+'.agx-rep{outline:none}.agx-rep ul{margin:2px 0 6px 18px;padding:0}.agx-rep p{margin:2px 0}.agx-rep small{color:var(--mute)}#agxSt{cursor:pointer;font-weight:700}'+
 '.agx-rq{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.agx-rq input{flex:1;min-width:160px;font:inherit;font-size:13px;padding:7px 10px;border-radius:10px;border:1.5px solid #dcecf7}.agx-ok{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}';
 var box,log,qEl,inp,busy=false,hist=[];
 function mount(){
@@ -133,35 +141,39 @@ function mount(){
    '<details open><summary><b>📥 คำขอจากผู้ปกครอง (รออนุมัติ)</b></summary><div class="agx-rq" style="margin-top:6px"><input id="agxCode" placeholder="วางรหัส TSKW1 / TSKD1 / TSK1 / TSKC1…" autocomplete="off"><button type="button" id="agxOpen">เปิดคำขอ</button><button type="button" id="agxLoad">ดึงคิวจากชีต</button></div><div id="agxQ" style="display:grid;gap:6px;margin-top:6px"></div></details>'+
    '<div class="agx-log" aria-live="polite"></div><div class="agx-q"></div>'+
    '<form><input type="text" maxlength="400" autocomplete="off" placeholder="เช่น เด็ก 5 ขวบ นั่งไม่ติด ชอบไดโนเสาร์" aria-label="ข้อความถึงผู้ช่วย AI"><button type="submit">ส่ง</button></form>'+
-   '<details><summary>เชื่อม LLM (ไม่บังคับ)</summary>ใส่ AGENT_KEY จาก Script Properties เก็บไว้ในแท็บนี้เท่านั้น <select id="agxProv"><option value="anthropic">Claude</option><option value="gemini">Gemini</option><option value="openai">OpenAI</option><option value="grok">Grok</option><option value="compat">อื่นๆ</option></select><input type="password" id="agxKey" autocomplete="off" placeholder="AGENT_KEY"><br>ADMIN_KEY (สำหรับดึงคิวและอนุมัติ ไม่ถูกเก็บ) <input type="password" id="agxAdm" autocomplete="off" placeholder="ADMIN_KEY"></details>';
+   '<details id="agxCon"><summary id="agxSt">เชื่อม AI</summary>ลิงก์ AI: <code id="agxUrl"></code><br>ใส่ AGENT_KEY ของ Apps Script ที่มีคีย์ Gemini (เก็บไว้ในแท็บนี้เท่านั้น ใช้ร่วมกับเครื่องสร้างรูป) <select id="agxProv"><option value="auto">อัตโนมัติ (ตาม CHAT_PROVIDER เช่น Gemini)</option><option value="anthropic">Claude</option><option value="gemini">Gemini</option><option value="openai">OpenAI</option><option value="grok">Grok</option><option value="compat">อื่นๆ</option></select><input type="password" id="agxKey" autocomplete="off" placeholder="AGENT_KEY"> <button type="button" id="agxPing" class="agx-mini">ทดสอบ</button><br>ADMIN_KEY (สำหรับดึงคิวและอนุมัติ ไม่ถูกเก็บ) <input type="password" id="agxAdm" autocomplete="off" placeholder="ADMIN_KEY"></details>';
   host.parentNode.insertBefore(box,host);
   log=box.querySelector('.agx-log');qEl=box.querySelector('.agx-q');inp=box.querySelector('form input');
   box.querySelector('form').onsubmit=function(e){e.preventDefault();send(inp.value)};
   qEl.onclick=function(e){var b=e.target.closest('[data-q]');if(b)send(b.getAttribute('data-q'))};
-  log.onclick=function(e){if(e.target.closest('[data-apply]'))apply();var d=e.target.closest('[data-decide]');if(d)decide(d.getAttribute('data-decide'))};
+  log.onclick=function(e){var a=e.target.closest('[data-apply]');if(a)apply(a.getAttribute('data-apply'));if(e.target.closest('[data-report]'))report();var cp=e.target.closest('[data-copy]');if(cp)copyRep(cp);if(e.target.closest('[data-print]'))printRep();var d=e.target.closest('[data-decide]');if(d)decide(d.getAttribute('data-decide'))};
   box.querySelector('#agxOpen').onclick=function(){openReq(box.querySelector('#agxCode').value)};
   box.querySelector('#agxLoad').onclick=loadQueue;
   box.querySelector('#agxQ').onclick=function(e){var b=e.target.closest('[data-req]');if(b)openReq(b.getAttribute('data-req'),b.getAttribute('data-note'))};
-  var k=box.querySelector('#agxKey'),p=box.querySelector('#agxProv');k.value=akey();p.value=sessionStorage.getItem('tsk-agent-prov')||'anthropic';
-  k.onchange=function(){try{sessionStorage.setItem('tsk-agent-key',k.value.trim())}catch(e){}};p.onchange=function(){try{sessionStorage.setItem('tsk-agent-prov',p.value)}catch(e){}};
+  var k=box.querySelector('#agxKey'),p=box.querySelector('#agxProv');k.value=akey();p.value=prov();
+  k.onchange=function(){try{sessionStorage.setItem('tsk-agent-key',k.value.trim())}catch(e){}ping()};p.onchange=function(){try{sessionStorage.setItem('tsk-agent-prov',p.value)}catch(e){}ping()};
+  box.querySelector('#agxPing').onclick=ping;setTimeout(ping,1500);
   say('b','สวัสดีค่ะ วันนี้อยากให้ช่วยเรื่องไหนคะ สร้าง Worksheet ใหม่ให้เด็ก หรือแนะนำของเล่นจากร้าน');chips(['สร้าง Worksheet ใหม่','แนะนำของเล่น','ทั้งสองอย่าง','ตัวอย่าง: 5 ขวบ นั่งไม่ติด ชอบซูเปอร์ฮีโร่']);
 }
 function chips(l){qEl.innerHTML=(l||[]).map(function(x){return '<button type="button" data-q="'+esc(x)+'">'+esc(x)+'</button>'}).join('')}
 function say(r,t,html){hist.push({r:r,t:t});var d=document.createElement('div');d.className='agx-m '+r;d.textContent=t;if(html){var w=document.createElement('div');w.innerHTML=html;d.appendChild(w)}log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
 function themeName(k){var t=themes().filter(function(x){return x[0]===k})[0];return t?t[1]:k}
 function planHtml(p){var lv=['ง่าย','กลาง','ยาก'][p.level];
-  return '<div class="agx-plan"><b>แผน Worksheet</b>'+
-   p.games.map(function(g,i){return '<div>'+(i+1)+'. '+esc(g.name)+' ('+esc(g.age)+') '+p.pages+' หน้า'+(g.why.length?' · ฝึก'+g.why.map(function(k){return SKN[k]}).join(', '):'')+'</div>'}).join('')+
-   '<div>ระดับ: '+lv+' · ธีมภาพ: '+esc(themeName(p.theme))+' · รวม '+(p.games.length*p.pages)+' หน้า</div>'+
+  return '<div class="agx-plan"><b>แผน '+p.games.length+' Worksheet (1 Worksheet = 1 เกม)</b>'+
+   p.games.map(function(g,i){return '<div class="agx-ws"><span>Worksheet '+(i+1)+': '+esc(g.name)+' ('+esc(g.age)+') '+p.pages+' หน้า'+(g.why.length?' · ฝึก'+g.why.map(function(k){return SKN[k]}).join(', '):'')+'</span><button type="button" data-apply="'+i+'">👀 ตัวอย่าง</button></div>'}).join('')+
+   '<div>ระดับ: '+lv+' · ธีมภาพ: '+esc(themeName(p.theme))+' · หน้าละ 1 เกม เต็มหน้า</div>'+
    (p.weak.length?'<div class="agx-w">ยังไม่มีเกมฝึก'+p.weak.map(function(k){return SKN[k]}).join(', ')+'ในโรงผลิต (อยู่ในแผนทำเกมใหม่) แนะนำหนังสือหรือของเล่นจากร้านเสริมแทน</div>':'')+
-   '<div class="agx-row"><button type="button" class="agx-go" data-apply="1">👀 สร้างตัวอย่างให้ตรวจ</button></div></div>'}
+   '<div class="agx-row"><button type="button" class="agx-go" data-apply="0">👀 ดูตัวอย่าง Worksheet 1</button><button type="button" class="agx-go agx-alt" data-report="1">📝 เขียนรายงานผู้ปกครอง</button></div></div>'}
 function toyHtml(list){if(!list.length)return '<div class="agx-plan">โหลดสินค้าจากร้านไม่ได้ ลองใหม่อีกครั้ง</div>';
   return '<div class="agx-plan"><b>ของจากร้านที่เหมาะ</b>'+list.map(function(x){return '<div>• '+esc(x.p.name_th||x.p.name)+' (อายุ '+x.f.a+'–'+x.f.b+' ปี) · เสริม'+x.why.map(function(k){return SKN[k]}).join(', ')+' <a href="'+HUB+'#p='+encodeURIComponent(x.p.sku)+'" target="_blank" rel="noopener">ดูสินค้า ›</a></div>'}).join('')+'</div>'}
-function apply(){var p=S.shown,h=H();if(!p||!h||!h.studio)return;
-  h.studio.apply({modes:p.games.map(function(g){return g.id}),level:p.level,theme:p.theme,pages:p.pages});
+function draftSku(g){var lv=['E','M','H'][S.shown.level];return ('AI-'+g.id.toUpperCase()+'-'+lv+(S.age!=null?S.age:'')+(S.req?'-'+S.req.split('.').pop():'')).slice(0,40)}
+function draftName(g){return ('Worksheet '+g.name+' '+(S.age!=null?S.age+' ขวบ ':'')+'ธีม'+themeName(S.shown.theme)).slice(0,80)}
+function apply(i){var p=S.shown,h=H();if(!p||!h||!h.studio)return;var g=p.games[Math.max(0,Math.min(p.games.length-1,+i||0))];
+  h.studio.apply({modes:[g.id],level:p.level,theme:p.theme,pages:p.pages,draft:{sku:draftSku(g),name:draftName(g)}});
+  var nx=p.games.indexOf(g)+1,more=nx<p.games.length?'<button type="button" class="agx-go agx-alt" data-apply="'+nx+'">ต่อไป: Worksheet '+(nx+1)+' ›</button>':'';
+  say('b','ตัวอย่าง Worksheet '+(p.games.indexOf(g)+1)+': '+g.name+' พร้อมแล้วค่ะ ทุกหน้าเป็นเกมเดียวกัน\nถ้าโอเค กด "📸 ส่งรูปตัวอย่างให้ครูตรวจ" ในโรงผลิต (ตั้งรหัส '+draftSku(g)+' ให้แล้ว) Worksheet จะขึ้นร้านหลังครูอนุมัติในแท็บ ตรวจก่อนขาย',more?'<div class="agx-row">'+more+'</div>':'');
   if(S.req)say('b','ตัวอย่างของคำขอ '+S.req+' พร้อมแล้วค่ะ ตรวจหน้าตัวอย่างด้านขวา แล้วตัดสินใจ','<div class="agx-row"><button type="button" class="agx-go agx-ok" data-decide="approved">✅ อนุมัติคำขอ</button><button type="button" class="agx-go" style="background:#fff;color:#b91c1c;border:1.5px solid #b91c1c" data-decide="rejected">✖ ปฏิเสธ</button></div>');
-  else say('b','ตัวอย่างพร้อมแล้วค่ะ ตรวจหน้าตัวอย่างด้านขวาได้เลย ถ้าโอเคกด "สร้างชุดใหม่" หรือพิมพ์ตามปกติ ถ้าอยากปรับ พิมพ์บอกได้ เช่น ยากขึ้น, 3 หน้า, เปลี่ยนเกม, ธีมอวกาศ');
-  chips(['ยากขึ้น','ง่ายลง','3 หน้า','เปลี่ยนเกม','เด็กคนใหม่']);
+  chips(['ยากขึ้น','ง่ายลง','6 หน้า','เปลี่ยนเกม','เขียนรายงาน','เด็กคนใหม่']);
   var pg=document.getElementById('pages');if(pg)setTimeout(function(){pg.scrollIntoView({behavior:'smooth',block:'start'})},80)}
 function ask(n){
   if(n==='out')return ['อยากให้ช่วยแบบไหนคะ สร้าง Worksheet ใหม่ แนะนำของเล่นจากร้าน หรือทั้งสองอย่าง',['สร้าง Worksheet ใหม่','แนะนำของเล่น','ทั้งสองอย่าง']];
@@ -170,6 +182,7 @@ function ask(n){
   return ['เด็กชอบอะไรคะ จะใช้เป็นภาพในเกมให้เด็กอยากทำ เช่น สัตว์ ไดโนเสาร์ ซูเปอร์ฮีโร่ อวกาศ รถ',['ซูเปอร์ฮีโร่','ไดโนเสาร์','อวกาศ','สัตว์','รถ','ขนม','ผลไม้']]}
 function send(q){q=String(q||'').trim().slice(0,400);if(!q||busy)return;say('u',q);inp.value='';chips([]);
   if(read(q)==='reset'){say('b','ได้เลยค่ะ เล่าเรื่องเด็กคนใหม่มาได้เลย');chips(['สร้าง Worksheet ใหม่','แนะนำของเล่น']);return}
+  if(/รายงาน/.test(q)&&(S.age!=null||S.skills.length)){report();return}
   if(S.shown&&/ยากขึ้น|ง่ายลง|หน้า|เปลี่ยนเกม|ธีม/.test(q)&&!need()){S.shown=plan();say('b','ปรับแผนแล้วค่ะ กดสร้างตัวอย่างอีกครั้งเพื่อดูหน้าจริง',planHtml(S.shown));chips(['ยากขึ้น','ง่ายลง','3 หน้า','เปลี่ยนเกม','เด็กคนใหม่']);return}
   var n=need();
   if(n){var a=ask(n);say('b',a[0]);chips(a[1]);return}
@@ -190,7 +203,48 @@ function send(q){q=String(q||'').trim().slice(0,400);if(!q||busy)return;say('u',
       fin(typeof j.reply==='string'&&j.reply?j.reply.slice(0,600):rule)}).catch(function(){fin(rule)})};
   if(S.out!=='ws')loadRecs(go);else go()}
 
-window.TSKAgent={mount:mount,state:function(){return S}};
+/* ---------- AI connection status ---------- */
+var aiOk=false;
+function ping(){var st=document.getElementById('agxSt'),uEl=document.getElementById('agxUrl');if(!st)return;var u=aiUrl();uEl.textContent=u?u.replace(/^https:\/\/script\.google\.com\/macros\/s\/(.{6}).*$/,'Apps Script …$1…'):'ยังไม่มี (ใส่ในหลังบ้านหลัก ตั้งค่าร้าน > ลิงก์ AI)';
+  if(!u||!akey()){aiOk=false;st.textContent='⚪ ยังไม่เชื่อม AI: ตอนนี้ใช้โหมดกฎ กดตรงนี้เพื่อใส่รหัส AI';return}
+  st.textContent='⏳ กำลังเช็กการเชื่อม AI…';
+  fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'llm',kind:'ping',provider:prov(),key:akey()})}).then(function(r){return r.json()})
+   .then(function(j){if(j&&j.ok){aiOk=true;st.textContent='🟢 เชื่อม AI แล้ว ('+(j.provider||'AI')+')'}else{aiOk=false;st.textContent=j&&j.error==='forbidden'?'🔴 รหัส AI ไม่ตรงกับ AGENT_KEY':'🔴 เชื่อม AI ไม่ได้: '+(j&&j.error||'ไม่ทราบสาเหตุ')+' (วาง llm-gateway.gs ฉบับใหม่แล้ว Deploy หรือยัง)'}})
+   .catch(function(e){aiOk=false;st.textContent='🔴 เชื่อม AI ไม่ได้: '+e.message})}
+
+/* ---------- parent report (AI writes, admin reads and edits before sending) ---------- */
+var REP=null;
+function repText(r){return r.title+'\n\n'+r.summary+'\n\nจุดเด่น\n'+r.strengths.map(function(x){return '• '+x}).join('\n')+'\n\nด้านที่ควรเสริม\n'+r.support.map(function(x){return '• '+x}).join('\n')+
+  '\n\nแผน 2 สัปดาห์\n'+r.plan.map(function(x){return '• '+x}).join('\n')+'\n\nเล่นที่บ้าน\n'+r.home.map(function(x){return '• '+x}).join('\n')+(r.items.length?'\n\nแนะนำจากร้าน\n'+r.items.map(function(x){return '• '+x}).join('\n'):'')+'\n\n'+r.note}
+function repHtml(r){var li=function(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'};
+  return '<div class="agx-plan agx-rep" contenteditable="true" spellcheck="false"><b>'+esc(r.title)+'</b><p>'+esc(r.summary)+'</p><b>จุดเด่น</b>'+li(r.strengths)+'<b>ด้านที่ควรเสริม</b>'+li(r.support)+'<b>แผน 2 สัปดาห์</b>'+li(r.plan)+'<b>เล่นที่บ้าน</b>'+li(r.home)+(r.items.length?'<b>แนะนำจากร้าน</b>'+li(r.items):'')+'<small>'+esc(r.note)+'</small></div>'+
+   '<div class="agx-row"><button type="button" class="agx-go" data-copy="1">📋 คัดลอกไปส่งในแชท</button><button type="button" class="agx-go agx-alt" data-print="1">🖨️ พิมพ์ / PDF</button></div><p class="agx-s">แก้ข้อความในกรอบได้ก่อนคัดลอก รายงานนี้ใช้รหัสผลเท่านั้น ไม่มีชื่อเด็ก</p>'}
+function repRules(p,t){var who='น้อง'+(S.age!=null?' ('+S.age+' ขวบ)':''),foc=S.skills.map(function(k){return SKN[k]});
+  return {title:'รายงานพัฒนาการและแผนเล่นของ'+who,
+   summary:who+(foc.length?' มีพื้นฐานหลายด้านกำลังดี และควรเสริม'+foc.join(' และ ')+' ผ่านการเล่นสั้นๆ ทุกวัน':' มีพัฒนาการตามวัยหลายด้าน ครูจัดชุดเกมแบบรอบด้านให้ฝึกต่อเนื่อง'),
+   strengths:SK.filter(function(k){return S.skills.indexOf(k)<0}).slice(0,3).map(function(k){return SKN[k]+' ทำได้ตามวัย ชมเมื่อน้องทำสำเร็จ'}),
+   support:(foc.length?foc:['สมาธิและการวางแผน']).map(function(x){return x+': ฝึกวันละ 10–15 นาที ค่อยๆ เพิ่มความยาก'}),
+   plan:p?p.games.map(function(g,i){return 'Worksheet '+(i+1)+' '+g.name+': วันละ 1–2 หน้า ทำกับผู้ใหญ่'}):['เลือก Worksheet 1 ชุด ทำวันละ 1–2 หน้า'],
+   home:['ให้น้องเล่าวิธีคิดของตัวเองหลังทำเสร็จ','ถ้าน้องเบื่อ พักแล้วกลับมาทำใหม่ ไม่บังคับ','ใช้ภาพธีม'+(p?themeName(p.theme):'ที่น้องชอบ')+'ชวนเล่นต่อนอกกระดาษ'],
+   items:(t||[]).slice(0,3).map(function(x){return (x.p.name_th||x.p.name)+' (เสริม'+x.why.map(function(k){return SKN[k]}).join(', ')+')'}),
+   note:'คำแนะนำนี้มาจากผลแบบประเมินและการเล่น ไม่ใช่การวินิจฉัย ถ้ากังวลเรื่องพัฒนาการ ปรึกษากุมารแพทย์ได้ค่ะ'}}
+function report(){if(busy)return;if(S.age==null&&!S.skills.length){say('b','เล่าเรื่องเด็กก่อนค่ะ หรือเปิดรหัสผล แล้วค่อยกดเขียนรายงาน');return}
+  busy=true;var w=say('b','AI กำลังเขียนรายงานผู้ปกครอง…');hist.pop();
+  loadRecs(function(){var p=S.shown||(S.out!=='toy'?plan():null),t=toys(),base=repRules(p,t);
+    var prompt='คุณคือครูลูกปัท ร้าน Tiny Step Kids เขียนรายงานถึงผู้ปกครอง ภาษาไทยอบอุ่น เข้าใจง่าย ห้ามวินิจฉัยโรค ห้ามใส่ชื่อเด็ก เรียกว่า "น้อง" ใช้เฉพาะข้อมูลที่ให้ ห้ามแต่งคะแนนหรือสินค้าเพิ่ม\n'+
+      'ข้อมูล: '+JSON.stringify({age:S.age,focus:S.skills.map(function(k){return SKN[k]}),likes:themeName(S.theme||'animals'),worksheets:p?p.games.map(function(g){return g.name}):[],shop:base.items})+
+      '\nตอบ JSON อย่างเดียว: {"title":"...","summary":"2-3 ประโยค","strengths":["..."],"support":["..."],"plan":["แผน 2 สัปดาห์ ข้อละ 1 บรรทัด"],"home":["เล่นที่บ้าน 3 ข้อ"]}';
+    var fin=function(r,ai){w.remove();REP=r;say('b',ai?'AI เขียนรายงานให้แล้วค่ะ ตรวจและแก้ก่อนส่งนะคะ':'เขียนรายงานจากแบบฟอร์มของครูให้แล้วค่ะ (ยังไม่ได้เชื่อม AI) ตรวจและแก้ก่อนส่งนะคะ',repHtml(r));busy=false};
+    llm(prompt).then(function(j){var a=function(x,d){return Array.isArray(x)&&x.length?x.map(function(v){return String(v).slice(0,200)}).slice(0,6):d};
+      fin({title:String(j.title||base.title).slice(0,120),summary:String(j.summary||base.summary).slice(0,600),strengths:a(j.strengths,base.strengths),support:a(j.support,base.support),plan:a(j.plan,base.plan),home:a(j.home,base.home),items:base.items,note:base.note},true)})
+     .catch(function(){fin(base,false)})})}
+function repNow(btn){var el=btn&&btn.closest('.agx-m')&&btn.closest('.agx-m').querySelector('.agx-rep');return el?el.innerText.trim():(REP?repText(REP):'')}
+function copyRep(btn){var t=repNow(btn);if(!t)return;var ok=function(){btn.textContent='✓ คัดลอกแล้ว'};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){window.prompt('คัดลอกข้อความนี้',t)});else window.prompt('คัดลอกข้อความนี้',t)}
+function printRep(){var el=[].slice.call(document.querySelectorAll('.agx-rep')).pop();if(!el)return;var wn=window.open('','_blank');if(!wn)return;
+  wn.document.write('<!doctype html><meta charset="utf-8"><title>รายงานผู้ปกครอง</title><style>body{font-family:"Noto Sans Thai Looped",Mitr,sans-serif;max-width:720px;margin:32px auto;line-height:1.6;color:#24323c}b{display:block;margin-top:14px;font-family:Mitr,sans-serif;font-size:17px}small{display:block;margin-top:18px;color:#666}</style>'+el.innerHTML+'<p style="margin-top:24px;color:#8b5cf6">Tiny Step Kids by ครูลูกปัท</p>');wn.document.close();wn.focus();setTimeout(function(){wn.print()},300)}
+
+window.TSKAgent={mount:mount,state:function(){return S},report:report};
 function start(){mount();
   /* back office (main site #admin) can hand a request over: #adm=create&ai=<text> */
   var m=location.hash.match(/[#&]ai=([^&]*)/);if(m&&box){var q='';try{q=decodeURIComponent(m[1]).slice(0,300)}catch(e){}
