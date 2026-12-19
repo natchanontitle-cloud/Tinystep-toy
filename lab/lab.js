@@ -605,6 +605,17 @@ function printBook() {
   const bk = bookHTML(w); if (!bk) return;
   let pr = document.getElementById('labPrintRoot'); if (!pr) { pr = document.createElement('div'); pr.id = 'labPrintRoot'; document.body.appendChild(pr); }
   pr.innerHTML = `<div class="wbbook print">${bk.html}</div>`;
+  const P = window.tskPDF;
+  if (P && P.inApp()) { /* in-app browsers ignore window.print(): make a PDF file from the same pages */
+    pr.style.cssText = 'display:block;position:fixed;left:-10000px;top:0;width:210mm;pointer-events:none';
+    const m = document.getElementById('wbMsg'), pages = [...pr.querySelectorAll('.wbpage')];
+    try { record({ kind: 'book', id: bk.code, lv: w.lv, score: w.n, max: w.n, stars: 0 }); } catch (e) { }
+    P.pagesToPDF(pages, 'TinyStepKids-' + bk.code, (i, n) => { if (m) m.textContent = 'PDF ' + i + '/' + n + '…'; })
+      .then(r => { if (m) m.innerHTML = (r === 'cancel' ? '' : '✅ PDF') + P.chromeLink(); })
+      .catch(() => { if (m) m.innerHTML = '⚠️ PDF' + P.chromeLink(); })
+      .finally(() => { pr.style.cssText = ''; pr.innerHTML = ''; });
+    return;
+  }
   document.body.classList.add('lab-print');
   const done = () => { document.body.classList.remove('lab-print'); window.removeEventListener('afterprint', done); };
   window.addEventListener('afterprint', done);
