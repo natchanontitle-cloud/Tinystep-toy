@@ -1678,6 +1678,8 @@ $('#rec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 {const q=(location.hash+'&'+location.search).match(/innr=([^&#]+)/);if(q)applyTemper(decodeURIComponent(q[1]),true);
  const d=(location.hash+'&'+location.search).match(/dev=([^&#]+)/);if(d)applyDev(decodeURIComponent(d[1]),true);
  /* same-origin handoff: when all apps live on the same site, results arrive without copy-paste */
+ /* a result handed over from INNR16 or the assessment is for a parent: always open the parent view, even on a device remembered as admin */
+ if(q||d){adm.view='demo';saveAdm();setTimeout(()=>{try{applyView();scrollTo(0,0)}catch(e){}},0)}
  readHub()}
 function readHub(){try{const h=JSON.parse(localStorage.getItem('tsk-hub')||'{}'),seen=adm.hubSeen||0;let n=seen;
   if(h.temper&&h.temper.at>seen){applyTemper(h.temper.code,true);n=Math.max(n,h.temper.at)}
