@@ -153,7 +153,7 @@ function mount(){
   var k=box.querySelector('#agxKey'),p=box.querySelector('#agxProv');k.value=akey();p.value=prov();
   k.onchange=function(){try{sessionStorage.setItem('tsk-agent-key',k.value.trim())}catch(e){}ping()};p.onchange=function(){try{sessionStorage.setItem('tsk-agent-prov',p.value)}catch(e){}ping()};
   box.querySelector('#agxPing').onclick=ping;setTimeout(ping,1500);
-  say('b','สวัสดีค่ะ วันนี้อยากให้ช่วยเรื่องไหนคะ สร้าง Worksheet ใหม่ให้เด็ก หรือแนะนำของเล่นจากร้าน');chips(['สร้าง Worksheet ใหม่','แนะนำของเล่น','ทั้งสองอย่าง','ตัวอย่าง: 5 ขวบ นั่งไม่ติด ชอบซูเปอร์ฮีโร่']);
+  say('b','สวัสดีค่ะ วันนี้อยากให้ช่วยเรื่องไหนคะ สร้าง Worksheet ใหม่ให้เด็ก หรือแนะนำของเล่นจากร้าน');chips(['สร้าง Worksheet ใหม่','แนะนำของเล่น','ทั้งสองอย่าง','สร้างเกมแบบใหม่','ตัวอย่าง: 5 ขวบ นั่งไม่ติด ชอบซูเปอร์ฮีโร่']);
 }
 function chips(l){qEl.innerHTML=(l||[]).map(function(x){return '<button type="button" data-q="'+esc(x)+'">'+esc(x)+'</button>'}).join('')}
 function say(r,t,html){hist.push({r:r,t:t});var d=document.createElement('div');d.className='agx-m '+r;d.textContent=t;if(html){var w=document.createElement('div');w.innerHTML=html;d.appendChild(w)}log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
@@ -181,6 +181,8 @@ function ask(n){
   if(n==='goal')return ['อยากให้เด็กเก่งขึ้นด้านไหนคะ หรือเล่าว่าตอนนี้เด็กติดเรื่องอะไร',['สมาธิ','คณิตและตรรกะ','กล้ามเนื้อมือ','ความคิดสร้างสรรค์','อารมณ์และเพื่อน','ภาษา','รอบด้าน']];
   return ['เด็กชอบอะไรคะ จะใช้เป็นภาพในเกมให้เด็กอยากทำ เช่น สัตว์ ไดโนเสาร์ ซูเปอร์ฮีโร่ อวกาศ รถ',['ซูเปอร์ฮีโร่','ไดโนเสาร์','อวกาศ','สัตว์','รถ','ขนม','ผลไม้']]}
 function send(q){q=String(q||'').trim().slice(0,400);if(!q||busy)return;say('u',q);inp.value='';chips([]);
+  /* a new kind of game (not a new Worksheet from existing games) -> the AI game maker in the Game library tab */
+  if(window.TSKGM&&/(สร้าง|เพิ่ม|ทำ|ออกแบบ)\s*เกม\s*(แบบ|รูปแบบ)?\s*ใหม่|เกมแบบใหม่|รูปแบบเกมใหม่|new (kind of )?game/i.test(q)){say('b','ได้ค่ะ เปิด "ให้ AI สร้างเกมแบบใหม่" ในคลังเกมให้แล้ว แนบรูป Worksheet ตัวอย่าง หรือเล่าว่าเกมเล่นยังไงได้เลย เกมใหม่จะเป็นร่างจนกว่าเจ้าของร้านอนุมัติ');window.TSKGM.open(q);return}
   if(read(q)==='reset'){say('b','ได้เลยค่ะ เล่าเรื่องเด็กคนใหม่มาได้เลย');chips(['สร้าง Worksheet ใหม่','แนะนำของเล่น']);return}
   if(/รายงาน/.test(q)&&(S.age!=null||S.skills.length)){report();return}
   if(S.shown&&/ยากขึ้น|ง่ายลง|หน้า|เปลี่ยนเกม|ธีม/.test(q)&&!need()){S.shown=plan();say('b','ปรับแผนแล้วค่ะ กดสร้างตัวอย่างอีกครั้งเพื่อดูหน้าจริง',planHtml(S.shown));chips(['ยากขึ้น','ง่ายลง','3 หน้า','เปลี่ยนเกม','เด็กคนใหม่']);return}
