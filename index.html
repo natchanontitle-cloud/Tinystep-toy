@@ -29,6 +29,7 @@ h1,h2,h3{font-family:Mitr,"Noto Sans Thai Looped",sans-serif;line-height:1.15;ma
 @media(min-width:861px){.panel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
 .panel h2{font-size:18px}
 .modes{display:grid;gap:8px}
+.mfilt{display:grid;gap:6px;margin-bottom:8px}.mfilt .mg,.mfilt .ma{display:flex;flex-wrap:wrap;gap:6px}.mfilt button{border:1.5px solid #e2d8fb;background:#fff;border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}.mfilt button[aria-pressed=true]{background:#8b5cf6;border-color:#8b5cf6;color:#fff}.mfilt button small{opacity:.75;margin-left:3px}.mfilt input{border:1.5px solid #e2d8fb;border-radius:12px;padding:7px 10px;font:inherit;font-size:14px}.mgh{font-size:13px;font-weight:700;color:#6b5aa8;margin:6px 2px 0}
 .mode{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:6px 10px 6px 6px;cursor:pointer;position:relative}
 .mode input{position:absolute;opacity:0}
 .mode:has(input:checked){border-color:var(--mc);background:color-mix(in srgb,var(--mc) 10%,transparent)}
@@ -451,7 +452,7 @@ body.mobile .tabs.adm{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}body
       </div>
       <details class="adv" id="advBox"><summary data-i="stAdv"></summary>
       <div class="skubox" id="skubox"><h2 data-i="skuH"></h2><select id="skusel" aria-label="SKU"></select><p class="note" id="skuinfo"></p><button class="mini" id="skusave" type="button" data-i="skuSave"></button><details id="skucov"><summary id="skucovS"></summary><div id="skucovL"></div></details></div>
-      <h2 data-i="h1"></h2><div class="modes" id="modes"></div>
+      <h2 data-i="h1"></h2><div class="mfilt" id="mfilt"></div><div class="modes" id="modes"></div>
       <h2 data-i="h2"></h2><div class="seg" id="count"></div>
       <h2 data-i="h3"></h2><div class="chips" id="themes"></div>
       <h2 data-i="h4"></h2><div class="seg" id="level"></div>
@@ -1035,8 +1036,27 @@ const SEGS=[];
 const seg=(el,opts,get,set)=>{const draw=()=>{const o=typeof opts==='function'?opts():opts;el.innerHTML=o.map(([v,tx])=>`<button type="button" data-v="${v}" aria-pressed="${String(get())===String(v)}">${tx}</button>`).join('')};draw();SEGS.push(draw);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);draw();save();saveAdm();render()})};
 const planOf=id=>{const p=(st.plan||{})[id]||{};return {n:Math.max(1,Math.min(50,+p.n||st.count)),l:p.l==null?st.level:+p.l}};
 const pagesPer=()=>MODES.filter(m=>st.modes.has(m.id)).reduce((a,m)=>a+planOf(m.id).n,0);
+/* game groups: 3 skill groups + age filter + search (Nat 2026-12-20) */
+const MGRP=[['logic','🧩','ตรรกะและมิติสัมพันธ์','Logic & space'],['math','🔢','ตัวเลขและคณิต','Numbers & math'],['motor','✏️','มือ-ตาและสมาธิ','Hand-eye & focus']];
+const MGID={ferris:'logic',arrows:'logic',paths:'logic',pattern:'logic',sudoku:'logic',counting:'math',money:'math',fraction:'math',chart:'math',clock:'math',balance:'math',dots:'motor',coloring:'motor'};
+const mGrp=m=>m.grp||MGID[m.id]||(m.spec&&m.spec.grp)||({chain:'math',optable:'math',ring:'logic',oddone:'logic'}[m.spec&&m.spec.tpl])||'logic';
+const MAGES=[['all','ทุกอายุ','All ages'],['3-5','3–5 ปี','3–5 yrs',3,5],['5-7','5–7 ปี','5–7 yrs',5,7],['7-99','7 ปีขึ้นไป','7+ yrs',7,99]];
+const mAgeR=m=>{const n=String(m.age||'').match(/\d+/g);return n?[+n[0],+(n[1]||n[0])]:[0,99]};
+const mPass=m=>{const g=st.mg||'all',a=MAGES.find(x=>x[0]===(st.ma||'all')),q=(st.mq||'').trim().toLowerCase();
+  if(g!=='all'&&mGrp(m)!==g)return false;
+  if(a&&a[3]!=null){const[lo,hi]=mAgeR(m);if(hi<a[3]||lo>=a[4])return false}
+  return !q||(mName(m)+' '+mDesc(m)+' '+m.name).toLowerCase().includes(q)};
+function drawMFilt(){const el=$('#mfilt');if(!el)return;const g=st.mg||'all',a=st.ma||'all',cnt=id=>MODES.filter(m=>id==='all'||mGrp(m)===id).length;
+  const focus=document.activeElement&&document.activeElement.id==='mq';
+  el.innerHTML=`<div class="mg">${[['all','🎮','ทุกเกม','All games'],...MGRP].map(([id,ic,th,e])=>`<button type="button" data-mg="${id}" aria-pressed="${g===id}">${ic} ${en()?e:th}<small>${cnt(id)}</small></button>`).join('')}</div><div class="ma">${MAGES.map(([id,th,e])=>`<button type="button" data-ma="${id}" aria-pressed="${a===id}">${en()?e:th}</button>`).join('')}</div><input type="search" id="mq" placeholder="${en()?'Search games':'ค้นหาเกม เช่น นาฬิกา เงิน'}" value="${esc(st.mq||'')}">`;
+  if(focus){const i=$('#mq');i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+$('#mfilt')&&$('#mfilt').addEventListener('click',e=>{const b=e.target.closest('[data-mg],[data-ma]');if(!b)return;if(b.dataset.mg)st.mg=b.dataset.mg;else st.ma=b.dataset.ma;drawModes()});
+$('#mfilt')&&$('#mfilt').addEventListener('input',e=>{if(e.target.id!=='mq')return;st.mq=e.target.value;drawModes()});
 function drawModes(){
-  $('#modes').innerHTML=MODES.map(m=>{const on=st.modes.has(m.id),pl=planOf(m.id);return `<div class="mwrap${on?' on':''}"><label class="mode" data-id="${m.id}" style="--mc:${m.mc}">${radar(m.sk,{mini:1,col:m.mc})}<input type="checkbox" value="${m.id}"${on?' checked':''}><span><b>${mName(m)}${m.isNew?`<span class="tag">${ti('isnew')}</span>`:''}${m.custom&&m.status!=='ok'?`<span class="tag">${ti(m.status==='test'?'stTest':'stDraft')}</span>`:''}</b><small>${mDesc(m)} · ${m.age.replace('ปี',en()?'yrs':'ปี')}</small></span></label>${on?`<div class="mplan" style="--mc:${m.mc}"><span>${ti('plLv')}</span>${[...Array(m.lv||3).keys()].map(v=>`<button type="button" data-pl="${m.id}" data-plv="${v}" aria-pressed="${pl.l===v}">${ti('lv'+v)}</button>`).join('')}<label>${ti('plN')} <input type="number" min="1" max="50" inputmode="numeric" data-pn="${m.id}" value="${pl.n}"></label></div>`:''}</div>`}).join('')+`<p class="note">${ti('plSum',{n:pagesPer()})+((st.batch||1)>1?' · '+ti('stSum',{s:st.sku||'—',b:st.batch,p:pagesPer(),t:st.batch*pagesPer()}):'')}</p>`;
+  drawMFilt();
+  const mCard=m=>{const on=st.modes.has(m.id),pl=planOf(m.id);return `<div class="mwrap${on?' on':''}"><label class="mode" data-id="${m.id}" style="--mc:${m.mc}">${radar(m.sk,{mini:1,col:m.mc})}<input type="checkbox" value="${m.id}"${on?' checked':''}><span><b>${mName(m)}${m.isNew?`<span class="tag">${ti('isnew')}</span>`:''}${m.custom&&m.status!=='ok'?`<span class="tag">${ti(m.status==='test'?'stTest':'stDraft')}</span>`:''}</b><small>${mDesc(m)} · ${m.age.replace('ปี',en()?'yrs':'ปี')}</small></span></label>${on?`<div class="mplan" style="--mc:${m.mc}"><span>${ti('plLv')}</span>${[...Array(m.lv||3).keys()].map(v=>`<button type="button" data-pl="${m.id}" data-plv="${v}" aria-pressed="${pl.l===v}">${ti('lv'+v)}</button>`).join('')}<label>${ti('plN')} <input type="number" min="1" max="50" inputmode="numeric" data-pn="${m.id}" value="${pl.n}"></label></div>`:''}</div>`};
+  const shown=MODES.filter(mPass),grpH=(st.mg||'all')==='all'&&!(st.mq||'').trim();
+  $('#modes').innerHTML=(grpH?MGRP.map(([id,ic,th,e])=>{const ms=shown.filter(m=>mGrp(m)===id);return ms.length?`<div class="mgh">${ic} ${en()?e:th}</div>`+ms.map(mCard).join(''):''}).join(''):shown.map(mCard).join(''))+(shown.length?'':`<p class="note">${en()?'No game matches':'ไม่พบเกมที่ตรงกับตัวกรอง'}</p>`)+`<p class="note">${ti('plSum',{n:pagesPer()})+((st.batch||1)>1?' · '+ti('stSum',{s:st.sku||'—',b:st.batch,p:pagesPer(),t:st.batch*pagesPer()}):'')}</p>`;
 }
 $('#modes').addEventListener('change',e=>{adm.preview=null;const i=e.target;
   if(i.dataset.pn){st.plan=st.plan||{};const v=Math.max(1,Math.min(50,Math.round(+i.value)||1));st.plan[i.dataset.pn]={...planOf(i.dataset.pn),n:v};st.alt={};save();drawModes();drawStudio();render();return}
