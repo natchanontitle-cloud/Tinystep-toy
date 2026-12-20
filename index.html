@@ -695,12 +695,15 @@ function paths(r,items,l){
     s+=road?`<polyline points="${ps}" fill="none" stroke="#6b4b33" stroke-width="6.4" stroke-linejoin="round"/><polyline points="${ps}" fill="none" stroke="#b9875c" stroke-width="5" stroke-linejoin="round"/>`
            :`<polyline points="${ps}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${f1(pts.at(-1)[0])}" cy="${f1(pts.at(-1)[1])}" r="2.4" fill="${col}"/>`;
     const st=pts[0],sx=p%2?st[0]+7:st[0]-7,en=pts.at(-1),bx=p%2?en[0]-15:en[0]+4,by=Math.min(25,Math.max(1,en[1]-5.5));
-    const dseg=(x,y)=>{let m=1e9;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,d]=pts[i],vx=c-a,vy=d-b,L=vx*vx+vy*vy||1,t=Math.max(0,Math.min(1,((x-a)*vx+(y-b)*vy)/L));m=Math.min(m,Math.hypot(x-a-t*vx,y-b-t*vy))}return m};
-    const placed=[[sx,st[1],8],[bx+5.5,by+5.5,9]];
-    [.22,.5,.78].forEach((f,k)=>{const q=at(f+(r()-.5)*.06);let best=null,bs=-1e9;
-      for(const dd of [6.5,8,9.5,11])for(const sg of [1,-1]){const x=Math.min(95,Math.max(5,q.x-q.dy*dd*sg)),y=Math.min(32,Math.max(4,q.y+q.dx*dd*sg));
-        const sc=Math.min(dseg(x,y)-6,...placed.map(([px,py,rr])=>Math.hypot(px-x,py-y)-rr))-dd*.05;if(sc>bs){bs=sc;best=[x,y]}}
-      placed.push([best[0],best[1],7]);s+=`<text x="${f1(best[0])}" y="${f1(best[1])}" font-size="6" text-anchor="middle" dominant-baseline="middle" class="em">${seqs[p][k][0]}</text>`});
+    // stops sit ON the path, in order along it, away from corners, the start and the answer box
+    const placed=[[sx,st[1],9],[bx+5.5,by+5.5,10]],nearV=(x,y)=>Math.min(...pts.slice(1,-1).map(([a,b])=>Math.hypot(a-x,b-y)));
+    let fs=null,bsc=-1e9;
+    for(let t=0;t<60;t++){const f=[.14+r()*.16,.4+r()*.2,.7+r()*.16],q=f.map(v=>at(v));
+      let sc=Math.min(...q.map(o=>nearV(o.x,o.y)-3.5));
+      for(let i=0;i<3;i++){for(let j=i+1;j<3;j++)sc=Math.min(sc,Math.hypot(q[i].x-q[j].x,q[i].y-q[j].y)-10);for(const[px,py,rr] of placed)sc=Math.min(sc,Math.hypot(q[i].x-px,q[i].y-py)-rr)}
+      if(sc>bsc){bsc=sc;fs=q}if(sc>=0)break}
+    const ring=road?'#6b4b33':col;
+    fs.forEach((q,k)=>{s+=`<circle cx="${f1(q.x)}" cy="${f1(q.y)}" r="4.3" fill="#fff" stroke="${ring}" stroke-width=".7"/><text x="${f1(q.x)}" y="${f1(q.y)}" font-size="6" text-anchor="middle" dominant-baseline="middle" class="em">${seqs[p][k][0]}</text>`});
     s+=`<text x="${f1(sx)}" y="${f1(st[1])}" font-size="8" text-anchor="middle" dominant-baseline="middle" class="em">${chars[p][0]}</text>`;
     s+=`<rect x="${f1(bx)}" y="${f1(Math.min(25,Math.max(1,en[1]-5.5)))}" width="11" height="11" fill="#fff" stroke="#d0548f" stroke-width=".6"/><text class="sol" x="${f1(bx+5.5)}" y="${f1(Math.min(25,Math.max(1,en[1]-5.5))+6)}" font-size="6" text-anchor="middle" dominant-baseline="middle" fill="#d62f2f" font-weight="700">${ansOf(p)}</text></svg>`;
     return s;
@@ -744,8 +747,10 @@ function balance(r,items,l){
 function pattern(r,items,l){
   const U=[['AB','AAB','ABB'],['AB','AAB','ABC','AABB','ABB'],['ABC','AABB','ABCD','ABBC','AABC']][l];
   const it=pad(items,8);let h='';
+  const seenP=new Set();
   for(let row=0;row<6;row++){
-    const u=pick(r,U),letters=[...new Set(u)],its=sample(r,it,letters.length+1),map={};letters.forEach((c,i)=>map[c]=its[i]);
+    let u,letters,its;for(let t=0;t<8;t++){u=pick(r,U);letters=[...new Set(u)];its=sample(r,it,letters.length+1);if(!seenP.has(u+its.slice(0,letters.length).map(x=>x[0]).join('')))break}
+    seenP.add(u+its.slice(0,letters.length).map(x=>x[0]).join(''));const map={};letters.forEach((c,i)=>map[c]=its[i]);
     const total=Math.min(7,u.length*2+ri(r,1,Math.max(1,u.length-1)));
     const seq=[...Array(total+1).keys()].map(i=>map[u[i%u.length]]);
     const qi=l===2&&r()<.5?ri(r,u.length,total-1):total,ans=seq[qi];
@@ -824,7 +829,8 @@ function fracSVG(kind,n,k,show){
 const fr=(k,n)=>`<span class="frc"><i>${k}</i><i>${n}</i></span>`;
 function fraction(r,items,l){
   const ns=[[2,3,4],[2,3,4,5,6,8],[2,3,4,5,6,8]][l],it=pad(items,6),rows=[];
-  for(let i=0;i<5;i++){const n=pick(r,ns),k=ri(r,1,n-1),kind=pick(r,['pie','bar']);
+  const seenF=new Set();
+  for(let i=0;i<5;i++){let n=pick(r,ns),k=ri(r,1,n-1);for(let t=0;t<8&&seenF.has(k+'/'+n);t++){n=pick(r,ns);k=ri(r,1,n-1)}seenF.add(k+'/'+n);const kind=pick(r,['pie','bar']);
     if(l===2&&i>=2){const n2=pick(r,ns),k2=ri(r,1,n2-1),s=Math.sign(k/n-k2/n2);
       rows.push(`<div class="frow">${fracSVG(kind,n,k,1)}${fr(k,n)}<div class="box frbox"><span class="sol">${s>0?'>':s<0?'<':'='}</span></div>${fr(k2,n2)}${fracSVG(kind,n2,k2,1)}</div>`);continue}
     if(l>=1&&i===1){rows.push(`<div class="frow">${en()?'Colour':'ระบายสีให้ได้'} ${fr(k,n)}${fracSVG(kind,n,k,0)}</div>`);continue}
