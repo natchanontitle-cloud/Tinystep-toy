@@ -45,12 +45,12 @@ TPL.ring={
 /* chain: a winding path of boxes; start number, then +/- steps; fill each empty box with the running result */
 TPL.chain={
  th:'ทางเดินบวกลบเลข',en:'Number path',
- about:'a winding path of boxes; the first box has the start number, then boxes alternate an operation like +3 / -2 and an empty box for the running result; pictures decorate the free space',
+ about:'a winding path of boxes; the first box has the start number, then boxes alternate an operation like +3 / -2 and an empty box for the running result',
  params:'steps 3-10 (operations in one path), lo 0-50 & hi 5-100 (all results stay between), smax 1-20 (biggest number in a step), ops any of "+","-","x" (x = times 2 or 3 only), n 1|2|4 (paths per page)',
  def:[{steps:4,lo:0,hi:10,smax:3,ops:['+','-'],n:2},{steps:6,lo:0,hi:20,smax:6,ops:['+','-'],n:2},{steps:8,lo:0,hi:50,smax:10,ops:['+','-','x'],n:2}],
  clean:function(p){var lo=clamp(p.lo,0,50,0),hi=clamp(p.hi,lo+5,200,Math.max(lo+10,20)),ops=(Array.isArray(p.ops)?p.ops:['+','-']).map(function(o){return o==='×'||o==='*'?'x':String(o)}).filter(function(o,i,a){return ['+','-','x'].indexOf(o)>=0&&a.indexOf(o)===i});
   var n=[1,2,4].indexOf(+p.n)>=0?+p.n:2;return {steps:clamp(p.steps,3,n===4?7:10,6),lo:lo,hi:hi,smax:clamp(p.smax,1,20,5),ops:ops.length?ops:['+','-'],n:n}},
- render:function(p,c){var r=c.r,W=p.n===4?5:6,H=p.n===1?9:p.n===4?6:8,len=2*p.steps+1,html=[];
+ render:function(p,c){var r=c.r,W=p.n===4?5:p.n===2?8:6,H=p.n===1?9:p.n===4?6:5,len=2*p.steps+1,html=[];
   for(var q=0;q<p.n;q++){
    var path=null;for(var t=0;t<300&&!path;t++)path=walk(r,c,W,H,len);
    if(!path){path=[];for(var i=0;i<len;i++){var y=Math.floor(i/W);path.push([y%2?W-1-i%W:i%W,y])}}
@@ -62,11 +62,8 @@ TPL.chain={
    /* crop the grid to the path, then make the boxes as big as the space allows */
    var x0=Math.min.apply(null,path.map(function(v){return v[0]})),y0=Math.min.apply(null,path.map(function(v){return v[1]}));
    path=path.map(function(v){return [v[0]-x0,v[1]-y0]});var gw=Math.max.apply(null,path.map(function(v){return v[0]}))+1,gh=Math.max.apply(null,path.map(function(v){return v[1]}))+1;
-   var room=p.n===1?[80,100]:p.n===2?[38,96]:[38,46],sz=Math.min(room[0]/gw,room[1]/gh,p.n===1?11:8.5).toFixed(2);
-   var used={};path.forEach(function(x){used[x[0]+','+x[1]]=1});
-   var free=[];for(var y=0;y<gh;y++)for(var x=0;x<gw;x++)if(!used[x+','+y]&&!near(used,x,y))free.push([x,y]);
-   var deco=c.sample(r,free,Math.min(3,free.length)).map(function(f,i){return '<span class="em gk-dc" style="grid-column:'+(f[0]+1)+';grid-row:'+(f[1]+1)+'">'+c.items[(q*3+i)%c.items.length][0]+'</span>'}).join('');
-   html.push('<div class="gk-cw"><div class="gk-cg" style="--w:'+gw+';--h:'+gh+';--s:'+sz+'cqw;font-size:'+(sz*.5).toFixed(2)+'cqw">'+path.map(function(xy,i){var e=cells[i];return '<div class="gk-cc'+(e.op?' op':'')+(e.g?' st':'')+'" style="grid-column:'+(xy[0]+1)+';grid-row:'+(xy[1]+1)+'">'+(e.op||e.g?e.t:'<span class="sol">'+e.t+'</span>')+'</div>'}).join('')+deco+'</div></div>')}
+   var room=p.n===1?[80,100]:p.n===2?[80,44]:[38,46],sz=Math.min(room[0]/gw,room[1]/gh,p.n===4?8.5:11).toFixed(2);
+   html.push('<div class="gk-cw"><div class="gk-cg" style="--w:'+gw+';--h:'+gh+';--s:'+sz+'cqw;font-size:'+(sz*.5).toFixed(2)+'cqw">'+path.map(function(xy,i){var e=cells[i];return '<div class="gk-cc'+(e.op?' op':'')+(e.g?' st':'')+'" style="grid-column:'+(xy[0]+1)+';grid-row:'+(xy[1]+1)+'">'+(e.op||e.g?e.t:'<span class="sol">'+e.t+'</span>')+'</div>'}).join('')+'</div></div>')}
   return '<div class="gk-cs gk-n'+p.n+'">'+html.join('')+'</div>'}};
 function near(used,x,y){return used[(x+1)+','+y]||used[(x-1)+','+y]||used[x+','+(y+1)]||used[x+','+(y-1)]}
 /* random path that never touches itself (only the previous box may be next to a box) */
@@ -114,7 +111,7 @@ var CSS='.gk-key{border-collapse:collapse;margin:0 auto 1.5cqw;font-family:inher
  '.gk-rg{display:grid;grid-template-columns:1fr 1fr;gap:1.5cqw 3cqw;flex:1;align-content:space-evenly}.gk-rg.gk-c3{gap:1cqw 3cqw}.gk-rq{display:flex;flex-direction:column;align-items:center;gap:1cqw}'+
  '.gk-ring{position:relative;width:30cqw;aspect-ratio:1}.gk-c3 .gk-ring{width:23cqw}.gk-rs{position:absolute;inset:0;width:100%;height:100%}.gk-rp{position:absolute;transform:translate(-50%,-50%);font-size:5.2cqw;line-height:1}.gk-c3 .gk-rp{font-size:4cqw}.gk-rp img{width:6.5cqw;height:6.5cqw}.gk-c3 .gk-rp img{width:5cqw;height:5cqw}'+
  '.gk-row{display:flex;align-items:center;flex-wrap:nowrap}.gk-b{width:5.6cqw;height:5.6cqw;border:.3cqw solid #3a2b22;display:grid;place-items:center;font-size:3.6cqw}.gk-c3 .gk-b,.gk-wide .gk-b{width:3.9cqw;height:3.9cqw;font-size:2.8cqw}.gk-ar{width:2.2cqw;height:2.2cqw;flex:none}'+
- '.gk-cs{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;flex:1}.gk-cs.gk-n1{grid-template-columns:1fr}.gk-cw{border:.5cqw solid var(--mc);border-radius:1.5cqw;padding:2cqw;display:grid;place-items:center}'+
+ '.gk-cs{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;flex:1}.gk-cs.gk-n1,.gk-cs.gk-n2{grid-template-columns:1fr}.gk-cw{border:.5cqw solid var(--mc);border-radius:1.5cqw;padding:2cqw;display:grid;place-items:center}'+
  '.gk-cg{display:grid;grid-template-columns:repeat(var(--w),var(--s));grid-template-rows:repeat(var(--h),var(--s))}'+
  '.gk-cc{border:.25cqw solid #3a2b22;margin:-.125cqw;display:grid;place-items:center;color:var(--mc);background:#fff}.gk-cc.st{font-weight:600}.gk-dc{display:grid;place-items:center;font-size:1.5em}.gk-dc img{width:85%;height:85%;object-fit:contain}'+
  '.gk-os{display:grid;gap:3cqw;flex:1;align-content:space-evenly;justify-items:center}.gk-ot{border-collapse:collapse;font-size:4cqw}.gk-ot th,.gk-ot td{border:.3cqw solid #3a2b22;width:9cqw;height:8cqw;text-align:center}.gk-ot th{background:#f3f7fb;color:var(--mc)}.gk-ot th.cr{font-size:3.4cqw}.gk-ot th.cr .em{display:block;font-size:4cqw}.gk-ot th.cr img{width:5cqw;height:5cqw;display:block;margin:auto}'+
