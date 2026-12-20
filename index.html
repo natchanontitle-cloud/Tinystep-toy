@@ -116,6 +116,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .opt:last-child{border-bottom:0}
 .opt b{position:absolute;left:1.3cqw;top:.8cqw;font-size:2.9cqw;color:#555;font-family:"Noto Sans Thai Looped",sans-serif}
 .dn{font-size:2.6cqw;color:var(--mc)}
+.opts.oh{width:27cqw}.oh .opt{font-size:3.6cqw;padding-top:3cqw}.ohr{display:flex;align-items:center;gap:.3cqw}.oh .dn{font-size:3cqw;font-weight:700}
 /* balance */
 .bp{display:flex;flex-direction:column;gap:1cqw;flex:1}
 .bp+.bp{border-top:.3cqw dashed #cfd6da;padding-top:2cqw}
@@ -677,39 +678,45 @@ function dots(r,items,l){
   return h+'</div>';
 }
 
-const PC=['#f08fa6','#c2569c','#ef7b5b','#8cbf4a'];
+const PC=['#f08fa6','#c2569c','#ef7b5b','#8cbf4a','#3d9bd6','#9b5de5'];
+// level -> bands per page, stops per path, turns per path, shared pool size (0 = every stop different), viewBox height
+const PCFG=[{nb:4,ns:3,t:[2,3],pool:0,H:36},{nb:4,ns:3,t:[2,3],pool:0,H:36},{nb:4,ns:3,t:[2,3],pool:6,H:36},{nb:5,ns:4,t:[4,5],pool:7,H:31},{nb:6,ns:4,t:[5,6],pool:7,H:26}];
 function paths(r,items,l){
-  const road=r()<.5,chars=sample(r,CHARS,4),it=pad(items,12);
+  const cf=PCFG[Math.max(0,Math.min(4,l))],NB=cf.nb,NS=cf.ns,H=cf.H;
+  const road=l>=3||r()<.5,it=pad(items,Math.max(12,cf.pool));
   let seqs=[];
-  if(l<2){const pool=sample(r,it,12);seqs=[0,1,2,3].map(p=>pool.slice(p*3,p*3+3))}
-  else{const pool=sample(r,it,6),keys=new Set();while(seqs.length<4){const s=sample(r,pool,3),k=s.map(x=>x[0]).join('');if(!keys.has(k)){keys.add(k);seqs.push(s)}}}
-  const order=shuf(r,[0,1,2,3]),L='ABCD',ansOf=p=>L[order.indexOf(p)];
+  if(!cf.pool){const pool=sample(r,it,NB*NS);seqs=[...Array(NB).keys()].map(p=>pool.slice(p*NS,p*NS+NS))}
+  else{const pool=sample(r,it,cf.pool),keys=new Set();let g=0;while(seqs.length<NB&&g++<500){const s=sample(r,pool,NS),k=s.map(x=>x[0]).join('');if(!keys.has(k)){keys.add(k);seqs.push(s)}}}
+  const usedI=new Set(seqs.flat().map(x=>x[0])),chars=sample(r,CHARS.filter(c=>!usedI.has(c[0])),NB);
+  const order=shuf(r,[...Array(NB).keys()]),L='ABCDEF',ansOf=p=>L[order.indexOf(p)];
+  const y0=6,y1=H-6,gap=Math.min(9,(y1-y0)*.4);
   const band=p=>{
-    let x=14,y=ri(r,7,29);let pts=[[x,y]];const turns=ri(r,2,3);
-    for(let t=0;t<turns;t++){x=Math.min(80,x+ri(r,14,22));pts.push([x,y]);let ny;do{ny=ri(r,6,30)}while(Math.abs(ny-y)<9);y=ny;pts.push([x,y])}
+    const turns=ri(r,cf.t[0],cf.t[1]),step=70/(turns+1);
+    let x=14,y=ri(r,y0+1,y1-1);let pts=[[x,y]];
+    for(let t=0;t<turns;t++){x=Math.min(80,x+(turns>3?step*(.85+r()*.3):ri(r,14,22)));pts.push([x,y]);let ny,g=0;do{ny=ri(r,y0,y1)}while(Math.abs(ny-y)<gap&&g++<50);y=ny;pts.push([x,y])}
     pts.push([84,y]);if(p%2)pts=pts.map(([a,b])=>[100-a,b]);
     const seg=[];let tot=0;for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);tot+=d}
-    const at=f=>{let want=f*tot;for(let i=0;i<seg.length;i++){if(want<=seg[i]||i===seg.length-1){const[a,b]=pts[i],[c,d]=pts[i+1],u=seg[i]?want/seg[i]:0;return{x:a+(c-a)*u,y:b+(d-b)*u,dx:(c-a)/(seg[i]||1),dy:(d-b)/(seg[i]||1)}}want-=seg[i]}};
-    const ps=pts.map(q=>q.map(f1).join(',')).join(' '),col=PC[p];
-    let s=`<svg viewBox="0 0 100 36">`;
+    const at=f=>{let want=f*tot;for(let i=0;i<seg.length;i++){if(want<=seg[i]||i===seg.length-1){const[a,b]=pts[i],[c,d]=pts[i+1],u=seg[i]?want/seg[i]:0;return{x:a+(c-a)*u,y:b+(d-b)*u}}want-=seg[i]}};
+    const ps=pts.map(q=>q.map(f1).join(',')).join(' '),col=PC[p%PC.length];
+    let s=`<svg viewBox="0 0 100 ${H}">`;
     s+=road?`<polyline points="${ps}" fill="none" stroke="#6b4b33" stroke-width="6.4" stroke-linejoin="round"/><polyline points="${ps}" fill="none" stroke="#b9875c" stroke-width="5" stroke-linejoin="round"/>`
            :`<polyline points="${ps}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${f1(pts.at(-1)[0])}" cy="${f1(pts.at(-1)[1])}" r="2.4" fill="${col}"/>`;
-    const st=pts[0],sx=p%2?st[0]+7:st[0]-7,en=pts.at(-1),bx=p%2?en[0]-15:en[0]+4,by=Math.min(25,Math.max(1,en[1]-5.5));
+    const st=pts[0],sx=p%2?st[0]+7:st[0]-7,en=pts.at(-1),bx=p%2?en[0]-15:en[0]+4,by=Math.min(H-11,Math.max(1,en[1]-5.5));
     // stops sit ON the path, in order along it, away from corners, the start and the answer box
     const placed=[[sx,st[1],9],[bx+5.5,by+5.5,10]],nearV=(x,y)=>Math.min(...pts.slice(1,-1).map(([a,b])=>Math.hypot(a-x,b-y)));
     let fs=null,bsc=-1e9;
-    for(let t=0;t<60;t++){const f=[.14+r()*.16,.4+r()*.2,.7+r()*.16],q=f.map(v=>at(v));
+    for(let t=0;t<80;t++){const f=[...Array(NS).keys()].map(k=>(k+.5)/NS*.78+.1+(r()-.5)*.5/NS),q=f.map(v=>at(v));
       let sc=Math.min(...q.map(o=>nearV(o.x,o.y)-3.5));
-      for(let i=0;i<3;i++){for(let j=i+1;j<3;j++)sc=Math.min(sc,Math.hypot(q[i].x-q[j].x,q[i].y-q[j].y)-10);for(const[px,py,rr] of placed)sc=Math.min(sc,Math.hypot(q[i].x-px,q[i].y-py)-rr)}
+      for(let i=0;i<NS;i++){for(let j=i+1;j<NS;j++)sc=Math.min(sc,Math.hypot(q[i].x-q[j].x,q[i].y-q[j].y)-10);for(const[px,py,rr] of placed)sc=Math.min(sc,Math.hypot(q[i].x-px,q[i].y-py)-rr)}
       if(sc>bsc){bsc=sc;fs=q}if(sc>=0)break}
     const ring=road?'#6b4b33':col;
     fs.forEach((q,k)=>{s+=`<circle cx="${f1(q.x)}" cy="${f1(q.y)}" r="4.3" fill="#fff" stroke="${ring}" stroke-width=".7"/><text x="${f1(q.x)}" y="${f1(q.y)}" font-size="6" text-anchor="middle" dominant-baseline="middle" class="em">${seqs[p][k][0]}</text>`});
     s+=`<text x="${f1(sx)}" y="${f1(st[1])}" font-size="8" text-anchor="middle" dominant-baseline="middle" class="em">${chars[p][0]}</text>`;
-    s+=`<rect x="${f1(bx)}" y="${f1(Math.min(25,Math.max(1,en[1]-5.5)))}" width="11" height="11" fill="#fff" stroke="#d0548f" stroke-width=".6"/><text class="sol" x="${f1(bx+5.5)}" y="${f1(Math.min(25,Math.max(1,en[1]-5.5))+6)}" font-size="6" text-anchor="middle" dominant-baseline="middle" fill="#d62f2f" font-weight="700">${ansOf(p)}</text></svg>`;
+    s+=`<rect x="${f1(bx)}" y="${f1(by)}" width="11" height="11" fill="#fff" stroke="#d0548f" stroke-width=".6"/><text class="sol" x="${f1(bx+5.5)}" y="${f1(by+6)}" font-size="6" text-anchor="middle" dominant-baseline="middle" fill="#d62f2f" font-weight="700">${ansOf(p)}</text></svg>`;
     return s;
   };
-  const bands=`<div class="bands">${[0,1,2,3].map(band).join('')}</div>`;
-  const opts=`<div class="opts">${order.map((p,k)=>`<div class="opt"><b>${L[k]}</b>${seqs[p].map(x=>E(x[0])).join('<span class="dn">▼</span>')}</div>`).join('')}</div>`;
+  const bands=`<div class="bands" style="grid-template-rows:repeat(${NB},1fr)">${[...Array(NB).keys()].map(band).join('')}</div>`;
+  const opts=`<div class="opts${l>=3?' oh':''}" style="grid-template-rows:repeat(${NB},1fr)">${order.map((p,k)=>`<div class="opt"><b>${L[k]}</b>${l>=3?`<span class="ohr">${seqs[p].map(x=>E(x[0])).join('<span class="dn">›</span>')}</span>`:seqs[p].map(x=>E(x[0])).join('<span class="dn">▼</span>')}</div>`).join('')}</div>`;
   return bands+opts;
 }
 
@@ -865,7 +872,7 @@ const MODES=[
  {id:'ferris',name:'ชิงช้าสวรรค์',mc:'#2a9d8f',age:'5–8 ปี',desc:'หมุนชิงช้าในใจ หาว่าใครไปอยู่ตรงไหน',ins:'ดูภาพชิงช้าสวรรค์ อ่านโจทย์แต่ละข้อ แล้ววงกลมคำตอบที่ถูกต้อง',sk:[1,4,5,3,1,1],gen:ferris},
  {id:'arrows',name:'เดินตามลูกศร',mc:'#5f9a32',age:'4–7 ปี',desc:'เริ่มที่ภาพแรก เดินในตารางตามลูกศรทีละช่อง',ins:'หาภาพแรกในตาราง เดินตามลูกศรทีละช่อง แล้ววาดหรือตัดภาพด้านล่างมาแปะในกรอบ',sk:[2,4,5,1,1,1],gen:arrows},
  {id:'dots',name:'วาดจุดตามแบบ',mc:'#3d7cc9',age:'4–6 ปี',desc:'ระบายจุดให้เหมือนแบบ (ระดับยากต้องกลับด้าน)',ins:'ดูจุดที่ระบายสีทางซ้าย แล้วระบายตารางทางขวาให้เหมือนกัน',sk:[5,4,3,1,1,1],gen:dots},
- {id:'paths',name:'ตามเส้นทาง',mc:'#d0548f',age:'4–7 ปี',desc:'ไล่เส้นทางดูว่าผ่านอะไรตามลำดับ แล้วจับคู่ A–D',ins:'ไล่ตามเส้นทางจากตัวละคร ดูว่าผ่านอะไรตามลำดับ แล้วเขียน A B C หรือ D ลงในกรอบ',sk:[3,5,3,1,1,1],gen:paths},
+ {id:'paths',name:'ตามเส้นทาง',mc:'#d0548f',lv:5,age:'4–7 ปี',desc:'ไล่เส้นทางดูว่าผ่านอะไรตามลำดับ แล้วจับคู่ A–D',ins:'ไล่ตามเส้นทางจากตัวละคร ดูว่าผ่านอะไรตามลำดับ แล้วเขียนตัวอักษรคำตอบ (A, B, C …) ลงในกรอบ',sk:[3,5,3,1,1,1],gen:paths},
  {id:'balance',name:'ตาชั่งปริศนา',mc:'#e08a2e',age:'6–9 ปี',desc:'ดูตาชั่งที่สมดุล แล้วหาน้ำหนักของแต่ละภาพ',ins:'ดูตาชั่งที่สมดุล หาว่าแต่ละภาพหนักกี่กิโลกรัม แล้วเติมคำตอบในกรอบ',sk:[1,3,5,2,1,1],gen:balance},
  {id:'pattern',name:'แบบรูปถัดไป',mc:'#8e5cc9',age:'4–7 ปี',isNew:1,desc:'หาว่าภาพไหนต้องมาแทน ? ตามแบบรูป',ins:'ดูแบบรูปของภาพในแต่ละแถว แล้ววงกลมภาพที่ต้องมาแทนเครื่องหมาย ?',sk:[1,3,5,1,2,1],gen:pattern},
  {id:'sudoku',studio:1,name:'ซูโดกุภาพ',mc:'#c0563b',age:'4–9 ปี',desc:'เติมภาพให้ครบ ไม่ซ้ำในแถว คอลัมน์ และกรอบ',ins:'เติมภาพในช่องว่าง ให้แต่ละแถว แต่ละคอลัมน์ และแต่ละกรอบหนา มีภาพครบไม่ซ้ำกัน',sk:[2,5,5,1,1,1],gen:sudoku},
@@ -898,7 +905,7 @@ th:{title:'Worksheet เสริมพัฒนาการ',sub:'Worksheet พ
  h1:'1. เลือกโหมด',skuH:'⚡ ผลิต Worksheet ตาม SKU',skuBatch:'ผลิตกี่ชุด (แต่ละชุดภาพ/โจทย์ไม่ซ้ำ)',skuSave:'💾 บันทึกโหมด/ระดับ/ธีมที่เลือก เป็นค่าของ SKU นี้',skuNone:'— ไม่เลือก SKU (ตั้งเอง) —',skuOk:'ใช้โหมด: {m} · ระดับ {d} · ธีม {t}',skuNo:'SKU นี้ยังไม่มีเกมที่ตรง (เช่น ภาษา/ตัดแปะ/นาฬิกา) ต้องเพิ่มเกมใหม่ในคลังเกมก่อน',skuCov:'ผลิตได้ {a} จาก {b} SKU · ยังไม่มีเกม {c}',skuSaved:'บันทึกแล้ว',skuSet:'ชุด',skuEdited:'(แก้โดยแอดมิน)',h2:'2. แต่ละเกมกี่หน้า (ใน 1 ชุด)',h3:'3. ธีมภาพ',h4:'4. ระดับ',mix:'คละหน้าสลับโหมด',key:'แสดงเฉลย (สำหรับผู้ปกครอง)',acct:'รหัสสมาชิกที่พิมพ์ลงลายน้ำ (ใช้รหัสแทนชื่อจริง ตาม PDPA)',shuffle:'สุ่มชุดใหม่',print:'พิมพ์',
  toast:'ถ้ากดพิมพ์แล้วไม่มีหน้าพิมพ์ขึ้น (เช่นเปิดในแอป LINE, Facebook หรือ Claude) ให้กด ⬇️ บันทึก PDF แทน แล้วพิมพ์จากไฟล์',pdfBtn:'⬇️ บันทึก PDF',pdfBusy:'กำลังทำ PDF หน้า {i}/{n}…',pdfDone:'บันทึก PDF แล้ว เปิดไฟล์จากแถบดาวน์โหลดแล้วกดพิมพ์ได้เลย',pdfShared:'ส่งไฟล์ PDF แล้ว',pdfFail:'ทำ PDF ไม่สำเร็จ ลองเปิดหน้านี้ใน Chrome แล้วกดพิมพ์อีกครั้ง',pdfApp:'แอปนี้เปิดหน้าพิมพ์ไม่ได้ จึงทำเป็นไฟล์ PDF ให้แทน',openChrome:'เปิดใน Chrome',note:'ภาพในต้นแบบยังใช้อีโมจิ จะเปลี่ยนเป็นตัวละคร Tiny Step Kids ทุกหน้ามีรหัสสมาชิกและรหัสชุดติดไว้',
  psize:'ขนาดพรีวิว',small:'เล็ก',med:'กลาง',large:'ใหญ่',focus:'ชุดนี้เน้น {a} และ {b}',none:'ยังไม่ได้เลือกโหมด',sumtxt:'{p} หน้า จาก {m} โหมด · คะแนนเฉลี่ยของแต่ละด้านเต็ม 5',pick1:'เลือกอย่างน้อย 1 โหมด',
- lv0:'ง่าย',lv1:'กลาง',lv2:'ยาก',isnew:'โหมดใหม่',namel:'ชื่อ ............................................ วันที่ ....................',foot:'พิมพ์สำหรับ {a} · ชุด {s} · {d} · ใช้ในบ้านหรือห้องเรียน ห้ามจำหน่ายต่อ',
+ lv0:'ง่าย',lv1:'กลาง',lv2:'ยาก',lv3:'ยากมาก',lv4:'ท้าทาย',isnew:'โหมดใหม่',namel:'ชื่อ ............................................ วันที่ ....................',foot:'พิมพ์สำหรับ {a} · ชุด {s} · {d} · ใช้ในบ้านหรือห้องเรียน ห้ามจำหน่ายต่อ',
  profAdd:'เพิ่มโปรไฟล์ลูก',nick:'ชื่อเล่น',born:'เดือนและปีเกิด',start:'เริ่มใช้งาน',noreal:'ไม่ต้องใส่ชื่อจริง รูป หรือโรงเรียน',ageErr:'เลือกเดือนเกิดที่ทำให้ลูกอายุ 0–18 ปี',profOf:'โปรไฟล์ของ {n}',age:'อายุ {y} ปี {m} เดือน · แนะนำเลเวล {l}',del:'ลบข้อมูลลูก',keep:'เราเก็บแค่ชื่อเล่นกับเดือนปีเกิด ลบได้ทุกเมื่อ',
  consentDef:'ฉันเป็นพ่อแม่หรือผู้ปกครองของเด็ก และยินยอมให้ Tiny Step Kids เก็บชื่อเล่นกับเดือนปีเกิดของลูก เพื่อจัด Worksheet และแนะนำของเล่นให้เหมาะกับวัย ขอดู แก้ หรือลบข้อมูลได้ทุกเมื่อ',
  uLevel:'เลือกเลเวล',uSkill:'อยากเสริมด้านไหน',uSkillHint:'เลือกได้หลายด้าน ชุดที่ตรงที่สุดจะขึ้นก่อน',uSets:'ชุดในเลเวลนี้',unlock:'ปลดล็อก ฿{p}',open:'เปิดดูและพิมพ์',opened:'เปิดอยู่',pages:'{n} หน้า',needProf:'เพิ่มโปรไฟล์ลูกก่อน แล้วค่อยปลดล็อกชุด',demoPay:'ปลดล็อกแล้ว (เดโม ยังไม่ตัดเงินจริง)',
@@ -930,7 +937,7 @@ en:{title:'Development worksheets',sub:'Printable worksheets that build one skil
  h1:'1. Pick modes',skuH:'⚡ Make worksheets by SKU',skuBatch:'How many sets (each set gets new pictures/puzzles)',skuSave:'💾 Save chosen modes/level/theme as this SKU\'s preset',skuNone:'— No SKU (custom) —',skuOk:'Modes: {m} · level {d} · theme {t}',skuNo:'No matching game yet for this SKU (e.g. language, cut & stick, clock). Add a new game in the game library first.',skuCov:'Ready for {a} of {b} SKUs · no game yet: {c}',skuSaved:'Saved',skuSet:'Set',skuEdited:'(edited by admin)',h2:'2. Pages per game (in 1 set)',h3:'3. Picture theme',h4:'4. Difficulty',mix:'Mix pages across modes',key:'Show answers (for parents)',acct:'Member code printed in the watermark (a code, not a name, for PDPA)',shuffle:'New random set',print:'Print',
  toast:'If nothing opens after Print (for example inside LINE, Facebook or the Claude app), tap ⬇️ Save PDF and print from the file',pdfBtn:'⬇️ Save PDF',pdfBusy:'Making PDF page {i}/{n}…',pdfDone:'PDF saved. Open it from your downloads and print',pdfShared:'PDF shared',pdfFail:'Could not make the PDF. Open this page in Chrome and print again',pdfApp:'This app cannot open the print screen, so here is a PDF file instead',openChrome:'Open in Chrome',note:'Pictures are emoji for now and will become Tiny Step Kids characters. Every page carries the member code and set code',
  psize:'Preview size',small:'Small',med:'Medium',large:'Large',focus:'This set focuses on {a} and {b}',none:'No mode selected',sumtxt:'{p} pages · {m} mode(s) · average score per area, out of 5',pick1:'Pick at least one mode',
- lv0:'Easy',lv1:'Medium',lv2:'Hard',isnew:'New',namel:'Name ............................................ Date ....................',foot:'Printed for {a} · Set {s} · {d} · Home or classroom use only, not for resale',
+ lv0:'Easy',lv1:'Medium',lv2:'Hard',lv3:'Harder',lv4:'Expert',isnew:'New',namel:'Name ............................................ Date ....................',foot:'Printed for {a} · Set {s} · {d} · Home or classroom use only, not for resale',
  profAdd:'Add your child',nick:'Nickname',born:'Birth month and year',start:'Start',noreal:'No real name, photo or school needed',ageErr:'Pick a birth month that makes your child 0–18 years old',profOf:'{n}’s profile',age:'{y} y {m} m · suggested level {l}',del:'Delete child data',keep:'We only keep the nickname and birth month. Delete any time',
  consentDef:'I am the child’s parent or guardian and I agree that Tiny Step Kids may keep my child’s nickname and birth month to suggest age-right worksheets and toys. I can view, change or delete this data at any time',
  uLevel:'Pick a level',uSkill:'Skills to build',uSkillHint:'Pick one or more. The best-matching sets come first',uSets:'Sets in this level',unlock:'Unlock ฿{p}',open:'Open and print',opened:'Open now',pages:'{n} pages',needProf:'Add your child first, then unlock a set',demoPay:'Unlocked (demo, no real payment)',
@@ -961,7 +968,7 @@ function ti(k,v){let s=(I18N[adm.lang]||I18N.th)[k];if(s==null)s=I18N.th[k]??k;i
 const MEN={ferris:['Ferris wheel','Turn the wheel in your head and find who ends up where','Look at the Ferris wheel, read each question, then circle the right answer'],
  arrows:['Follow the arrows','Start at a picture and move one square per arrow','Find the first picture in the grid, follow the arrows one square at a time, then draw or stick the picture you reach in the box'],
  dots:['Copy the dots','Colour the dots to match the pattern (hard level flips it)','Look at the coloured dots on the left, then colour the grid on the right to match'],
- paths:['Follow the path','Trace the path, note the order of things, then match A–D','Trace each path from the character, see what it passes in order, then write A, B, C or D in the box'],
+ paths:['Follow the path','Trace the path, note the order of things, then match A–D','Trace each path from the character, see what it passes in order, then write the matching letter (A, B, C …) in the box'],
  balance:['Balance puzzle','Use the balanced scales to find what each picture weighs','Look at the balanced scales, work out how many kilograms each picture weighs, then fill in the boxes'],
  pattern:['What comes next','Find the picture that belongs where the ? is','Look at the pattern in each row, then circle the picture that goes where the ? is'],
  sudoku:['Picture sudoku','Fill the grid so no picture repeats in a row, column or box','Fill each empty square so every row, column and thick box has each picture once'],
@@ -1029,7 +1036,7 @@ const seg=(el,opts,get,set)=>{const draw=()=>{const o=typeof opts==='function'?o
 const planOf=id=>{const p=(st.plan||{})[id]||{};return {n:Math.max(1,Math.min(50,+p.n||st.count)),l:p.l==null?st.level:+p.l}};
 const pagesPer=()=>MODES.filter(m=>st.modes.has(m.id)).reduce((a,m)=>a+planOf(m.id).n,0);
 function drawModes(){
-  $('#modes').innerHTML=MODES.map(m=>{const on=st.modes.has(m.id),pl=planOf(m.id);return `<div class="mwrap${on?' on':''}"><label class="mode" data-id="${m.id}" style="--mc:${m.mc}">${radar(m.sk,{mini:1,col:m.mc})}<input type="checkbox" value="${m.id}"${on?' checked':''}><span><b>${mName(m)}${m.isNew?`<span class="tag">${ti('isnew')}</span>`:''}${m.custom&&m.status!=='ok'?`<span class="tag">${ti(m.status==='test'?'stTest':'stDraft')}</span>`:''}</b><small>${mDesc(m)} · ${m.age.replace('ปี',en()?'yrs':'ปี')}</small></span></label>${on?`<div class="mplan" style="--mc:${m.mc}"><span>${ti('plLv')}</span>${[0,1,2].map(v=>`<button type="button" data-pl="${m.id}" data-plv="${v}" aria-pressed="${pl.l===v}">${ti('lv'+v)}</button>`).join('')}<label>${ti('plN')} <input type="number" min="1" max="50" inputmode="numeric" data-pn="${m.id}" value="${pl.n}"></label></div>`:''}</div>`}).join('')+`<p class="note">${ti('plSum',{n:pagesPer()})+((st.batch||1)>1?' · '+ti('stSum',{s:st.sku||'—',b:st.batch,p:pagesPer(),t:st.batch*pagesPer()}):'')}</p>`;
+  $('#modes').innerHTML=MODES.map(m=>{const on=st.modes.has(m.id),pl=planOf(m.id);return `<div class="mwrap${on?' on':''}"><label class="mode" data-id="${m.id}" style="--mc:${m.mc}">${radar(m.sk,{mini:1,col:m.mc})}<input type="checkbox" value="${m.id}"${on?' checked':''}><span><b>${mName(m)}${m.isNew?`<span class="tag">${ti('isnew')}</span>`:''}${m.custom&&m.status!=='ok'?`<span class="tag">${ti(m.status==='test'?'stTest':'stDraft')}</span>`:''}</b><small>${mDesc(m)} · ${m.age.replace('ปี',en()?'yrs':'ปี')}</small></span></label>${on?`<div class="mplan" style="--mc:${m.mc}"><span>${ti('plLv')}</span>${[...Array(m.lv||3).keys()].map(v=>`<button type="button" data-pl="${m.id}" data-plv="${v}" aria-pressed="${pl.l===v}">${ti('lv'+v)}</button>`).join('')}<label>${ti('plN')} <input type="number" min="1" max="50" inputmode="numeric" data-pn="${m.id}" value="${pl.n}"></label></div>`:''}</div>`}).join('')+`<p class="note">${ti('plSum',{n:pagesPer()})+((st.batch||1)>1?' · '+ti('stSum',{s:st.sku||'—',b:st.batch,p:pagesPer(),t:st.batch*pagesPer()}):'')}</p>`;
 }
 $('#modes').addEventListener('change',e=>{adm.preview=null;const i=e.target;
   if(i.dataset.pn){st.plan=st.plan||{};const v=Math.max(1,Math.min(50,Math.round(+i.value)||1));st.plan[i.dataset.pn]={...planOf(i.dataset.pn),n:v};st.alt={};save();drawModes();drawStudio();render();return}
@@ -1309,7 +1316,7 @@ function render(){
   const acct=(asUser()&&signedIn()?adm.acct.code:$('#acct').value.trim())||'TSK',serial=spec.seed.toString(36).toUpperCase().slice(0,6);
   const date=new Date().toLocaleDateString(en()?'en-GB':'th-TH',{day:'numeric',month:'short',year:'numeric'});
   $('#pages').innerHTML=spec.list.map(([id,k,b,lv],idx)=>{const m=MODES.find(x=>x.id===id),alt=spec.alt?(spec.alt[idx]||0):0,r=mul(spec.seed+(b||0)*15485863+MODES.indexOf(m)*104729+k*7919+alt*2654435);const per=spec.nb>1?spec.list.length/spec.nb:0,pno=per?`${ti('skuSet')} ${(b||0)+1}/${spec.nb} · ${idx%per+1}/${per}`:`${idx+1}/${spec.list.length}`,ser=(spec.sku?spec.sku.replace(/\s/g,'')+'-':'')+serial+(per?'-'+((b||0)+1):'');
-    let tk=spec.theme;if(tk==='rset')tk=pick(mul(spec.seed*7+(b||0)*7919),Object.keys(TH));if(tk==='rotate'){const pk=Object.keys(TH).filter(k=>TH[k].pack);tk=pk.length?pk[(b||0)%pk.length]:'animals'}if(tk==='surprise')tk=pick(r,Object.keys(TH));if(!TH[tk]&&tk!=='mixed')tk='animals';const items=tk==='mixed'?allItems:TH[tk].items;const body=swapImgs(m.gen(r,items,lv==null?spec.d:lv));
+    let tk=spec.theme;if(tk==='rset')tk=pick(mul(spec.seed*7+(b||0)*7919),Object.keys(TH));if(tk==='rotate'){const pk=Object.keys(TH).filter(k=>TH[k].pack);tk=pk.length?pk[(b||0)%pk.length]:'animals'}if(tk==='surprise')tk=pick(r,Object.keys(TH));if(!TH[tk]&&tk!=='mixed')tk='animals';const items=tk==='mixed'?allItems:TH[tk].items;const body=swapImgs(m.gen(r,items,Math.min((m.lv||3)-1,lv==null?spec.d:lv)));
     const rb=spec.alt&&!asUser()?`<button type="button" class="reroll" data-rr="${idx}" title="${ti('rrT')}">🔄 ${ti('rrB')} ${idx+1}${alt?` (${alt})`:''}</button>`:'';
     return `<div class="pgw"><section class="page" style="--mc:${m.mc}" aria-label="${mName(m)} ${idx+1}"><div class="ph"><span class="mn">${mName(m)}<small>${thName(tk)}</small></span>${hdrLogo()}<span class="no">${pno}</span></div><div class="nm">${ti('namel')}</div><div class="ins">${mIns(m)}</div><div class="pb${m.id==='paths'?' pw':''}">${body}</div><div class="pf">${ti('foot',{a:esc(acct),s:esc(ser)+'-'+String(per?idx%per+1:idx+1).padStart(2,'0'),d:date})}</div><img class="wmlogo" src="${LOGOC}" alt=""><div class="wm">${esc(acct)} · ${esc(ser)}</div></section>${rb}</div>`}).join('');
   const used=[...new Set(spec.list.map(x=>x[0]))].map(id=>MODES.find(m=>m.id===id)),cnt=id=>spec.list.filter(x=>x[0]===id).length;
